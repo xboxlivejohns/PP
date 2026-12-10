@@ -1,0 +1,39 @@
+---
+import Photo from './Photo.astro';
+
+const {
+  beforeName = 'seat-before',
+  afterName = 'seat-after',
+  beforeAlt = 'Before cleaning: marked grey passenger seat, dust around the console and debris along the seat rail',
+  afterAlt = 'After cleaning: the same passenger seat with cleaner fabric, console and rail, photographed in sunlight',
+  beforeLabel = 'Before cleaning',
+  afterLabel = 'After cleaning',
+  caption = 'Same vehicle’s passenger seat photographed from different angles and lighting, with no retouching of fabric or wear',
+} = Astro.props;
+---
+
+<div class="v2-ba-wrap">
+  <div class="v2-ba-pair" role="group" aria-label="Before and after passenger seat comparison">
+    <figure class="v2-ba-frame">
+      <div class="v2-ba-photo">
+        <Photo
+          name={beforeName}
+          alt={beforeAlt}
+          sizes="(max-width: 768px) 48vw, 260px"
+        />
+        <span class="v2-ba-badge v2-ba-badge--before">{beforeLabel}</span>
+      </div>
+    </figure>
+    <figure class="v2-ba-frame">
+      <div class="v2-ba-photo">
+        <Photo
+          name={afterName}
+          alt={afterAlt}
+          sizes="(max-width: 768px) 48vw, 260px"
+        />
+        <span class="v2-ba-badge v2-ba-badge--after">{afterLabel}</span>
+      </div>
+    </figure>
+  </div>
+  {caption && <p class="v2-ba-caption">{caption}</p>}
+</div>

@@ -1,0 +1,338 @@
+---
+import data from '../../content/services.json';
+
+const byId = (id: string) => data.services.find((s) => s.id === id)!;
+
+const cleanCols = [
+  {
+    id: 'essential-clean',
+    name: byId('essential-clean').name,
+    price: byId('essential-clean').price.display,
+    duration: byId('essential-clean').duration || 'Approx. 2 hours',
+    featured: false,
+    bestFor: 'Regular upkeep',
+    exterior: true,
+    vacuum: true,
+    extraction: false,
+    steam: false,
+    sealant: 'Short-term spray',
+  },
+  {
+    id: 'interior-deep-clean',
+    name: byId('interior-deep-clean').name,
+    price: byId('interior-deep-clean').price.display,
+    duration: byId('interior-deep-clean').duration || 'Approx. 2–3 hours',
+    featured: false,
+    bestFor: 'Dirty or stained cabin',
+    exterior: 'Cabin only',
+    vacuum: true,
+    extraction: 'Wet-vac extraction',
+    steam: true,
+    sealant: false,
+  },
+  {
+    id: 'full-valet',
+    name: byId('full-valet').name,
+    price: byId('full-valet').price.display,
+    duration: byId('full-valet').duration || 'Approx. 3–4 hours',
+    featured: true,
+    bestFor: 'Full inside & out reset',
+    exterior: true,
+    vacuum: true,
+    extraction: 'Wet-vac extraction',
+    steam: true,
+    sealant: true,
+  },
+];
+
+const cleanRows: Array<{ label: string; key: keyof (typeof cleanCols)[number] }> = [
+  { label: 'Best for', key: 'bestFor' },
+  { label: 'Time on driveway', key: 'duration' },
+  { label: 'Exterior hand wash & wheels', key: 'exterior' },
+  { label: 'Interior vacuum', key: 'vacuum' },
+  { label: 'Seat, carpet & mat shampoo', key: 'extraction' },
+  { label: 'Steam clean plastics & trim', key: 'steam' },
+  { label: 'Exterior gloss sealant', key: 'sealant' },
+];
+
+const paintCols = [
+  {
+    id: 'paint-enhancement',
+    name: byId('paint-enhancement').name,
+    price: byId('paint-enhancement').price.display,
+    duration: byId('paint-enhancement').duration || 'Approx. 3–4 hours',
+    featured: false,
+    bestFor: 'Light marks & gloss boost',
+    decon: true,
+    polish: 'Single-stage machine',
+    protection: 'Up to 3 months',
+    glassWheels: false,
+    deposit: 'None',
+  },
+  {
+    id: 'paint-correction',
+    name: byId('paint-correction').name,
+    price: byId('paint-correction').price.display,
+    duration: byId('paint-correction').duration || 'Approx. 5 hours',
+    featured: false,
+    bestFor: 'Heavier swirls & dull paint',
+    decon: true,
+    polish: 'Multi-stage machine',
+    protection: 'Up to 3 months',
+    glassWheels: false,
+    deposit: 'None',
+  },
+  {
+    id: 'ceramic-coating',
+    name: byId('ceramic-coating').name,
+    price: byId('ceramic-coating').price.display,
+    duration: byId('ceramic-coating').duration || 'Approx. one full day',
+    featured: true,
+    bestFor: '3-year protection & easy washing',
+    decon: true,
+    polish: 'Single-stage included',
+    protection: '3-year Autosmart Matrix Blue',
+    glassWheels: 'Ceramic coated',
+    deposit: '20% deposit applies',
+  },
+];
+
+const paintRows: Array<{ label: string; key: keyof (typeof paintCols)[number] }> = [
+  { label: 'Best for', key: 'bestFor' },
+  { label: 'Time on driveway', key: 'duration' },
+  { label: 'Deep wash & decontamination', key: 'decon' },
+  { label: 'Machine polishing', key: 'polish' },
+  { label: 'Paint protection', key: 'protection' },
+  { label: 'Exterior glass & wheel faces', key: 'glassWheels' },
+  { label: 'Booking deposit', key: 'deposit' },
+];
+---
+
+<section class="v2-section" id="compare" aria-labelledby="compare-title">
+  <div class="v2-container" id="services">
+    <div class="v2-section-head v2-section-head--split" id="services-intro">
+      <div>
+        <span class="v2-eyebrow">Side-by-Side Comparison</span>
+        <h2 id="compare-title">Compare packages like-for-like</h2>
+      </div>
+      <p class="v2-lead">
+        Switch between Valeting &amp; Interior (from £45) or Paint &amp; Ceramic to compare what’s
+        included at each level.
+      </p>
+    </div>
+
+    <div class="v2-tablist" role="tablist" aria-label="Comparison categories">
+      <span class="v2-tab-indicator" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="v2-tab"
+        role="tab"
+        id="compare-tab-clean"
+        aria-controls="compare-panel-clean"
+        aria-selected="true"
+      >
+        <span class="v2-cat-dot v2-cat-dot--teal" aria-hidden="true"></span>
+        Valeting &amp; Interior
+      </button>
+      <button
+        type="button"
+        class="v2-tab"
+        role="tab"
+        id="compare-tab-paint"
+        aria-controls="compare-panel-paint"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <span class="v2-cat-dot v2-cat-dot--blue" aria-hidden="true"></span>
+        Paint &amp; Ceramic
+      </button>
+    </div>
+
+    <!-- Tab 1 (Default): Valeting & Interior -->
+    <div
+      class="v2-matrix-wrap"
+      role="tabpanel"
+      id="compare-panel-clean"
+      aria-labelledby="compare-tab-clean"
+    >
+      <table class="v2-matrix-table">
+        <thead>
+          <tr>
+            <th scope="col">Cleaning &amp; Interior</th>
+            {cleanCols.map((col) => (
+              <th scope="col" class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                {col.name}
+                <span class="v2-matrix-price">{col.price}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {cleanRows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              {cleanCols.map((col) => {
+                const val = col[row.key];
+                return (
+                  <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                    {val === true ? (
+                      <span class="v2-tick">✓ Included</span>
+                    ) : val === false ? (
+                      <span class="v2-dash">Not included</span>
+                    ) : (
+                      <span>{String(val)}</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+          <tr>
+            <th scope="row">Select package</th>
+            {cleanCols.map((col) => (
+              <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                <button
+                  type="button"
+                  class:list={[
+                    'v2-btn',
+                    col.featured ? 'v2-btn--primary' : 'v2-btn--outline',
+                    'v2-btn--sm',
+                  ]}
+                  data-matrix-estimate={col.id}
+                >
+                  Select ↑
+                </button>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tab 2: Paint & Ceramic -->
+    <div
+      class="v2-matrix-wrap"
+      role="tabpanel"
+      id="compare-panel-paint"
+      aria-labelledby="compare-tab-paint"
+      hidden
+    >
+      <table class="v2-matrix-table">
+        <thead>
+          <tr>
+            <th scope="col">Paint &amp; Protection</th>
+            {paintCols.map((col) => (
+              <th scope="col" class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                {col.name}
+                <span class="v2-matrix-price">{col.price}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {paintRows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              {paintCols.map((col) => {
+                const val = col[row.key];
+                return (
+                  <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                    {val === true ? (
+                      <span class="v2-tick">✓ Included</span>
+                    ) : val === false ? (
+                      <span class="v2-dash">Not included</span>
+                    ) : (
+                      <span>{String(val)}</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+          <tr>
+            <th scope="row">Select package</th>
+            {paintCols.map((col) => (
+              <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                <button
+                  type="button"
+                  class:list={[
+                    'v2-btn',
+                    col.featured ? 'v2-btn--primary' : 'v2-btn--outline',
+                    'v2-btn--sm',
+                  ]}
+                  data-matrix-estimate={col.id}
+                >
+                  Select ↑
+                </button>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const tablist = document.querySelector('#compare [role="tablist"]');
+    const indicator = tablist?.querySelector('.v2-tab-indicator');
+    const tabs = Array.from(document.querySelectorAll('#compare [role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('#compare [role="tabpanel"]'));
+
+    function syncIndicator(tab) {
+      if (!tablist || !indicator || !tab) return;
+      tablist.dataset.hasSlider = 'true';
+      indicator.style.width = `${tab.offsetWidth}px`;
+      indicator.style.height = `${tab.offsetHeight}px`;
+      indicator.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
+    }
+
+    function activateTab(tab) {
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+      });
+      syncIndicator(tab);
+    }
+
+    requestAnimationFrame(() => {
+      const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+      syncIndicator(current);
+    });
+    window.addEventListener('resize', () => {
+      const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+      syncIndicator(current);
+    });
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-matrix-estimate]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.matrixEstimate;
+        if (id && typeof window.selectBuilderService === 'function') {
+          window.selectBuilderService(id);
+        }
+      });
+    });
+  })();
+</script>

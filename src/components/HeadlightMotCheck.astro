@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="v2-mot-card" data-mot-widget style="--split: 50%;">
+  <div class="v2-mot-copy">
+    <span class="v2-work-tag">Headlight Lens Clarity</span>
+    <h3 style="margin-top: 8px;">Cloudy or yellowed headlights?</h3>
+    <p style="margin-top: 6px; font-size: 14px; color: var(--ink-2);">
+      Weathered plastic lenses turn hazy and scatter light over time. Our £60 restoration uses
+      careful wet sanding, two-stage machine polishing and 3-year ceramic protection to improve
+      lens clarity (a cosmetic surface restoration; lamps with internal damage or alignment issues
+      may still need separate MOT repair).
+    </p>
+    <div class="v2-panel-actions" style="margin-top: 12px;">
+      <a class="v2-btn v2-btn--primary v2-btn--sm" href="/booking/?service=headlight-restoration">
+        Book Headlight Restoration (£60)
+        <Icon name="diagonal" size={14} />
+      </a>
+      <a class="v2-btn v2-btn--outline v2-btn--sm" href="/?service=ceramic-coating&addons=headlight-restoration#estimator">
+        Add to Estimator ↑
+      </a>
+    </div>
+  </div>
+
+  <div class="v2-mot-visual">
+    <div class="v2-mot-stage" aria-hidden="true">
+      <div class="v2-mot-half v2-mot-half--restored">
+        <span class="v2-mot-label v2-mot-label--pass">Restored · Focused beam</span>
+        <svg viewBox="0 0 180 120" fill="none">
+          <defs>
+            <radialGradient id="ppClearLens" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#eff6ff" stop-opacity="0.95" />
+              <stop offset="65%" stop-color="#60a5fa" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="180" height="120" rx="10" fill="#111618" />
+          <ellipse cx="90" cy="60" rx="68" ry="42" fill="url(#ppClearLens)" />
+          <circle cx="90" cy="60" r="24" fill="#ffffff" fill-opacity="0.9" />
+          <circle cx="90" cy="60" r="24" stroke="#93c5fd" stroke-width="2" />
+          <path d="M54 88h72" stroke="rgba(147, 197, 253, 0.75)" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="v2-mot-half v2-mot-half--cloudy">
+        <span class="v2-mot-label v2-mot-label--warn">Cloudy UV haze · Scatter</span>
+        <svg viewBox="0 0 180 120" fill="none">
+          <defs>
+            <radialGradient id="ppCloudyLens" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72" />
+              <stop offset="70%" stop-color="#d97706" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#1e293b" stop-opacity="0.1" />
+            </radialGradient>
+          </defs>
+          <rect width="180" height="120" rx="10" fill="#1e2426" />
+          <ellipse cx="90" cy="60" rx="74" ry="48" fill="url(#ppCloudyLens)" />
+          <circle cx="90" cy="60" r="26" fill="#fef3c7" fill-opacity="0.38" />
+        </svg>
+      </div>
+      <span class="v2-mot-divider"></span>
+    </div>
+    <div class="v2-mot-slider-row">
+      <label for="mot-clarity-range">Compare hazy vs. ceramic-restored lens</label>
+      <input id="mot-clarity-range" type="range" min="10" max="90" value="50" />
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-mot-widget]').forEach((root) => {
+      const range = root.querySelector('#mot-clarity-range');
+      if (!range) return;
+      const update = () => {
+        root.style.setProperty('--split', `${range.value}%`);
+      };
+      range.addEventListener('input', update);
+      update();
+    });
+  })();
+</script>

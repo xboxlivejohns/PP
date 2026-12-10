@@ -1,10 +1,9 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import V2Layout from '../layouts/V2Layout.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
-import CTA from '../components/CTA.astro';
-import DetailStory from '../components/DetailStory.astro';
-import '../styles/gallery.css';
+import BeforeAfterSlider from '../components/BeforeAfterSlider.astro';
+import { business } from '../data/business';
 
 const works = [
   {
@@ -12,7 +11,6 @@ const works = [
     title: 'Finished exterior.',
     car: 'Vauxhall Insignia',
     category: 'exteriors',
-    composition: 'wide',
     alt: 'White Vauxhall Insignia with clean wheels and finished paintwork',
   },
   {
@@ -20,7 +18,6 @@ const works = [
     title: 'Finished blue paintwork.',
     car: 'BMW X5',
     category: 'exteriors',
-    composition: 'narrow',
     alt: 'Blue BMW X5 bonnet and front end with clear reflections, from the later job footage',
   },
   {
@@ -28,7 +25,6 @@ const works = [
     title: 'Clean leather and door trim.',
     car: 'Light-leather interior',
     category: 'interiors',
-    composition: 'half',
     alt: 'Clean light leather passenger seat and detailed door trim',
   },
   {
@@ -36,7 +32,6 @@ const works = [
     title: 'Down to the wheels.',
     car: 'Audi',
     category: 'exteriors',
-    composition: 'half',
     alt: 'White Audi rear quarter with clean dark alloy wheel',
   },
   {
@@ -44,7 +39,6 @@ const works = [
     title: 'Finished blue bodywork.',
     car: 'Porsche 911',
     category: 'exteriors',
-    composition: 'wide',
     alt: 'Sky reflected across the blue bonnet and rounded headlights of a freshly detailed Porsche 911',
   },
   {
@@ -52,7 +46,6 @@ const works = [
     title: 'Gloss after ceramic coating.',
     car: 'BMW · Ceramic coating detail',
     category: 'exteriors',
-    composition: 'narrow',
     alt: 'Green BMW bonnet and headlight reflecting the sky',
   },
   {
@@ -60,7 +53,6 @@ const works = [
     title: 'Clean seats and dashboard.',
     car: 'Porsche Taycan',
     category: 'interiors',
-    composition: 'third',
     alt: 'Clean black leather seats and dashboard in a Porsche Taycan',
   },
   {
@@ -68,7 +60,6 @@ const works = [
     title: 'Finished green paintwork.',
     car: 'BMW · Finished exterior',
     category: 'exteriors',
-    composition: 'third',
     alt: 'Glossy emerald green BMW rear quarter, red rear lamp and black alloy wheel after detailing',
   },
   {
@@ -76,7 +67,6 @@ const works = [
     title: 'The details inside.',
     car: 'Porsche 911',
     category: 'interiors',
-    composition: 'third',
     alt: 'Detailed Porsche interior showing the centre console, carbon trim and yellow rev counter',
   },
   {
@@ -84,7 +74,6 @@ const works = [
     title: 'A deeper gloss.',
     car: 'Mercedes-Benz',
     category: 'exteriors',
-    composition: 'wide',
     alt: 'Finished black Mercedes SUV with clear reflections across its side panels and bonnet',
   },
   {
@@ -92,7 +81,6 @@ const works = [
     title: 'Finished coating detail.',
     car: 'Range Rover Sport · Ceramic coating detail',
     category: 'exteriors',
-    composition: 'narrow',
     alt: 'Grey Range Rover Sport parked on a driveway after detailing',
   },
   {
@@ -100,7 +88,6 @@ const works = [
     title: 'Clean seats and console.',
     car: 'Porsche 911',
     category: 'interiors',
-    composition: 'third',
     alt: 'Clean Porsche 911 front seats and console',
   },
   {
@@ -108,23 +95,20 @@ const works = [
     title: 'Finished bonnet.',
     car: 'Range Rover Sport',
     category: 'exteriors',
-    composition: 'third',
     alt: 'Detailed Range Rover bonnet with clear sky reflections',
   },
   {
-    image: 'mercedes-interior',
+    image: 'honda-interior',
     title: 'Clean cabin and dashboard.',
-    car: 'Mercedes-Benz',
+    car: 'Honda Civic',
     category: 'interiors',
-    composition: 'third',
-    alt: 'Finished black Mercedes-Benz cabin with clean seats and dashboard',
+    alt: 'Clean Honda Civic cabin with spotless fabric seats, floor mat and dashboard',
   },
   {
     image: 'polishing',
     title: 'The work behind the gloss.',
     car: 'Machine polishing',
     category: 'process',
-    composition: 'half',
     alt: 'Machine polisher working on a grey Range Rover door',
   },
   {
@@ -132,10 +116,10 @@ const works = [
     title: 'The coating we use.',
     car: 'Matrix Blue · Ceramic coating product',
     category: 'process',
-    composition: 'half',
     alt: 'Autosmart Matrix Blue coating bottle held beside a Range Rover',
   },
 ];
+
 const fullWidth = (name: string) =>
   name === 'bmw'
     ? 800
@@ -144,298 +128,432 @@ const fullWidth = (name: string) =>
       : 1600;
 ---
 
-<Layout
-  title="Our Work — Real Car Detailing Results"
+<V2Layout
+  title="Our Work | Real Car Detailing Results"
   description="Explore genuine Polished & Pristine detailing work: finished exteriors, refreshed interiors, ceramic coating details and the process behind them."
 >
-  <section class="gallery-hero" aria-labelledby="gallery-heading">
-    <div class="container gallery-hero-inner">
-      <div class="gallery-hero-copy">
-        <p class="gallery-kicker">The Polished & Pristine portfolio</p>
-        <h1 id="gallery-heading">
-          <span>Our detailing</span>
-          <span>work.</span>
-        </h1>
-        <p class="gallery-hero-description">
-          See finished paintwork, clean interiors and the work involved.
-          These are customer cars detailed by Polished & Pristine.
+  <section class="v2-inner-hero" aria-labelledby="gallery-heading">
+    <div class="v2-container v2-hero-grid">
+      <div>
+        <nav class="v2-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Gallery</span>
+        </nav>
+
+        <span class="v2-eyebrow">Portfolio · {works.length} Real Details</span>
+        <h1 id="gallery-heading" style="margin-top: 6px;">Our detailing work</h1>
+        <p class="v2-hero-lead" style="margin-top: 10px; font-size: 16px; color: var(--ink-2);">
+          Finished paintwork, refreshed interiors and the preparation work behind them. Every
+          photograph shows genuine customer vehicles detailed by Polished &amp; Pristine.
         </p>
-        <a class="gallery-browse" href="#finished-work">
-          <span>Explore the work</span>
-          <span class="gallery-browse-icon">
-            <Icon />
-          </span>
-        </a>
+
+        <div class="v2-hero-actions">
+          <a class="v2-btn v2-btn--primary" href="#finished-work">
+            Explore the work ↓
+          </a>
+          <a class="v2-btn v2-btn--outline" href="#transformation">Interior transformation</a>
+        </div>
       </div>
-      <div class="gallery-hero-art">
-        <figure class="gallery-hero-main">
-          <Photo
-            name="range-detail"
-            alt="The sky reflected in the finished bonnet of a Range Rover Sport"
-            eager
-            sizes="(max-width: 760px) 90vw, 48vw"
-          />
-          <figcaption>
-            <span>Range Rover Sport</span>
-            <span>Finished detail</span>
-          </figcaption>
-        </figure>
-        <figure class="gallery-hero-inset">
-          <Photo
-            name="porsche-detail"
-            alt="Deep blue Porsche paintwork and a glossy black door mirror after detailing"
-            eager
-            sizes="(max-width: 760px) 36vw, 18vw"
-          />
-          <figcaption>Paintwork and mirror detail.</figcaption>
-        </figure>
-        <span class="gallery-art-word" aria-hidden="true">
-          Pristine.
-        </span>
-      </div>
-    </div>
-    <div class="container gallery-hero-foot">
-      <span>Real cars. Personal attention.</span>
-      <a href="#transformation">
-        See an interior transformation <Icon name="diagonal" size={16} />
-      </a>
+
+      <figure class="v2-hero-media" data-tilt data-parallax>
+        <Photo
+          name="range-detail"
+          alt="The sky reflected in the finished bonnet of a Range Rover Sport"
+          eager
+          sizes="(max-width: 900px) 100vw, 480px"
+        />
+        <figcaption class="v2-hero-caption">
+          <span><strong>Range Rover Sport:</strong> Finished detail</span>
+          <a href="/#estimator" style="color: var(--accent); font-weight: 600;">Price estimator →</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section
-    class="gallery-collection"
-    id="finished-work"
-    aria-labelledby="gallery-selection-heading"
-  >
-    <div class="container">
-      <div class="gallery-selection-intro">
-        <h2 id="gallery-selection-heading">
-          Browse our
-          <br />recent work.
-        </h2>
-        <p>
-          Finished bodywork, refreshed interiors and some of the work behind them. Select a
-          photograph for a closer look.
-        </p>
+  <section class="v2-section" id="finished-work" aria-labelledby="gallery-selection-heading">
+    <div class="v2-container">
+      <div class="v2-section-head v2-section-head--split">
+        <div>
+          <span class="v2-eyebrow">Customer Cars</span>
+          <h2 id="gallery-selection-heading">Browse recent work</h2>
+        </div>
+        <p class="v2-lead">Filter by category or select any photograph for a closer look.</p>
       </div>
-      <div class="gallery-toolbar">
-        <div class="filter-buttons" role="group" aria-label="Filter work" hidden>
-          <button data-filter="all" aria-pressed="true">
+
+      <div class="v2-filter-bar">
+        <div class="filter-buttons" role="group" aria-label="Filter work">
+          <button type="button" class="v2-filter-btn" data-filter="all" aria-pressed="true">
             All work
           </button>
-          <button data-filter="exteriors" aria-pressed="false">
+          <button type="button" class="v2-filter-btn" data-filter="exteriors" aria-pressed="false">
             Exteriors
           </button>
-          <button data-filter="interiors" aria-pressed="false">
+          <button type="button" class="v2-filter-btn" data-filter="interiors" aria-pressed="false">
             Interiors
           </button>
-          <button data-filter="process" aria-pressed="false">
+          <button type="button" class="v2-filter-btn" data-filter="process" aria-pressed="false">
             The process
           </button>
         </div>
-        <p id="gallery-count" aria-live="polite" aria-atomic="true">
+        <p
+          id="gallery-count"
+          aria-live="polite"
+          aria-atomic="true"
+          style="font-size: 13px; font-weight: 600; color: var(--muted);"
+        >
           {works.length} selected details
         </p>
       </div>
-      <div class="gallery-grid gallery-mosaic">
+
+      <div class="v2-gallery-grid">
         {works.map((work) => (
-          <figure
-            class={`gallery-item gallery-piece gallery-piece--${work.composition}`}
-            data-category={work.category}
-          >
+          <figure class="v2-gallery-card gallery-item" data-category={work.category}>
             <a
               href={`/media/${work.image}-${fullWidth(work.image)}.webp`}
-              class="gallery-open"
-              data-title={`${work.car} — ${work.title}${work.category === 'process' ? ' In progress.' : ''}`}
+              class="v2-gallery-open gallery-open"
+              data-title={`${work.car}: ${work.title}${work.category === 'process' ? ' In progress.' : ''}`}
               aria-label={`Enlarge ${work.car} photo`}
             >
               <Photo
                 name={work.image}
                 alt={work.alt}
-                sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 60vw"
+                sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 360px"
               />
-              <span class="gallery-enlarge" aria-hidden="true">
-                <Icon name="plus" />
+              {work.category === 'process' && <span class="v2-stage-tag">In progress</span>}
+              <span class="v2-gallery-enlarge" aria-hidden="true">
+                <Icon name="plus" size={16} />
               </span>
-              {work.category === 'process' && <span class="stage-tag">In progress</span>}
             </a>
-            <figcaption>
+            <figcaption class="v2-gallery-caption">
               <div>
                 <p>{work.car}</p>
                 <h3>{work.title}</h3>
               </div>
-              <span aria-hidden="true">
-                <Icon name="diagonal" size={18} />
-              </span>
+              <Icon name="diagonal" size={16} />
             </figcaption>
           </figure>
         ))}
       </div>
-      <p class="gallery-authenticity">All photographs show our own detailing work.</p>
+
+      <p style="margin-top: 16px; font-size: 13px; color: var(--muted);">
+        All photographs show our own detailing work. No colour grading or defect retouching.
+      </p>
     </div>
   </section>
 
   <section
-    class="gallery-transformation"
+    class="v2-section v2-section--tint"
     id="transformation"
     aria-labelledby="transformation-heading"
   >
-    <div class="container gallery-transformation-grid">
-      <div class="gallery-transformation-copy">
-        <p class="gallery-kicker">Interior deep cleaning</p>
-        <h2 id="transformation-heading">
-          Interior cleaning.
-          <br />
-          Before and after.
-        </h2>
-        <p>
-          I gave the seat fabric a thorough clean and worked into the gaps around the rails and
-          centre console. Those easily missed areas make a difference to how clean the whole
-          interior feels.
-        </p>
-        <a class="text-link" href="/booking/?service=interior-deep-clean">
-          Discuss your interior clean <Icon />
-        </a>
+    <div class="v2-container">
+      <div class="v2-section-head">
+        <span class="v2-eyebrow">Interior Deep Cleaning</span>
+        <h2 id="transformation-heading">Before and after seat extraction</h2>
       </div>
-      <div class="gallery-transformation-proof">
-        <div class="gallery-comparison">
-          <figure>
-            <div class="gallery-comparison-image">
-              <Photo
-                name="seat-before"
-                alt="Before cleaning: marked grey passenger seat, dust around the console and debris along the seat rail"
-                sizes="(max-width: 700px) 44vw, 26vw"
-              />
-            </div>
-            <figcaption>
-              <span class="gallery-condition-dot" aria-hidden="true"></span>Before cleaning
-            </figcaption>
+
+      <div class="v2-proof-feature" style="margin-top: 0;">
+        <BeforeAfterSlider
+          beforeName="seat-before"
+          afterName="seat-after"
+          beforeAlt="Before cleaning: marked grey passenger seat, dust around the console and debris along the seat rail"
+          afterAlt="After cleaning: the same passenger seat with cleaner fabric, console and rail, photographed in sunlight"
+          caption="The same vehicle’s passenger seat, with no retouching of fabric or wear"
+        />
+        <div>
+          <h3>Targeted fabric &amp; rail detailing</h3>
+          <p style="margin-top: 8px; font-size: 14px; color: var(--ink-2);">
+            We clean the seat fabric thoroughly and work into the gaps around the rails and centre
+            console. Those easily missed areas make a real difference to how fresh the whole cabin
+            feels.
+          </p>
+          <div class="v2-panel-actions">
+            <a class="v2-btn v2-btn--primary v2-btn--sm" href="/booking/?service=interior-deep-clean">
+              Discuss your interior clean →
+            </a>
+            <a class="v2-btn v2-btn--outline v2-btn--sm" href="/valeting/">
+              Valeting packages
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="v2-story-trio" style="margin-top: 24px;">
+        <span class="v2-eyebrow">Range Rover Sport · Ceramic Coating Preparation</span>
+        <h3 style="font-size: 19px; margin-top: 4px;">From first inspection to finished gloss</h3>
+        <div class="v2-story-photos" style="margin-top: 12px;">
+          <figure class="v2-story-step">
+            <Photo
+              name="range-assessment"
+              alt="Fine marks and droplets visible on the Range Rover door before machine preparation"
+              sizes="(max-width: 760px) 100vw, 320px"
+            />
+            <figcaption><strong>Before</strong> · Door paint check</figcaption>
           </figure>
-          <figure>
-            <div class="gallery-comparison-image">
-              <Photo
-                name="seat-after"
-                alt="After cleaning: the same passenger seat with cleaner fabric, console and rail, photographed in sunlight"
-                sizes="(max-width: 700px) 44vw, 26vw"
-              />
-            </div>
-            <figcaption>
-              <span
-                class="gallery-condition-dot gallery-condition-dot--after"
-                aria-hidden="true"
-              ></span>
-              After cleaning
-            </figcaption>
+          <figure class="v2-story-step">
+            <Photo
+              name="polishing"
+              alt="Machine polisher refining the grey Range Rover door during preparation"
+              sizes="(max-width: 760px) 100vw, 320px"
+            />
+            <figcaption><strong>During</strong> · Machine polishing</figcaption>
+          </figure>
+          <figure class="v2-story-step">
+            <Photo
+              name="range-detail"
+              alt="Finished Range Rover bonnet and headlight reflecting the sky after the detail"
+              sizes="(max-width: 760px) 100vw, 320px"
+            />
+            <figcaption><strong>After</strong> · Finished bonnet</figcaption>
           </figure>
         </div>
-        <p class="gallery-comparison-note">
-          The same vehicle’s passenger seat, photographed from different angles and in different
-          light. No retouching of the fabric or marks.
+        <p class="v2-ba-caption" style="margin-top: 10px;">
+          Photographs from the same job showing different panels, angles and lighting. They document
+          preparation and finish rather than claim a fixed defect-removal percentage.
         </p>
       </div>
     </div>
   </section>
 
-  <DetailStory />
-  <section class="gallery-film" aria-labelledby="film-heading">
-    <div class="container gallery-film-inner">
-      <div class="gallery-film-copy">
-        <p class="gallery-kicker">Captured on the job</p>
-        <h2 id="film-heading">
-          Finished paintwork.
-          <br />
-          On video.
-        </h2>
-        <p id="video-description">
-          Follow the reflections along this green BMW’s side panel after a ceramic coating detail. A
-          short, silent look at the finished paintwork.
+  <section class="v2-section" aria-labelledby="film-heading">
+    <div class="v2-container v2-detail-split">
+      <div>
+        <span class="v2-eyebrow">Captured on the job</span>
+        <h2 id="film-heading" style="margin-top: 4px;">Finished paintwork on video</h2>
+        <p id="video-description" style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
+          Follow the reflections along this emerald green BMW’s side panel after a ceramic coating
+          detail. A short, silent look at the finished paintwork.
         </p>
-        <p class="gallery-film-note">Real footage. No colour grading or retouching.</p>
-        <a class="text-link" href="/ceramic-coating/">
-          Discover the coating package <Icon />
-        </a>
-      </div>
-      <div class="gallery-film-stage">
-        <span class="gallery-film-word" aria-hidden="true">
-          In motion.
-        </span>
-        <div class="gallery-film-player" data-video-shell>
-          <video
-            controls
-            playsinline
-            preload="none"
-            poster="/media/bmw-finish-poster.webp"
-            aria-label="Silent video showing reflections along the green BMW’s finished side panel"
-            aria-describedby="video-description"
-          >
-            <source src="/media/bmw-finish.mp4" type="video/mp4" />
-            <p>
-              Your browser cannot play this video.{' '}
-              <a href="/media/bmw-finish.mp4">Download the finish detail clip</a>.
-            </p>
-          </video>
-          <button
-            class="media-play-button"
-            type="button"
-            data-video-play
-            aria-label="Play the BMW finish video"
-          >
-            <span class="media-play-icon" aria-hidden="true">
-              ▶
-            </span>
-            <span>Play video</span>
-          </button>
+        <p style="margin-top: 8px; font-size: 13px; color: var(--muted);">
+          Real footage. No colour grading or retouching.
+        </p>
+        <div class="v2-panel-actions">
+          <a class="v2-btn v2-btn--primary" href="/ceramic-coating/">
+            Discover the coating package →
+          </a>
         </div>
-        <p class="gallery-film-caption">
-          BMW <span>Ceramic coating detail</span>
-        </p>
+      </div>
+
+      <figure class="v2-media-card v2-video-shell" data-video-shell>
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster="/media/bmw-finish-poster.webp"
+          aria-label="Silent video showing reflections along the green BMW’s finished side panel"
+          aria-describedby="video-description"
+        >
+          <source src="/media/bmw-finish.mp4" type="video/mp4" />
+          <p>
+            Your browser cannot play this video.{' '}
+            <a href="/media/bmw-finish.mp4">Download the finish detail clip</a>.
+          </p>
+        </video>
+        <button
+          class="v2-video-play"
+          type="button"
+          data-video-play
+          aria-label="Play the BMW finish video"
+        >
+          <span aria-hidden="true">▶</span>
+          <span>Play video</span>
+        </button>
+        <figcaption style="background: var(--bg);">
+          BMW: Ceramic coating detail
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="v2-section v2-section--tint" style="border-bottom: 0;">
+    <div class="v2-container">
+      <div class="v2-cta-banner">
+        <div>
+          <h2>Want results like these for your car?</h2>
+          <p>
+            Build a guide estimate in seconds or message us a few photos on WhatsApp for tailored
+            advice.
+          </p>
+        </div>
+        <div class="v2-cta-actions">
+          <a class="v2-btn v2-btn--primary" href={business.phoneHref}>
+            <Icon name="phone" size={15} />
+            Call {business.phone}
+          </a>
+          <a
+            class="v2-btn v2-btn--whatsapp"
+            href={business.whatsappHref}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="whatsapp" size={15} />
+            WhatsApp
+          </a>
+          <a class="v2-btn v2-btn--outline" href="/#estimator" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">
+            Check prices
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <dialog id="gallery-dialog" class="gallery-lightbox" aria-labelledby="dialog-caption">
-    <button class="dialog-close" aria-label="Close enlarged photo">
-      <Icon name="close" size={24} />
-    </button>
+  <dialog id="gallery-dialog" class="v2-lightbox" aria-labelledby="dialog-caption">
+    <div class="v2-lightbox-head">
+      <div class="v2-lightbox-nav">
+        <button
+          type="button"
+          id="gallery-prev"
+          class="v2-lightbox-step"
+          aria-label="Previous photo"
+        >
+          ← Prev
+        </button>
+        <span id="gallery-pos" class="v2-lightbox-pos" aria-live="polite"></span>
+        <button
+          type="button"
+          id="gallery-next"
+          class="v2-lightbox-step"
+          aria-label="Next photo"
+        >
+          Next →
+        </button>
+      </div>
+      <button type="button" class="dialog-close" aria-label="Close enlarged photo">
+        <Icon name="close" size={18} />
+      </button>
+    </div>
     <img id="dialog-image" alt="" width="1200" height="1600" />
     <p id="dialog-caption"></p>
   </dialog>
-  <CTA />
-</Layout>
+</V2Layout>
 
-<script>
-  import gsap from 'gsap';
-  const galleryMotion = gsap.matchMedia();
-  galleryMotion.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap
-      .timeline({ defaults: { ease: 'power3.out', duration: 1 } })
-      .from('.gallery-hero h1 span', { y: 48, autoAlpha: 0, stagger: 0.12, clearProps: 'all' })
-      .from('.gallery-hero-main img', { scale: 1.07, duration: 1.4, clearProps: 'transform' }, 0)
-      .from('.gallery-hero-inset', { y: 36, rotation: -3, autoAlpha: 0, clearProps: 'all' }, 0.25)
-      .from(
-        '.gallery-hero-description, .gallery-browse',
-        { y: 12, autoAlpha: 0, stagger: 0.08, clearProps: 'all' },
-        0.35,
+<script is:inline>
+  (() => {
+    const filters = document.querySelector('.filter-buttons');
+    const items = Array.from(document.querySelectorAll('.gallery-item'));
+    const countEl = document.getElementById('gallery-count');
+
+    if (filters && items.length && countEl) {
+      const buttons = Array.from(filters.querySelectorAll('button[data-filter]'));
+
+      function filterWork(value, updateURL = true) {
+        if (!buttons.some((b) => b.dataset.filter === value)) value = 'all';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === value)));
+        items.forEach((item) => {
+          item.hidden = value !== 'all' && item.dataset.category !== value;
+        });
+        const count = items.filter((item) => !item.hidden).length;
+        countEl.textContent = `${count} selected ${count === 1 ? 'detail' : 'details'}`;
+        if (updateURL) {
+          const url = new URL(location.href);
+          if (value === 'all') url.searchParams.delete('filter');
+          else url.searchParams.set('filter', value);
+          history.pushState({}, '', url);
+        }
+      }
+
+      buttons.forEach((btn) =>
+        btn.addEventListener('click', () => filterWork(btn.dataset.filter || 'all')),
       );
-    const filters = document.querySelector('.gallery-collection .filter-buttons');
-    const animateSelection = () => {
-      requestAnimationFrame(() => {
-        gsap.fromTo(
-          '.gallery-piece:not([hidden])',
-          { y: 18, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.45,
-            stagger: 0.035,
-            ease: 'power2.out',
-            overwrite: true,
-            clearProps: 'all',
-          },
-        );
+      filterWork(new URLSearchParams(location.search).get('filter') || 'all', false);
+      window.addEventListener('popstate', () =>
+        filterWork(new URLSearchParams(location.search).get('filter') || 'all', false),
+      );
+    }
+
+    const dialog = document.getElementById('gallery-dialog');
+    if (dialog) {
+      let opener = null;
+      let activeIndex = 0;
+      const dialogImg = dialog.querySelector('#dialog-image');
+      const dialogCaption = dialog.querySelector('#dialog-caption');
+      const dialogPos = dialog.querySelector('#gallery-pos');
+      const prevBtn = dialog.querySelector('#gallery-prev');
+      const nextBtn = dialog.querySelector('#gallery-next');
+      const closeBtn = dialog.querySelector('.dialog-close');
+
+      const getVisibleLinks = () =>
+        Array.from(document.querySelectorAll('.gallery-item:not([hidden]) .gallery-open'));
+
+      function showLink(link, list) {
+        const thumbImg = link.querySelector('img');
+        if (dialogImg) {
+          dialogImg.src = link.href;
+          dialogImg.alt = thumbImg ? thumbImg.alt : '';
+        }
+        if (dialogCaption) {
+          dialogCaption.textContent = link.dataset.title || '';
+        }
+        if (dialogPos) {
+          dialogPos.textContent = list.length > 1 ? `${activeIndex + 1} / ${list.length}` : '';
+        }
+        const hideSteps = list.length <= 1;
+        if (prevBtn) prevBtn.hidden = hideSteps;
+        if (nextBtn) nextBtn.hidden = hideSteps;
+      }
+
+      function stepDialog(delta) {
+        const list = getVisibleLinks();
+        if (list.length <= 1) return;
+        activeIndex = (activeIndex + delta + list.length) % list.length;
+        opener = list[activeIndex];
+        showLink(list[activeIndex], list);
+      }
+
+      document.querySelectorAll('.gallery-open').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          opener = link;
+          const list = getVisibleLinks();
+          activeIndex = Math.max(0, list.indexOf(link));
+          showLink(link, list);
+          dialog.showModal();
+        });
       });
-    };
-    filters?.addEventListener('click', animateSelection);
-    return () => filters?.removeEventListener('click', animateSelection);
-  });
+
+      prevBtn?.addEventListener('click', () => stepDialog(-1));
+      nextBtn?.addEventListener('click', () => stepDialog(1));
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepDialog(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepDialog(1);
+        }
+      });
+
+      closeBtn?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) {
+          const r = dialog.getBoundingClientRect();
+          if (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          ) {
+            dialog.close();
+          }
+        }
+      });
+      dialog.addEventListener('close', () => opener?.focus());
+    }
+
+    document.querySelectorAll('[data-video-shell]').forEach((shell) => {
+      const video = shell.querySelector('video');
+      const playButton = shell.querySelector('[data-video-play]');
+      if (!video || !playButton) return;
+      const sync = () => {
+        playButton.hidden = !video.paused;
+      };
+      playButton.addEventListener('click', () => video.play().catch(sync));
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      video.addEventListener('ended', sync);
+      sync();
+    });
+  })();
 </script>

@@ -1,0 +1,856 @@
+---
+import Icon from './Icon.astro';
+import data from '../../content/services.json';
+import { business } from '../data/business';
+
+const byId = (id: string) => data.services.find((s) => s.id === id)!;
+
+const vehicleSizes = [
+  { id: 'small', label: 'Small', examples: 'Corsa, Fiesta, Mini, Polo' },
+  { id: 'medium', label: 'Medium', examples: 'Astra, Golf, Focus, 3 Series' },
+  { id: 'large', label: 'Large / SUV', examples: 'Insignia, Qashqai, X5, Range Rover' },
+  { id: 'xl', label: '7-Seater / Van', examples: 'Zafira, Discovery, Transporter, MPV' },
+];
+
+const serviceOptions = [
+  {
+    id: 'full-valet',
+    name: byId('full-valet').name,
+    shortDesc: 'Deep interior shampoo, steam clean & exterior gloss sealant',
+    base: byId('full-valet').price.amount!,
+    qualifier: byId('full-valet').price.qualifier,
+    display: byId('full-valet').price.display,
+    dotColor: 'teal',
+    duration: 'Approx. 3–4 hours',
+    badge: 'Most Popular',
+    depositNote: '',
+    includes: byId('full-valet').includes,
+    specs: { gloss: [62, 'Gloss sealant'], protect: [25, 'Short-term'], refine: [18, 'Hand wash'] },
+    timeSplit: [25, 55, 20],
+    hours: [3, 4],
+  },
+  {
+    id: 'essential-clean',
+    name: byId('essential-clean').name,
+    shortDesc: 'Regular hand wash, wheels, cabin vacuum & spray sealant',
+    base: byId('essential-clean').price.amount!,
+    qualifier: byId('essential-clean').price.qualifier,
+    display: byId('essential-clean').price.display,
+    dotColor: 'teal',
+    duration: byId('essential-clean').duration || 'Approx. 2 hours',
+    badge: 'Regular Upkeep',
+    depositNote: '',
+    includes: byId('essential-clean').includes,
+    specs: { gloss: [45, 'Spray sealant'], protect: [15, 'Short-term'], refine: [12, 'Hand wash'] },
+    timeSplit: [30, 50, 20],
+    hours: [2, 2],
+  },
+  {
+    id: 'interior-deep-clean',
+    name: byId('interior-deep-clean').name,
+    shortDesc: 'Seats, carpets, plastics & boot shampoo, steam & wet-vac reset',
+    base: byId('interior-deep-clean').price.amount!,
+    qualifier: byId('interior-deep-clean').price.qualifier,
+    display: byId('interior-deep-clean').price.display,
+    dotColor: 'teal',
+    duration: byId('interior-deep-clean').duration || 'Approx. 2–3 hours',
+    badge: '',
+    depositNote: '',
+    includes: byId('interior-deep-clean').includes,
+    specs: { gloss: [20, 'Cabin focus'], protect: [15, 'Interior'], refine: [10, 'Cabin only'] },
+    timeSplit: [25, 60, 15],
+    hours: [2, 3],
+  },
+  {
+    id: 'paint-enhancement',
+    name: byId('paint-enhancement').name,
+    shortDesc: 'Single-stage machine polish for light marks & restored gloss',
+    base: byId('paint-enhancement').price.amount!,
+    qualifier: byId('paint-enhancement').price.qualifier,
+    display: byId('paint-enhancement').price.display,
+    dotColor: 'amber',
+    duration: byId('paint-enhancement').duration || 'Approx. 3–4 hours',
+    badge: '',
+    depositNote: '',
+    includes: byId('paint-enhancement').includes,
+    specs: { gloss: [82, 'Restored gloss'], protect: [40, 'Up to 3 mos'], refine: [72, '1-stage polish'] },
+    timeSplit: [32, 48, 20],
+    hours: [3, 4],
+  },
+  {
+    id: 'paint-correction',
+    name: byId('paint-correction').name,
+    shortDesc: 'More intensive machine polishing for noticeable swirls & dullness',
+    base: byId('paint-correction').price.amount!,
+    qualifier: byId('paint-correction').price.qualifier,
+    display: byId('paint-correction').price.display,
+    dotColor: 'amber',
+    duration: byId('paint-correction').duration || 'Approx. 5 hours',
+    badge: '',
+    depositNote: '',
+    includes: byId('paint-correction').includes,
+    specs: { gloss: [95, 'Deep clarity'], protect: [40, 'Up to 3 mos'], refine: [100, 'Multi-stage'] },
+    timeSplit: [25, 60, 15],
+    hours: [5, 6],
+  },
+  {
+    id: 'ceramic-coating',
+    name: byId('ceramic-coating').name,
+    shortDesc: 'Autosmart Matrix Blue · Includes single-stage polish, glass & wheel faces',
+    base: byId('ceramic-coating').price.amount!,
+    qualifier: byId('ceramic-coating').price.qualifier,
+    display: byId('ceramic-coating').price.display,
+    dotColor: 'blue',
+    duration: byId('ceramic-coating').duration || 'Approx. one full day',
+    badge: '3-Yr Protection',
+    depositNote: '20% booking deposit applies',
+    includes: byId('ceramic-coating').includes,
+    specs: { gloss: [95, 'High gloss'], protect: [100, 'Up to 3 yrs'], refine: [75, '1-stage polish'] },
+    timeSplit: [28, 42, 30],
+    hours: [7, 8],
+  },
+];
+
+const addons = [
+  {
+    id: 'headlight-restoration',
+    name: 'Headlight Restoration',
+    detail: 'Wet sand, 2-stage polish & 3-year ceramic coating',
+    price: byId('headlight-restoration').price.amount!,
+    qualifier: byId('headlight-restoration').price.qualifier,
+    display: `+£${byId('headlight-restoration').price.amount}`,
+    extraHours: 1,
+    includedIn: [] as string[],
+  },
+  {
+    id: 'paint-decontamination',
+    name: 'Paint Decontamination',
+    detail: 'Tar, iron fallout & clay-bar treatment',
+    price: byId('paint-decontamination').price.amount!,
+    qualifier: byId('paint-decontamination').price.qualifier,
+    display: `+From £${byId('paint-decontamination').price.amount}`,
+    extraHours: 1,
+    includedIn: ['ceramic-coating', 'paint-correction', 'paint-enhancement'],
+  },
+  {
+    id: 'interior-deep-clean-addon',
+    name: 'Interior Deep Clean',
+    detail: 'Seat & carpet shampoo, wet-vac extraction & steam clean',
+    price: byId('interior-deep-clean').price.amount!,
+    qualifier: byId('interior-deep-clean').price.qualifier,
+    display: `+From £${byId('interior-deep-clean').price.amount}`,
+    extraHours: 2,
+    includedIn: ['full-valet', 'interior-deep-clean'],
+  },
+];
+
+const defaultService = serviceOptions[0];
+const defaultSize = vehicleSizes[1];
+---
+
+<section class="v2-section v2-section--tint" id="estimator" aria-labelledby="estimator-title">
+  <div class="v2-container">
+    <div class="v2-section-head v2-section-head--split">
+      <div>
+        <span class="v2-eyebrow">Prices &amp; Package Builder</span>
+        <h2 id="estimator-title">Clear prices for your car, from a £45 clean upwards</h2>
+      </div>
+      <p class="v2-lead">
+        Every make and model is welcome. Pick your car size and treatment to see our published
+        starting or fixed prices, then give us a call or send your details straight to WhatsApp.
+      </p>
+    </div>
+
+    <div class="v2-builder-layout">
+      <div class="v2-builder-steps">
+        <!-- Step 1: Vehicle size -->
+        <div class="v2-step-block" data-step="1" data-step-active="true">
+          <div class="v2-step-title">
+            <span class="v2-step-num">1</span>
+            <h3>Your vehicle size</h3>
+          </div>
+          <div class="v2-model-lookup">
+            <label for="builder-model-lookup" class="sr-only">Quick UK car model size helper</label>
+            <input
+              id="builder-model-lookup"
+              type="search"
+              placeholder="Not sure? Type your car (e.g. Corsa, Insignia, Golf, Qashqai)…"
+              maxlength="40"
+              autocomplete="off"
+            />
+            <span id="builder-model-hint" class="v2-model-hint" aria-live="polite"></span>
+          </div>
+          <div class="v2-size-grid" role="group" aria-label="Vehicle size">
+            {vehicleSizes.map((size) => (
+              <button
+                type="button"
+                class="v2-choice-card"
+                data-builder-size={size.id}
+                aria-pressed={size.id === defaultSize.id ? 'true' : 'false'}
+              >
+                {size.id === 'small' && (
+                  <svg class="v2-car-graphic" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                    <ellipse class="car-shadow" cx="32" cy="24.5" rx="22" ry="1.8" />
+                    <path class="car-body" d="M9 19.5h46l-1.5-5-7.5-1-6.5-5.5H23l-7 5.5-5 1.5-2 4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path class="car-glass" d="M24 9.5h13.5l4.8 4.2H18.5L24 9.5Z" />
+                    <circle class="car-wheel" cx="19" cy="20" r="3.9" stroke="currentColor" stroke-width="1.6" />
+                    <circle class="car-hub" cx="19" cy="20" r="1.4" />
+                    <circle class="car-wheel" cx="46" cy="20" r="3.9" stroke="currentColor" stroke-width="1.6" />
+                    <circle class="car-hub" cx="46" cy="20" r="1.4" />
+                  </svg>
+                )}
+                {size.id === 'medium' && (
+                  <svg class="v2-car-graphic" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                    <ellipse class="car-shadow" cx="32" cy="24.5" rx="24" ry="1.8" />
+                    <path class="car-body" d="M6 19.5h52l-1.5-4.5-9.5-1.5-7.5-6H22l-8.5 6-5.5 1.5L6 19.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path class="car-glass" d="M22.8 9h15.2l5.8 4.5H16.5L22.8 9Z" />
+                    <circle class="car-wheel" cx="17" cy="20" r="3.9" stroke="currentColor" stroke-width="1.6" />
+                    <circle class="car-hub" cx="17" cy="20" r="1.4" />
+                    <circle class="car-wheel" cx="48" cy="20" r="3.9" stroke="currentColor" stroke-width="1.6" />
+                    <circle class="car-hub" cx="48" cy="20" r="1.4" />
+                  </svg>
+                )}
+                {size.id === 'large' && (
+                  <svg class="v2-car-graphic" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                    <ellipse class="car-shadow" cx="32" cy="24.5" rx="25" ry="1.8" />
+                    <path class="car-body" d="M5 19.5h54l-1-6.5-5.5-7H18.5L10.5 13l-4.5 1.5-1 5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path class="car-glass" d="M19.5 7.5h22.5l4.2 5H13.5l6-5Z" />
+                    <circle class="car-wheel" cx="17" cy="20" r="4.2" stroke="currentColor" stroke-width="1.6" />
+                    <circle class="car-hub" cx="17" cy="20" r="1.5" />
+                    <circle class="car-wheel" cx="47" cy="20" r="4.2" stroke="currentColor" stroke-width="1.6" />
+                    <circle class="car-hub" cx="47" cy="20" r="1.5" />
+                  </svg>
+                )}
+                {size.id === 'xl' && (
+                  <svg class="v2-car-graphic" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                    <ellipse class="car-shadow" cx="32" cy="24.5" rx="25" ry="1.8" />
+                    <path class="car-body" d="M5 19.5h54V8c0-1.5-1-2.5-2.5-2.5H16L9 12l-3.5 2-.5 5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path class="car-glass" d="M17 7.2h16v4.8H11.2L17 7.2Zm18.5 0H55v4.8H35.5V7.2Z" />
+                    <circle class="car-wheel" cx="17" cy="20" r="4.1" stroke="currentColor" stroke-width="1.6" />
+                    <circle class="car-hub" cx="17" cy="20" r="1.5" />
+                    <circle class="car-wheel" cx="48" cy="20" r="4.1" stroke="currentColor" stroke-width="1.6" />
+                    <circle class="car-hub" cx="48" cy="20" r="1.5" />
+                  </svg>
+                )}
+                <span class="v2-choice-title">{size.label}</span>
+                <span class="v2-choice-sub">{size.examples}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Step 2: Core Service -->
+        <div class="v2-step-block" data-step="2">
+          <div class="v2-step-title">
+            <span class="v2-step-num">2</span>
+            <h3>What does your car need?</h3>
+          </div>
+          <div class="v2-service-grid" role="group" aria-label="Primary detailing service">
+            {serviceOptions.map((srv) => (
+              <button
+                type="button"
+                class="v2-service-card"
+                data-builder-service={srv.id}
+                aria-pressed={srv.id === defaultService.id ? 'true' : 'false'}
+              >
+                <div style="width: 100%;">
+                  <div class="v2-service-top">
+                    <span class="v2-service-name" style="display: inline-flex; align-items: center; gap: 7px;">
+                      <span class={`v2-cat-dot v2-cat-dot--${srv.dotColor}`} aria-hidden="true"></span>
+                      {srv.name}
+                    </span>
+                    {srv.badge && <span class="v2-service-tag">{srv.badge}</span>}
+                  </div>
+                  <p class="v2-choice-sub" style="margin-top: 4px;">
+                    {srv.shortDesc}
+                  </p>
+                </div>
+                <div class="v2-service-meta">
+                  <span>{srv.display}</span>
+                  <span>{srv.duration}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Step 3: Optional Add-ons -->
+        <div class="v2-step-block" data-step="3">
+          <div class="v2-step-title">
+            <span class="v2-step-num">3</span>
+            <h3>Optional extras</h3>
+          </div>
+          <div class="v2-addon-list" role="group" aria-label="Optional add-on services">
+            {addons.map((addon) => {
+              const isIncluded = addon.includedIn.includes(defaultService.id);
+              return (
+                <button
+                  type="button"
+                  class="v2-addon-item"
+                  data-builder-addon={addon.id}
+                  data-included={isIncluded ? 'true' : 'false'}
+                  aria-pressed="false"
+                  disabled={isIncluded}
+                >
+                  <span class="v2-addon-left">
+                    <span class="v2-addon-check" aria-hidden="true">
+                      <Icon name="check" size={12} />
+                    </span>
+                    <span>
+                      <span class="v2-choice-title" style="display: block;">{addon.name}</span>
+                      <span class="v2-choice-sub">{addon.detail}</span>
+                    </span>
+                  </span>
+                  <span
+                    class:list={['v2-addon-price', { 'v2-addon-price--included': isIncluded }]}
+                    data-addon-badge
+                  >
+                    {isIncluded ? 'Included' : addon.display}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <label class="v2-multicar-toggle">
+            <input type="checkbox" id="builder-multicar" />
+            <span>Booking a 2nd car at the same address (mention when enquiring)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Sticky Summary Card -->
+      <aside class="v2-summary-card" data-gloss-sweep aria-live="polite">
+        <div class="v2-summary-head">
+          <div>
+            <p class="v2-summary-kicker">Selected package</p>
+            <h3 id="builder-summary-service">{defaultService.name}</h3>
+          </div>
+          <div class="v2-summary-head-right">
+            <span class="v2-size-badge" id="builder-summary-size">{defaultSize.label}</span>
+            <button type="button" id="builder-copy" class="v2-summary-reset">Copy</button>
+            <button type="button" id="builder-reset" class="v2-summary-reset" hidden>Reset</button>
+          </div>
+        </div>
+
+        <div class="v2-price-box">
+          <div class="v2-price-row">
+            <span class="v2-price-amount" id="builder-price-range">
+              {defaultService.display}
+            </span>
+            <span class="v2-price-duration" id="builder-duration">{defaultService.duration}</span>
+          </div>
+          <p class="v2-price-note" id="builder-price-note">
+            Starting price. Vehicle size and condition may affect the final quote, always agreed upfront.
+          </p>
+          <p class="v2-deposit-note" id="builder-deposit-note" hidden>
+            20% booking deposit applies for 3-year Ceramic Coating
+          </p>
+        </div>
+
+        <div class="v2-spec-meters" aria-label="Package capability comparison">
+          <div class="v2-spec-row">
+            <div class="v2-spec-head">
+              <span>Gloss &amp; Clarity</span>
+              <span class="v2-spec-val" id="meter-gloss-val">{defaultService.specs.gloss[1]}</span>
+            </div>
+            <div class="v2-spec-track">
+              <span
+                class="v2-spec-fill"
+                id="meter-gloss-bar"
+                style={`width: ${defaultService.specs.gloss[0]}%`}
+              ></span>
+            </div>
+          </div>
+
+          <div class="v2-spec-row">
+            <div class="v2-spec-head">
+              <span>Protection</span>
+              <span class="v2-spec-val" id="meter-protect-val">{defaultService.specs.protect[1]}</span>
+            </div>
+            <div class="v2-spec-track">
+              <span
+                class="v2-spec-fill"
+                id="meter-protect-bar"
+                style={`width: ${defaultService.specs.protect[0]}%`}
+              ></span>
+            </div>
+          </div>
+
+          <div class="v2-spec-row">
+            <div class="v2-spec-head">
+              <span>Paint Refinement</span>
+              <span class="v2-spec-val" id="meter-refine-val">{defaultService.specs.refine[1]}</span>
+            </div>
+            <div class="v2-spec-track">
+              <span
+                class="v2-spec-fill"
+                id="meter-refine-bar"
+                style={`width: ${defaultService.specs.refine[0]}%`}
+              ></span>
+            </div>
+          </div>
+
+          <div class="v2-time-breakdown" aria-label="Time allocation">
+            <div class="v2-spec-head">
+              <span>Time on driveway</span>
+              <span class="v2-spec-val" id="time-split-label">Prep · Core Work · Finish</span>
+            </div>
+            <div class="v2-time-track">
+              <span class="v2-time-seg v2-time-seg--prep" id="time-seg-prep" style={`width: ${defaultService.timeSplit[0]}%`}></span>
+              <span class="v2-time-seg v2-time-seg--core" id="time-seg-core" style={`width: ${defaultService.timeSplit[1]}%`}></span>
+              <span class="v2-time-seg v2-time-seg--finish" id="time-seg-finish" style={`width: ${defaultService.timeSplit[2]}%`}></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="v2-includes">
+          <p class="v2-includes-label">Included in this package</p>
+          <ul id="builder-includes-list">
+            {defaultService.includes.map((item) => (
+              <li>
+                <Icon name="check" size={14} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="v2-summary-inputs">
+          <div class="v2-field">
+            <label for="builder-car">Car make &amp; model (optional)</label>
+            <input id="builder-car" type="text" placeholder="e.g. Vauxhall Corsa" maxlength="60" />
+          </div>
+          <div class="v2-field">
+            <label for="builder-postcode">Postcode (optional)</label>
+            <input
+              id="builder-postcode"
+              type="text"
+              placeholder="e.g. DL1 1AA"
+              maxlength="12"
+              style="text-transform: uppercase;"
+            />
+          </div>
+        </div>
+
+        <div class="v2-summary-actions">
+          <a
+            class="v2-btn v2-btn--primary v2-btn--full"
+            href={business.phoneHref}
+          >
+            <Icon name="phone" size={16} />
+            Call {business.phone}
+          </a>
+          <a
+            id="builder-whatsapp-link"
+            class="v2-btn v2-btn--whatsapp v2-btn--full"
+            href={business.whatsappHref}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="whatsapp" size={16} />
+            Send this on WhatsApp
+          </a>
+          <a
+            id="builder-booking-link"
+            class="v2-btn v2-btn--outline v2-btn--full"
+            href={`/booking/?service=${defaultService.id}`}
+          >
+            Request quote by form or email
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="v2-specialist-strip">
+      <span>
+        <strong>Looking for something else?</strong> We also arrange regular Maintenance Plans,
+        Caravan &amp; Motorhome cleaning, and PPF enquiries.
+      </span>
+      <span class="v2-specialist-links">
+        <a href="/booking/">Enquire about Maintenance, Caravans or PPF →</a>
+        <a href="/services/">View full 11-service menu →</a>
+      </span>
+    </div>
+  </div>
+</section>
+
+<script
+  is:inline
+  define:vars={{
+    vehicleSizes,
+    serviceOptions,
+    addons,
+    whatsappBase: business.whatsapp,
+  }}
+>
+  (() => {
+    let isModified = false;
+
+    const state = {
+      sizeId: 'medium',
+      serviceId: 'full-valet',
+      addonIds: new Set(),
+      car: '',
+      postcode: '',
+      multicar: false,
+    };
+
+    const ukModels = {
+      small: ['fiesta', 'corsa', 'polo', 'mini', 'yaris', 'ka', 'aygo', '500', 'clio', 'ibiza', 'fabia', 'swift', 'up', 'picanto', 'i10', 'jazz', 'adam', 'micra', 'c1', '108', 'twingo', 'sandero', 'viva'],
+      medium: ['golf', 'focus', 'astra', 'a3', '1 series', '2 series', '3 series', 'a-class', 'c-class', 'civic', 'leon', 'octavia', 'puma', 'juke', 'captur', 't-roc', 'mokka', 'crossland', '208', '2008', '308', 'i30', 'kona', 'niro', 'tt', 'boxster', '911', 'cayman', 'model 3'],
+      large: ['insignia', 'grandland', 'qashqai', 'range rover', 'velar', 'evoque', 'x3', 'x5', 'q5', 'q7', 'tiguan', 'kuga', 'sportage', 'tucson', 'xc40', 'xc60', 'xc90', 'rav4', 'cr-v', 'karoq', 'kodiaq', 'macan', 'cayenne', 'touareg', 'taycan', 'defender', '5 series', 'e-class', 'a6', 'mondeo', 'passat', 'estate', 'touring', 'model y'],
+      xl: ['zafira', 'combo', 'vivaro', 'movano', 'discovery', 'transporter', 'transit', 'trafic', 'sprinter', 'custom', 's-max', 'galaxy', 'sharan', 'alhambra', 'touran', 'v-class', 'multivan', 'caravelle', 'berlingo', 'caddy', 'defender 110', 'defender 130'],
+    };
+
+    const sizeBtns = document.querySelectorAll('[data-builder-size]');
+    const serviceBtns = document.querySelectorAll('[data-builder-service]');
+    const addonBtns = document.querySelectorAll('[data-builder-addon]');
+
+    const elService = document.getElementById('builder-summary-service');
+    const elSize = document.getElementById('builder-summary-size');
+    const elCopy = document.getElementById('builder-copy');
+    const elReset = document.getElementById('builder-reset');
+    const elModelLookup = document.getElementById('builder-model-lookup');
+    const elModelHint = document.getElementById('builder-model-hint');
+    const elMulticar = document.getElementById('builder-multicar');
+    const elRange = document.getElementById('builder-price-range');
+    const elPriceNote = document.getElementById('builder-price-note');
+    const elDuration = document.getElementById('builder-duration');
+    const elDeposit = document.getElementById('builder-deposit-note');
+    const elIncludes = document.getElementById('builder-includes-list');
+    const elWhatsapp = document.getElementById('builder-whatsapp-link');
+    const elBookingLink = document.getElementById('builder-booking-link');
+    const elCar = document.getElementById('builder-car');
+    const elPostcode = document.getElementById('builder-postcode');
+    const elGlossBar = document.getElementById('meter-gloss-bar');
+    const elGlossVal = document.getElementById('meter-gloss-val');
+    const elProtectBar = document.getElementById('meter-protect-bar');
+    const elProtectVal = document.getElementById('meter-protect-val');
+    const elRefineBar = document.getElementById('meter-refine-bar');
+    const elRefineVal = document.getElementById('meter-refine-val');
+    const elTimePrep = document.getElementById('time-seg-prep');
+    const elTimeCore = document.getElementById('time-seg-core');
+    const elTimeFinish = document.getElementById('time-seg-finish');
+    let latestCopySummary = '';
+
+    if (!elService || !elSize || !elRange || !elIncludes || !elWhatsapp) return;
+
+    const checkIconSvg =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>';
+
+    function render(flashPrice = true) {
+      const size = vehicleSizes.find((s) => s.id === state.sizeId) || vehicleSizes[1];
+      const service = serviceOptions.find((s) => s.id === state.serviceId) || serviceOptions[0];
+
+      sizeBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.builderSize === state.sizeId));
+      });
+
+      serviceBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.builderService === state.serviceId));
+      });
+
+      let addonTotal = 0;
+      let hasFromAddon = false;
+      const selectedAddonNames = [];
+
+      addonBtns.forEach((btn) => {
+        const id = btn.dataset.builderAddon;
+        const addon = addons.find((a) => a.id === id);
+        if (!addon) return;
+
+        const isIncluded = addon.includedIn.includes(service.id);
+        const badge = btn.querySelector('[data-addon-badge]');
+
+        if (isIncluded) {
+          state.addonIds.delete(id);
+          btn.disabled = true;
+          btn.dataset.included = 'true';
+          btn.setAttribute('aria-pressed', 'false');
+          if (badge) {
+            badge.textContent = 'Included';
+            badge.classList.add('v2-addon-price--included');
+          }
+        } else {
+          btn.disabled = false;
+          btn.dataset.included = 'false';
+          const active = state.addonIds.has(id);
+          btn.setAttribute('aria-pressed', String(active));
+          if (badge) {
+            badge.textContent = addon.display;
+            badge.classList.remove('v2-addon-price--included');
+          }
+          if (active) {
+            addonTotal += addon.price;
+            if (addon.qualifier === 'from') hasFromAddon = true;
+            selectedAddonNames.push(addon.name);
+          }
+        }
+      });
+
+      const totalAmount = service.base + addonTotal;
+      const isFromPrice = service.qualifier === 'from' || hasFromAddon;
+      const priceText = isFromPrice ? `From £${totalAmount}` : `£${totalAmount}`;
+
+      let extraHours = 0;
+      state.addonIds.forEach((id) => {
+        const a = addons.find((item) => item.id === id);
+        if (a && !a.includedIn.includes(service.id)) extraHours += a.extraHours || 0;
+      });
+
+      elService.textContent = service.name;
+      elSize.textContent = size.label;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (flashPrice && !reduced && elRange.textContent !== priceText) {
+        elRange.classList.remove('is-updated');
+        void elRange.offsetWidth;
+        elRange.classList.add('is-updated');
+      }
+      elRange.textContent = priceText;
+
+      if (elPriceNote) {
+        elPriceNote.textContent = isFromPrice
+          ? `Published starting price. Vehicle size (${size.label}) and condition may affect the final quote, always agreed upfront.`
+          : `Published package price, confirmed upfront after checking your vehicle details.`;
+      }
+
+      if (extraHours > 0 && Array.isArray(service.hours)) {
+        const minH = service.hours[0] + extraHours;
+        const maxH = service.hours[1] + extraHours;
+        elDuration.textContent =
+          minH === maxH ? `Approx. ${minH} hrs (inc. extras)` : `Approx. ${minH}–${maxH} hrs (inc. extras)`;
+      } else {
+        elDuration.textContent = service.duration;
+      }
+
+      if (service.specs) {
+        if (elGlossBar) elGlossBar.style.width = `${service.specs.gloss[0]}%`;
+        if (elGlossVal) elGlossVal.textContent = service.specs.gloss[1];
+        if (elProtectBar) elProtectBar.style.width = `${service.specs.protect[0]}%`;
+        if (elProtectVal) elProtectVal.textContent = service.specs.protect[1];
+        if (elRefineBar) elRefineBar.style.width = `${service.specs.refine[0]}%`;
+        if (elRefineVal) elRefineVal.textContent = service.specs.refine[1];
+      }
+
+      if (Array.isArray(service.timeSplit)) {
+        if (elTimePrep) elTimePrep.style.width = `${service.timeSplit[0]}%`;
+        if (elTimeCore) elTimeCore.style.width = `${service.timeSplit[1]}%`;
+        if (elTimeFinish) elTimeFinish.style.width = `${service.timeSplit[2]}%`;
+      }
+
+      if (elDeposit) {
+        if (service.depositNote) {
+          elDeposit.textContent = `${service.depositNote} for ${service.name}`;
+          elDeposit.hidden = false;
+        } else {
+          elDeposit.hidden = true;
+        }
+      }
+
+      const items = [...service.includes, ...selectedAddonNames.map((n) => `Extra: ${n}`)];
+      elIncludes.innerHTML = items
+        .map(() => `<li>${checkIconSvg}<span></span></li>`)
+        .join('');
+      const spans = elIncludes.querySelectorAll('li span');
+      items.forEach((item, idx) => {
+        if (spans[idx]) spans[idx].textContent = item;
+      });
+
+      const lines = [
+        `Hi, I’d like a quote for my car:`,
+        `• Vehicle size: ${size.label} (${size.examples})`,
+        `• Service: ${service.name} (${priceText})`,
+      ];
+      if (selectedAddonNames.length) {
+        lines.push(`• Extras: ${selectedAddonNames.join(', ')}`);
+      }
+      if (state.multicar) {
+        lines.push(`• Multi-car: 2nd vehicle at same address`);
+      }
+      if (state.car.trim()) lines.push(`• Car: ${state.car.trim()}`);
+      if (state.postcode.trim()) lines.push(`• Postcode: ${state.postcode.trim().toUpperCase()}`);
+      lines.push(`Could we confirm availability and a final quote?`);
+
+      latestCopySummary = lines.join('\n');
+      elWhatsapp.href = `${whatsappBase}?text=${encodeURIComponent(latestCopySummary)}`;
+
+      if (elBookingLink) {
+        const bookingParams = new URLSearchParams();
+        bookingParams.set('service', service.id);
+        if (isModified) {
+          bookingParams.set('size', size.label);
+          if (selectedAddonNames.length) bookingParams.set('extras', selectedAddonNames.join(', '));
+          if (state.car.trim()) bookingParams.set('car', state.car.trim());
+          if (state.postcode.trim()) bookingParams.set('postcode', state.postcode.trim().toUpperCase());
+          if (state.multicar) bookingParams.set('multicar', '1');
+        }
+        elBookingLink.href = `/booking/?${bookingParams.toString()}`;
+      }
+
+      if (elReset) {
+        elReset.hidden = !isModified;
+      }
+    }
+
+    const stepBlocks = Array.from(document.querySelectorAll('.v2-step-block[data-step]'));
+
+    function focusStep(activeStep, doneUpTo, pulseReady = false) {
+      stepBlocks.forEach((block) => {
+        const n = Number(block.dataset.step);
+        block.dataset.stepActive = String(n === activeStep);
+        block.dataset.stepDone = String(n <= doneUpTo);
+      });
+      if (pulseReady && elWhatsapp && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        elWhatsapp.classList.remove('is-ready');
+        void elWhatsapp.offsetWidth;
+        elWhatsapp.classList.add('is-ready');
+      }
+    }
+
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.sizeId = btn.dataset.builderSize || 'medium';
+        isModified = true;
+        render(true);
+        focusStep(2, 1, false);
+      });
+    });
+
+    serviceBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.serviceId = btn.dataset.builderService || 'full-valet';
+        isModified = true;
+        render(true);
+        focusStep(3, 2, true);
+      });
+    });
+
+    addonBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        const id = btn.dataset.builderAddon;
+        if (!id) return;
+        if (state.addonIds.has(id)) state.addonIds.delete(id);
+        else state.addonIds.add(id);
+        isModified = true;
+        render(true);
+        focusStep(3, 2, true);
+      });
+    });
+
+    elCar?.addEventListener('input', () => {
+      state.car = elCar.value;
+      isModified = true;
+      render(false);
+    });
+
+    elPostcode?.addEventListener('input', () => {
+      state.postcode = elPostcode.value;
+      isModified = true;
+      render(false);
+    });
+
+    elMulticar?.addEventListener('change', () => {
+      state.multicar = Boolean(elMulticar.checked);
+      isModified = true;
+      render(false);
+    });
+
+    elModelLookup?.addEventListener('input', () => {
+      const q = elModelLookup.value.trim().toLowerCase();
+      if (!q) {
+        if (elModelHint) elModelHint.textContent = '';
+        return;
+      }
+      let matchedId = '';
+      for (const [bucket, list] of Object.entries(ukModels)) {
+        if (list.some((m) => q.includes(m) || (q.length >= 3 && m.startsWith(q)))) {
+          matchedId = bucket;
+          break;
+        }
+      }
+      if (matchedId) {
+        const sizeObj = vehicleSizes.find((s) => s.id === matchedId);
+        state.sizeId = matchedId;
+        isModified = true;
+        if (elCar && !elCar.value.trim()) {
+          state.car = elModelLookup.value.trim();
+          elCar.value = state.car;
+        }
+        if (elModelHint && sizeObj) elModelHint.textContent = `Matched: ${sizeObj.label}`;
+        render(true);
+      } else if (elModelHint) {
+        elModelHint.textContent = q.length >= 3 ? 'Pick the closest size below' : '';
+      }
+    });
+
+    elCopy?.addEventListener('click', async () => {
+      if (!latestCopySummary) return;
+      try {
+        await navigator.clipboard.writeText(latestCopySummary);
+        elCopy.textContent = 'Copied';
+        setTimeout(() => {
+          elCopy.textContent = 'Copy';
+        }, 1600);
+      } catch {
+        elCopy.textContent = 'Use WhatsApp';
+        setTimeout(() => {
+          elCopy.textContent = 'Copy';
+        }, 1600);
+      }
+    });
+
+    elReset?.addEventListener('click', () => {
+      isModified = false;
+      state.sizeId = 'medium';
+      state.serviceId = 'full-valet';
+      state.addonIds.clear();
+      state.car = '';
+      state.postcode = '';
+      state.multicar = false;
+      if (elCar) elCar.value = '';
+      if (elPostcode) elPostcode.value = '';
+      if (elModelLookup) elModelLookup.value = '';
+      if (elModelHint) elModelHint.textContent = '';
+      if (elMulticar) elMulticar.checked = false;
+      const url = new URL(location.href);
+      ['service', 'size', 'addons'].forEach((k) => url.searchParams.delete(k));
+      history.replaceState({}, '', url);
+      render(true);
+      focusStep(1, 0, false);
+    });
+
+    window.selectBuilderService = (serviceId) => {
+      if (serviceOptions.some((s) => s.id === serviceId)) {
+        state.serviceId = serviceId;
+        isModified = true;
+        render(true);
+      }
+      document.getElementById('estimator')?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    const params = new URLSearchParams(location.search);
+    const urlSize = params.get('size');
+    if (urlSize && vehicleSizes.some((s) => s.id === urlSize)) {
+      state.sizeId = urlSize;
+      isModified = true;
+    }
+    const urlService = params.get('service');
+    if (urlService && serviceOptions.some((s) => s.id === urlService)) {
+      state.serviceId = urlService;
+      isModified = true;
+    }
+    const urlAddons = params.get('addons');
+    if (urlAddons) {
+      urlAddons.split(',').forEach((id) => {
+        if (addons.some((a) => a.id === id)) {
+          state.addonIds.add(id);
+          isModified = true;
+        }
+      });
+    }
+
+    render(false);
+  })();
+</script>

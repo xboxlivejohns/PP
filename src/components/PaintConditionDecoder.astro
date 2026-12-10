@@ -1,0 +1,131 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+
+const levels = [
+  {
+    id: 'haze',
+    dot: 'amber',
+    title: 'Light wash haze & fine spider-webbing',
+    summary: 'Paintwork looks slightly cloudy or dull rather than sharp in direct sun.',
+    outcome: 'Recommended: Paint Enhancement (Single-Stage, £170) to restore depth and crisp gloss.',
+    href: '/booking/?service=paint-enhancement',
+    cta: 'Enquire about Enhancement',
+  },
+  {
+    id: 'swirls',
+    dot: 'blue',
+    title: 'Noticeable circular swirls from washes',
+    summary: 'Visible cobwebbing and dullness across darker or older paintwork panels.',
+    outcome: 'Recommended: Paint Correction (£200) to target deeper swirls where the clear coat allows.',
+    href: '/booking/?service=paint-correction',
+    cta: 'Enquire about Correction',
+  },
+  {
+    id: 'deep',
+    dot: 'indigo',
+    title: 'Deep marks you can catch with a fingernail',
+    summary: 'Scratches down through clear coat to primer, or stone chips and lacquer peel.',
+    outcome: 'Honest limit: Too deep to polish out safely. Send photos so we can give an honest view.',
+    href: '/booking/?service=not-sure',
+    cta: 'Send photos for advice',
+  },
+];
+---
+
+<section class="v2-section" id="paint-condition-guide" aria-labelledby="paint-guide-title">
+  <div class="v2-container">
+    <div class="v2-section-head v2-section-head--split">
+      <div>
+        <span class="v2-eyebrow">Real Job Story &amp; Expectations</span>
+        <h2 id="paint-guide-title">From inspection to finished gloss</h2>
+      </div>
+      <p class="v2-lead">
+        Follow how a real Range Rover job moves from initial paint assessment through machine
+        polishing to the finished vehicle, then pick what matches your own paintwork.
+      </p>
+    </div>
+
+    <div class="v2-torch-grid" data-torch-section>
+      <div class="v2-story-trio" aria-label="Range Rover paint preparation stages">
+        <div class="v2-story-photos">
+          <figure class="v2-story-step">
+            <Photo
+              name="range-assessment"
+              alt="Before: fine marks and droplets visible on the Range Rover door during initial inspection"
+              sizes="(max-width: 760px) 100vw, 180px"
+            />
+            <figcaption><strong>1. Inspect</strong> · Door panel check</figcaption>
+          </figure>
+          <figure class="v2-story-step">
+            <Photo
+              name="polishing"
+              alt="During: machine polisher refining the grey Range Rover door panel"
+              sizes="(max-width: 760px) 100vw, 180px"
+            />
+            <figcaption><strong>2. Polish</strong> · Machine preparation</figcaption>
+          </figure>
+          <figure class="v2-story-step">
+            <Photo
+              name="range-detail"
+              alt="After: finished Range Rover bonnet reflecting the sky after detailing"
+              sizes="(max-width: 760px) 100vw, 180px"
+            />
+            <figcaption><strong>3. Finish</strong> · Completed bonnet</figcaption>
+          </figure>
+        </div>
+        <p class="v2-ba-caption" style="margin-top: 10px;">
+          Real photographs from the same Range Rover job showing different panels, angles and
+          lighting. They document the process rather than claim a fixed defect-removal percentage.
+        </p>
+      </div>
+
+      <div class="v2-condition-list" role="group" aria-label="Match your paintwork condition">
+        {levels.map((lvl, idx) => (
+          <button
+            type="button"
+            class="v2-condition-btn"
+            data-condition-btn={lvl.id}
+            data-outcome={lvl.outcome}
+            data-href={lvl.href}
+            data-cta={lvl.cta}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span class="v2-condition-head">
+              <span class={`v2-cat-dot v2-cat-dot--${lvl.dot}`} aria-hidden="true"></span>
+              <strong>{lvl.title}</strong>
+            </span>
+            <span class="v2-condition-sub">{lvl.summary}</span>
+          </button>
+        ))}
+
+        <div class="v2-condition-outcome" aria-live="polite">
+          <p id="paint-condition-outcome">{levels[0].outcome}</p>
+          <a id="paint-condition-cta" class="v2-btn v2-btn--primary v2-btn--sm" href={levels[0].href}>
+            <span id="paint-condition-cta-label">{levels[0].cta}</span>
+            <Icon name="diagonal" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-torch-section]').forEach((root) => {
+      const btns = Array.from(root.querySelectorAll('[data-condition-btn]'));
+      const outEl = root.querySelector('#paint-condition-outcome');
+      const ctaEl = root.querySelector('#paint-condition-cta');
+      const ctaLabelEl = root.querySelector('#paint-condition-cta-label');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (outEl) outEl.textContent = btn.dataset.outcome || '';
+          if (ctaEl && btn.dataset.href) ctaEl.setAttribute('href', btn.dataset.href);
+          if (ctaLabelEl && btn.dataset.cta) ctaLabelEl.textContent = btn.dataset.cta;
+        });
+      });
+    });
+  })();
+</script>

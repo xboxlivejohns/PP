@@ -1,0 +1,136 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+---
+
+<section
+  class="v2-section v2-section--tint"
+  id="ceramic-aftercare"
+  aria-labelledby="ceramic-aftercare-title"
+>
+  <div class="v2-container">
+    <div class="v2-section-head v2-section-head--split">
+      <div>
+        <span class="v2-eyebrow">Aftercare &amp; Longevity</span>
+        <h2 id="ceramic-aftercare-title">Keeping Matrix Blue performing for years</h2>
+      </div>
+      <div class="v2-aftercare-head-actions">
+        <p class="v2-lead">
+          Simple washing habits protect the hydrophobic top layer and stop fine swirl marks from
+          returning.
+        </p>
+        <button
+          type="button"
+          id="print-care-card"
+          class="v2-btn v2-btn--outline v2-btn--sm"
+        >
+          Print Care Card
+        </button>
+      </div>
+    </div>
+
+    <div class="v2-aftercare-card">
+      <div class="v2-aftercare-compare">
+        <article class="v2-aftercare-col v2-aftercare-col--do">
+          <div class="v2-aftercare-col-head">
+            <span class="v2-aftercare-badge v2-aftercare-badge--good">Recommended habits</span>
+            <h3>Coating-safe hand washing</h3>
+          </div>
+          <ul class="v2-aftercare-list">
+            <li>
+              <Icon name="check" size={16} />
+              <span>Pre-rinse thoroughly so loose road grit is lifted before a wash mitt touches paintwork.</span>
+            </li>
+            <li>
+              <Icon name="check" size={16} />
+              <span>Use a pH-neutral car shampoo with two buckets (or grit guards) and clean microfibre mitts.</span>
+            </li>
+            <li>
+              <Icon name="check" size={16} />
+              <span>Dry with a plush microfibre drying towel rather than letting hard tap water air-dry in direct sun.</span>
+            </li>
+            <li>
+              <Icon name="check" size={16} />
+              <span>Remove bird droppings and tree sap gently with warm water and soft microfibre as soon as spotted.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="v2-aftercare-col v2-aftercare-col--avoid">
+          <div class="v2-aftercare-col-head">
+            <span class="v2-aftercare-badge v2-aftercare-badge--warn">Avoid these</span>
+            <h3>What shortens coating life</h3>
+          </div>
+          <ul class="v2-aftercare-list">
+            <li>
+              <Icon name="close" size={16} />
+              <span>Automatic roller brush washes, where stiff nylon bristles drag dirt across clear coat and dull the gloss.</span>
+            </li>
+            <li>
+              <Icon name="close" size={16} />
+              <span>Strong caustic traffic film removers (TFR) or acidic wheel cleaners that strip or stain trim and top coats.</span>
+            </li>
+            <li>
+              <Icon name="close" size={16} />
+              <span>Old sponges or chamois leathers that trap grit particles against freshly machine-polished paint.</span>
+            </li>
+            <li>
+              <Icon name="close" size={16} />
+              <span>Skipping washes for months in winter, as heavy salt film masks beading until the surface is decontaminated.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="v2-aftercare-seasons">
+        <article class="v2-process-card">
+          <h3>Winter road-salt &amp; grit shield</h3>
+          <p>
+            Teesside winter gritting coats lower doors and rear arches in corrosive brine. A ceramic
+            barrier releases slush more easily during a pre-rinse and shields lacquered wheels from
+            pitting.
+          </p>
+        </article>
+        <article class="v2-process-card">
+          <h3>Best time for new cars</h3>
+          <p>
+            Coating a newer vehicle early locks in factory depth before dealership wash mitts and
+            automatic brushes leave circular swirls, avoiding multi-stage paint correction later.
+          </p>
+        </article>
+        <article class="v2-process-card">
+          <h3>Periodic maintenance check-in</h3>
+          <p>
+            If water beading slows down after winter mileage, a safe decontamination wash restores
+            slickness. Regular Essential Clean visits are always available if you prefer us to
+            handle upkeep.
+          </p>
+        </article>
+      </div>
+
+      <p id="print-care-status" class="v2-aftercare-print-note">
+        Tip: keep a copy in the glovebox, or send a quick WhatsApp message on{' '}
+        <a href={business.whatsappHref} target="_blank" rel="noopener">
+          {business.whatsappNumber}
+        </a>{' '}
+        or call{' '}
+        <a href={business.phoneHref}>
+          {business.phone}
+        </a>{' '}
+        before washing if you ever want product advice.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('print-care-card');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (typeof window.print === 'function') {
+        window.print();
+      }
+    });
+  })();
+</script>

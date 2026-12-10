@@ -1,137 +1,167 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import V2Layout from '../layouts/V2Layout.astro';
 import Photo from '../components/Photo.astro';
-import CTA from '../components/CTA.astro';
-import WorkPreview from '../components/WorkPreview.astro';
 import Icon from '../components/Icon.astro';
 import { business } from '../data/business';
 ---
 
-<Layout
-  title="Meet Your Mobile Detailer in Darlington"
+<V2Layout
+  title="Meet Your Mobile Detailer | Darlington & Teesside"
   description="Personal car care from Polished & Pristine. Fully insured mobile detailing with our own water and power, based in Darlington and covering nearby areas."
 >
-  <section class="split-intro container about-intro">
-    <div>
-      <p class="eyebrow">The person behind the polish</p>
-      <h1>
-        Meet your
-        <br />
-        local
-        <br />
-        detailer.
-      </h1>
-      <p>
-        I’m John, the owner and detailer behind Polished & Pristine. I provide professional mobile
-        car care from my base in Darlington, looking after vehicles at customers’ homes and
-        workplaces.
-      </p>
-      <p>
-        Whether your car needs a thorough clean, machine polishing or ceramic protection, we start
-        by discussing the result you want and what is right for the vehicle.
-      </p>
-      <a class="button" href="/booking/">
-        Get in touch <Icon name="message" />
-      </a>
-    </div>
-    <figure class="split-photo owner-photo">
-      <Photo
-        name="john-on-the-job"
-        alt="John, owner of Polished & Pristine, beside a customer's Range Rover with his polishing equipment"
-        eager
-        sizes="(max-width: 760px) 200px, 280px"
-      />
-      <figcaption>John · Owner and detailer, based in Darlington</figcaption>
-    </figure>
-  </section>
-  <section class="pale-section">
-    <div class="container benefits">
+  <section class="v2-inner-hero" aria-labelledby="about-title">
+    <div class="v2-container v2-hero-grid v2-hero-grid--about">
       <div>
-        <Icon name="message" size={30} />
-        <h2>A direct conversation</h2>
-        <p>
-          Speak with the person doing the work. Discuss the condition, the finish you want and the
-          service that makes sense.
-        </p>
-      </div>
-      <div>
-        <Icon name="pin" size={30} />
-        <h2>Care that comes to you</h2>
-        <p>
-          Professional equipment, our own water and power, and mineral-free water to reduce water
-          spots. Everything comes to your agreed location.
-        </p>
-      </div>
-      <div>
-        <Icon name="shield" size={30} />
-        <h2>Fully insured detailing</h2>
-        <p>
-          Fully insured detailing, with the service and quote agreed before work begins. Any machine
-          polishing is tailored to the condition of your paint.
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="section container area-section" id="service-area">
-    <div>
-      <p class="eyebrow">Based in Darlington</p>
-      <h2>
-        Areas
-        <br />
-        we cover
-      </h2>
-      <p>{business.coverageSummary}</p>
-      <p>Send your postcode with your enquiry so we can confirm availability for your address.</p>
-      <a class="button" href="/areas-covered/">
-        Explore the areas we cover <Icon name="pin" />
-      </a>
-    </div>
-    <div class="area-card">
-      <Icon name="pin" size={32} />
-      <h3>Based in Darlington</h3>
-      <ul>
-        {business.areas.map((area) => (
-          <li>{area}</li>
-        ))}
-      </ul>
-      <p>Nearby towns are a guide. Coverage is confirmed for your postcode.</p>
-    </div>
-  </section>
-  <WorkPreview />
-  <CTA title="Get in touch about your car." />
-</Layout>
+        <nav class="v2-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>About us</span>
+        </nav>
 
-<style>
-  .about-intro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
-    align-items: center;
-  }
-  .about-intro .owner-photo {
-    width: min(100%, 280px);
-    margin: 0;
-    justify-self: center;
-  }
-  .about-intro .owner-photo :global(picture) {
-    height: auto;
-    aspect-ratio: 3 / 4;
-    border-radius: 16px;
-  }
-  .about-intro .owner-photo :global(img) {
-    transform: scaleX(-1);
-    object-position: center;
-  }
-  .about-intro .owner-photo figcaption {
-    font-size: 13px;
-    line-height: 1.6;
-    letter-spacing: 0;
-  }
-  @media (max-width: 760px) {
-    .about-intro {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .about-intro .owner-photo {
-      width: min(100%, 200px);
-      justify-self: start;
-    }
-  }
-</style>
+        <span class="v2-eyebrow">The Person Behind the Polish</span>
+        <h1 id="about-title" style="margin-top: 6px;">Meet your local detailer</h1>
+
+        <p style="margin-top: 12px; font-size: 16px; color: var(--ink-2); max-width: 54ch;">
+          I’m John, the owner and detailer behind Polished &amp; Pristine. I provide professional
+          mobile car care from my base in Darlington, looking after vehicles at customers’ homes
+          and workplaces.
+        </p>
+        <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2); max-width: 54ch;">
+          One pair of hands from quote to walk-round. John personally inspects your vehicle, agrees
+          what is realistic and carries out every detail himself. Whether your car needs a thorough
+          clean, machine polishing or ceramic protection, we start by discussing the result you
+          want and what is right for the paintwork.
+        </p>
+
+        <div class="v2-hero-actions">
+          <a class="v2-btn v2-btn--primary" href="/booking/">
+            Get in touch
+            <Icon name="message" size={15} />
+          </a>
+          <a class="v2-btn v2-btn--outline" href="/#estimator">Open Price Estimator</a>
+        </div>
+      </div>
+
+      <figure class="v2-media-card v2-media-card--portrait" data-tilt style="max-width: 280px; justify-self: center; width: 100%;">
+        <Photo
+          name="john-on-the-job"
+          alt="John, owner of Polished & Pristine, beside a customer's Range Rover with his polishing equipment"
+          eager
+          sizes="(max-width: 760px) 220px, 280px"
+        />
+        <figcaption>John · Owner and detailer, based in Darlington</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="v2-section v2-section--tint" aria-labelledby="values-title">
+    <div class="v2-container">
+      <div class="v2-section-head">
+        <span class="v2-eyebrow">How We Work</span>
+        <h2 id="values-title">Personal care, zero guesswork</h2>
+      </div>
+
+      <div class="v2-process-grid">
+        <div class="v2-process-card">
+          <div class="v2-process-top">
+            <span class="v2-process-step">Direct</span>
+            <span class="v2-icon-badge v2-icon-badge--blue" aria-hidden="true">
+              <Icon name="message" size={18} />
+            </span>
+          </div>
+          <h3>A direct conversation</h3>
+          <p>
+            Speak directly with the person doing the work. Discuss the condition, the finish you
+            want and the service that makes sense.
+          </p>
+        </div>
+
+        <div class="v2-process-card v2-process-card--teal">
+          <div class="v2-process-top">
+            <span class="v2-process-step">Self-contained</span>
+            <span class="v2-icon-badge v2-icon-badge--teal" aria-hidden="true">
+              <Icon name="pin" size={18} />
+            </span>
+          </div>
+          <h3>Care that comes to you</h3>
+          <p>
+            Professional equipment, our own water and power, and mineral-free water to reduce water
+            spots. Everything comes to your agreed location.
+          </p>
+        </div>
+
+        <div class="v2-process-card v2-process-card--amber">
+          <div class="v2-process-top">
+            <span class="v2-process-step">Protected</span>
+            <span class="v2-icon-badge v2-icon-badge--amber" aria-hidden="true">
+              <Icon name="shield" size={18} />
+            </span>
+          </div>
+          <h3>Fully insured detailing</h3>
+          <p>
+            Fully insured detailing, with the service and quote agreed before work begins. Any
+            machine polishing is tailored to the condition of your paint.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="service-area" aria-labelledby="about-area-title">
+    <div class="v2-container v2-detail-split">
+      <div>
+        <span class="v2-eyebrow">Based in Darlington</span>
+        <h2 id="about-area-title" style="margin-top: 4px;">Areas we cover</h2>
+        <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
+          {business.coverageSummary}
+        </p>
+        <p style="margin-top: 8px; font-size: 14px; color: var(--muted);">
+          Send your postcode with your enquiry so we can confirm availability for your address.
+        </p>
+        <div class="v2-panel-actions">
+          <a class="v2-btn v2-btn--primary" href="/areas-covered/">
+            Explore the areas we cover →
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <ul class="v2-towns-list">
+          {business.areas.map((area) => (
+            <li>
+              <Icon name="pin" size={15} />
+              <span>{area}</span>
+            </li>
+          ))}
+        </ul>
+        <p style="margin-top: 10px; font-size: 12px; color: var(--muted);">
+          Nearby towns are a guide. Coverage is confirmed for your postcode.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section v2-section--tint" style="border-bottom: 0;">
+    <div class="v2-container">
+      <div class="v2-cta-banner">
+        <div>
+          <h2>Get in touch about your car</h2>
+          <p>Tell us what you drive and what you’d like to improve, with no pushy upsells.</p>
+        </div>
+        <div class="v2-cta-actions">
+          <a class="v2-btn v2-btn--primary" href={business.phoneHref}>
+            <Icon name="phone" size={15} />
+            Call {business.phone}
+          </a>
+          <a class="v2-btn v2-btn--whatsapp" href={business.whatsappHref} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={15} />
+            WhatsApp
+          </a>
+          <a class="v2-btn v2-btn--outline" href="/booking/" style="color: #ffffff; border-color: #475569; background: transparent;">
+            Get a quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</V2Layout>

@@ -59,12 +59,6 @@
     "widths": [480, 800, 1200, 1600],
     "stage": "after"
   },
-  "mercedes-interior": {
-    "width": 4080,
-    "height": 3072,
-    "widths": [480, 800, 1200, 1600],
-    "stage": "after"
-  },
   "seat-before": {
     "width": 1080,
     "height": 1920,

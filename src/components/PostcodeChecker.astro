@@ -1,0 +1,169 @@
+---
+import { business } from '../data/business';
+
+const { compact = false } = Astro.props;
+const inputId = compact ? 'home-postcode-check' : 'area-postcode-check';
+const resultId = compact ? 'home-postcode-result' : 'area-postcode-result';
+---
+
+<div class="v2-postcode-card" data-postcode-checker>
+  <div>
+    <span class="v2-eyebrow">Instant Postcode Guide</span>
+    <h3 style="margin-top: 4px; font-size: 17px;">Do we cover your driveway or workplace?</h3>
+    <p style="margin-top: 4px; font-size: 13px; color: var(--muted);">
+      Enter the first part or full postcode (e.g. DL1 or TS15) for a quick 18-mile area guide.
+    </p>
+  </div>
+
+  <div>
+    <form class="v2-postcode-form" data-postcode-form novalidate>
+      <label class="sr-only" for={inputId}>UK postcode or outward code</label>
+      <input
+        id={inputId}
+        type="text"
+        placeholder="e.g. DL1 1AA or TS15"
+        maxlength="10"
+        autocomplete="postal-code"
+        spellcheck="false"
+      />
+      <button type="submit" class="v2-btn v2-btn--primary v2-btn--sm">Check coverage</button>
+    </form>
+
+    <div
+      id={resultId}
+      class="v2-postcode-result"
+      data-postcode-result
+      aria-live="polite"
+      hidden
+    ></div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ whatsappBase: business.whatsapp, phoneDisplay: business.phone }}>
+  (() => {
+    const coreDistricts = {
+      DL1: 'Darlington',
+      DL2: 'Darlington & Middleton St George',
+      DL3: 'Darlington',
+      DL4: 'Shildon',
+      DL5: 'Newton Aycliffe',
+      DL6: 'Northallerton',
+      DL7: 'Northallerton',
+      DL9: 'Catterick Garrison',
+      DL10: 'Richmond & Scotch Corner',
+      DL14: 'Bishop Auckland',
+      DL16: 'Spennymoor',
+      DL17: 'Ferryhill & Chilton',
+      TS1: 'Middlesbrough',
+      TS2: 'Middlesbrough',
+      TS3: 'Middlesbrough',
+      TS4: 'Middlesbrough',
+      TS5: 'Middlesbrough & Acklam',
+      TS6: 'Middlesbrough & Normanby',
+      TS7: 'Nunthorpe & Marton',
+      TS8: 'Coulby Newham',
+      TS15: 'Yarm & Kirklevington',
+      TS16: 'Eaglescliffe',
+      TS17: 'Thornaby & Ingleby Barwick',
+      TS18: 'Stockton-on-Tees',
+      TS19: 'Stockton-on-Tees',
+      TS20: 'Norton',
+      TS21: 'Sedgefield & Stillington',
+      TS22: 'Billingham & Wynyard',
+      TS23: 'Billingham',
+    };
+
+    const edgeDistricts = [
+      'DL8',
+      'DL11',
+      'DL12',
+      'DL13',
+      'DL15',
+      'TS9',
+      'TS10',
+      'TS11',
+      'TS12',
+      'TS13',
+      'TS14',
+      'TS24',
+      'TS25',
+      'TS26',
+      'TS27',
+      'TS28',
+      'TS29',
+      'DH1',
+      'DH2',
+      'DH3',
+      'DH4',
+      'DH5',
+      'DH6',
+      'DH7',
+      'DH8',
+      'DH9',
+      'YO7',
+    ];
+
+    function extractDistrict(value) {
+      const trimmed = value.trim().toUpperCase();
+      const compact = trimmed.replace(/\s+/g, '');
+
+      const full = compact.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);
+      if (full) return full[1];
+
+      if (/\s/.test(trimmed)) {
+        const first = trimmed.split(/\s+/)[0];
+        if (/^[A-Z]{1,2}\d[A-Z\d]?$/.test(first)) return first;
+      }
+
+      const outwardOnly = compact.match(/^([A-Z]{1,2}\d[A-Z\d]?)$/);
+      if (outwardOnly) return outwardOnly[1];
+
+      return null;
+    }
+
+    document.querySelectorAll('[data-postcode-checker]').forEach((card) => {
+      const form = card.querySelector('[data-postcode-form]');
+      const input = card.querySelector('input');
+      const result = card.querySelector('[data-postcode-result]');
+      if (!form || !input || !result) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const district = extractDistrict(input.value);
+
+        result.hidden = false;
+        result.className = 'v2-postcode-result';
+        result.textContent = '';
+
+        if (!district) {
+          result.classList.add('v2-postcode-result--out');
+          result.textContent = 'Enter a UK postcode or district like DL1, DL1 4NE or TS15.';
+          input.focus();
+          return;
+        }
+
+        const msgLink = document.createElement('a');
+        msgLink.href = `${whatsappBase}?text=${encodeURIComponent(`Hi, can you check mobile availability for postcode ${input.value.trim().toUpperCase()}?`)}`;
+        msgLink.target = '_blank';
+        msgLink.rel = 'noopener noreferrer';
+
+        if (coreDistricts[district]) {
+          result.classList.add('v2-postcode-result--ok');
+          result.textContent = `✓ ${district} (${coreDistricts[district]}) is within our usual 18-mile Darlington service area (call ${phoneDisplay} or message to confirm your address). `;
+          msgLink.textContent = 'Confirm on WhatsApp →';
+          result.appendChild(msgLink);
+        } else if (edgeDistricts.includes(district)) {
+          result.classList.add('v2-postcode-result--edge');
+          result.textContent = `${district} sits near the edge of our 18-mile Darlington radius. Send your full postcode or call ${phoneDisplay} so we can check. `;
+          msgLink.textContent = 'Check on WhatsApp →';
+          result.appendChild(msgLink);
+        } else {
+          result.classList.add('v2-postcode-result--out');
+          result.textContent = `${district} looks outside our standard 18-mile radius, but further afield enquiries are welcome. `;
+          msgLink.textContent = 'Ask on WhatsApp →';
+          result.appendChild(msgLink);
+        }
+      });
+    });
+  })();
+</script>

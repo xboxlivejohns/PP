@@ -1,0 +1,243 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+
+interface Props {
+  fullValetPrice: string;
+  essentialPrice: string;
+}
+
+const { fullValetPrice, essentialPrice } = Astro.props;
+
+const intervals = [
+  {
+    id: '4-weeks',
+    label: 'Every 4 weeks',
+    days: 28,
+    summary: 'Best for daily commuters, school-run cars and countryside lanes.',
+    detail:
+      'Keeps road film, brake dust and cabin grit from building up between visits. Follows your initial Full Valet with an Essential Clean.',
+  },
+  {
+    id: '6-weeks',
+    label: 'Every 6 weeks',
+    days: 42,
+    summary: 'Popular balance for typical Teesside & Darlington family mileage.',
+    detail:
+      'Refreshes exterior gloss sealant and lifts light interior dust before seats or mats need wet-vac extraction again.',
+  },
+  {
+    id: '8-weeks',
+    label: 'Every 8 weeks',
+    days: 56,
+    summary: 'Ideal for garaged cars, second vehicles and lower weekly mileage.',
+    detail:
+      'Maintains trim dressing, wheels and paintwork protection without over-washing lightly used vehicles.',
+  },
+  {
+    id: 'seasonal',
+    label: 'Seasonal reset',
+    days: 90,
+    summary: 'Quarterly check-in ahead of winter salt or summer touring.',
+    detail:
+      'Pairs well with a deeper decon wash or targeted interior refresh when a vehicle works hardest across the seasons.',
+  },
+];
+---
+
+<section
+  class="v2-section v2-section--tint"
+  id="maintenance-flow"
+  aria-labelledby="maintenance-flow-title"
+>
+  <div class="v2-container">
+    <div class="v2-section-head v2-section-head--split">
+      <div>
+        <span class="v2-eyebrow">Regular Upkeep &amp; Practical Notes</span>
+        <h2 id="maintenance-flow-title">How maintenance valeting works</h2>
+      </div>
+      <p class="v2-lead">
+        Once a baseline standard is set, keeping a car clean takes less time and avoids heavy
+        contamination baking in.
+      </p>
+    </div>
+
+    <div class="v2-maintenance-shell">
+      <div class="v2-maintenance-steps" aria-label="Two-step maintenance plan flow">
+        <div class="v2-maintenance-step">
+          <span class="v2-maintenance-num">Step 1 · Baseline Reset</span>
+          <h3>Initial Full Valet</h3>
+          <p class="v2-maintenance-price">{fullValetPrice} · Approx. 3–4 hours</p>
+          <p>
+            Thorough interior shampooing, steam cleaning, wheels and exterior protection so the car
+            starts from a freshly detailed baseline.
+          </p>
+        </div>
+
+        <div class="v2-maintenance-arrow" aria-hidden="true">
+          <Icon name="arrow" size={20} />
+        </div>
+
+        <div class="v2-maintenance-step v2-maintenance-step--keep">
+          <span class="v2-maintenance-num">Step 2 · Ongoing Care</span>
+          <h3>Scheduled Essential Clean</h3>
+          <p class="v2-maintenance-price">{essentialPrice} guide · Direct cadence</p>
+          <p>
+            Safe hand wash, wheels, cabin vacuum and fresh spray sealant to hold that baseline
+            through regular visits agreed directly with us.
+          </p>
+        </div>
+      </div>
+
+      <div class="v2-maintenance-cadence" data-maintenance-widget>
+        <div class="v2-maintenance-cadence-head">
+          <div>
+            <span class="v2-eyebrow">Pick a rhythm</span>
+            <h3>Preview a maintenance schedule</h3>
+          </div>
+          <div class="v2-maintenance-pills" role="group" aria-label="Maintenance visit frequency">
+            {intervals.map((item, idx) => (
+              <button
+                type="button"
+                class="v2-maintenance-pill"
+                data-interval-id={item.id}
+                data-interval-days={item.days}
+                data-interval-label={item.label}
+                data-interval-summary={item.summary}
+                data-interval-detail={item.detail}
+                aria-pressed={idx === 1 ? 'true' : 'false'}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="v2-maintenance-rec" aria-live="polite">
+          <p id="maintenance-rec-title" class="v2-maintenance-rec-title">
+            Popular balance for typical Teesside &amp; Darlington family mileage.
+          </p>
+          <p id="maintenance-rec-text" class="v2-maintenance-rec-body">
+            Refreshes exterior gloss sealant and lifts light interior dust before seats or mats need
+            wet-vac extraction again.
+          </p>
+        </div>
+
+        <div class="v2-maintenance-actions">
+          <button
+            type="button"
+            id="download-maintenance-ics"
+            class="v2-btn v2-btn--outline v2-btn--sm"
+          >
+            Save Every 6 weeks calendar reminder (.ics)
+          </button>
+          <a class="v2-btn v2-btn--primary v2-btn--sm" href="/booking/?service=maintenance-plans">
+            Enquire about maintenance
+            <Icon name="diagonal" size={14} />
+          </a>
+          <a
+            class="v2-btn v2-btn--ghost v2-btn--sm"
+            href={business.whatsappHref}
+            target="_blank"
+            rel="noopener"
+          >
+            Ask on WhatsApp
+          </a>
+        </div>
+        <p id="maintenance-ics-status" class="v2-maintenance-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="v2-maintenance-notes" aria-label="Practical valeting standards">
+      <article class="v2-process-card">
+        <h3>End-of-lease &amp; pre-sale prep</h3>
+        <p>
+          A Full Valet or Interior Deep Clean sharpens tired plastics, carpets and paintwork gloss
+          before return inspections or listing photos, with honest advice on anything requiring
+          bodyshop work rather than detailing.
+        </p>
+      </article>
+      <article class="v2-process-card">
+        <h3>Pet hair, spills &amp; drying times</h3>
+        <p>
+          Heavy dog hair and deep spills can add bench time, and wet-vac shampooing leaves fabric
+          slightly damp for a few hours. Sending photos beforehand lets us give a realistic quote
+          and drying window.
+        </p>
+      </article>
+      <article class="v2-process-card">
+        <h3>Natural satin interior finish</h3>
+        <p>
+          Dashboards, steering wheels and door plastics are steam-cleaned and dressed cleanly so
+          trim looks crisp and dry to the touch, never greasy, shiny or slippery.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-maintenance-widget]');
+    if (!root) return;
+
+    const pills = Array.from(root.querySelectorAll('[data-interval-id]'));
+    const titleEl = document.getElementById('maintenance-rec-title');
+    const bodyEl = document.getElementById('maintenance-rec-text');
+    const icsBtn = document.getElementById('download-maintenance-ics');
+    const statusEl = document.getElementById('maintenance-ics-status');
+
+    let activeDays = 42;
+    let activeLabel = 'Every 6 weeks';
+
+    function selectInterval(btn) {
+      pills.forEach((p) => p.setAttribute('aria-pressed', p === btn ? 'true' : 'false'));
+      activeDays = Number(btn.dataset.intervalDays || '42');
+      activeLabel = btn.dataset.intervalLabel || 'Every 6 weeks';
+      if (titleEl) titleEl.textContent = btn.dataset.intervalSummary || '';
+      if (bodyEl) bodyEl.textContent = btn.dataset.intervalDetail || '';
+      if (icsBtn) icsBtn.textContent = `Save ${activeLabel} calendar reminder (.ics)`;
+      if (statusEl) statusEl.textContent = '';
+    }
+
+    pills.forEach((btn) => btn.addEventListener('click', () => selectInterval(btn)));
+
+    icsBtn?.addEventListener('click', () => {
+      const targetDate = new Date(Date.now() + activeDays * 86400000);
+      const pad = (n) => String(n).padStart(2, '0');
+      const stamp =
+        `${targetDate.getUTCFullYear()}${pad(targetDate.getUTCMonth() + 1)}${pad(targetDate.getUTCDate())}T090000Z`;
+      const nowStamp =
+        `${new Date().getUTCFullYear()}${pad(new Date().getUTCMonth() + 1)}${pad(new Date().getUTCDate())}T080000Z`;
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Polished & Pristine Mobile//Maintenance Reminder//EN',
+        'BEGIN:VEVENT',
+        `UID:pp-maintenance-${Date.now()}@polishedpristinedetailing.co.uk`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART:${stamp}`,
+        'DURATION:PT2H',
+        `SUMMARY:Polished & Pristine Maintenance Valet Reminder (${activeLabel})`,
+        'DESCRIPTION:Reminder to call 07776 732135 or WhatsApp 07468 286651 at Polished & Pristine Mobile to arrange your next Essential Clean upkeep visit.',
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `polished-pristine-${activeDays}day-reminder.ics`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      if (statusEl) {
+        statusEl.textContent = `Downloaded ${activeLabel.toLowerCase()} calendar reminder (.ics). Open the file to add it to your calendar.`;
+      }
+    });
+  })();
+</script>
