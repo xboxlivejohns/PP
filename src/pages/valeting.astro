@@ -48,7 +48,7 @@ const faqs = [
   image="/media/honda-interior-1200.webp"
   quoteHref="/booking/?service=full-valet"
 >
-  <section class="v2-inner-hero v2-inner-hero--teal" aria-labelledby="valeting-title">
+  <section class="v2-inner-hero" aria-labelledby="valeting-title">
     <div class="v2-container v2-hero-grid">
       <div>
         <nav class="v2-breadcrumb" aria-label="Breadcrumb">
@@ -59,15 +59,9 @@ const faqs = [
           <span>Valeting</span>
         </nav>
 
-        <span class="v2-pill" style="background: var(--teal-soft); color: var(--teal-ink); border-color: var(--teal-border);">
-          Valeting &amp; Interior Care
-        </span>
+        <h1 id="valeting-title">A regular refresh, or a full cabin reset.</h1>
 
-        <h1 id="valeting-title" style="margin-top: 12px;">
-          A regular refresh, or a full cabin reset.
-        </h1>
-
-        <p class="v2-hero-lead" style="margin-top: 12px; font-size: 16px; color: var(--ink-2);">
+        <p class="v2-hero-lead" style="margin-top: 14px;">
           Everyday dirt, muddy mats or seats that need deeper attention. Choose a clean that suits
           your car, at your home or workplace across Darlington, Teesside and surrounding areas.
         </p>
@@ -82,15 +76,15 @@ const faqs = [
         </div>
 
         <div class="v2-hero-actions">
-          <a class="v2-btn v2-btn--primary" href="/booking/?service=not-sure">
-            Ask about your car
-            <Icon name="message" size={15} />
+          <a class="pp-cta-pill" href="/booking/?service=not-sure">
+            <span>Ask about your car</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
           </a>
-          <a class="v2-btn v2-btn--outline" href="#cleaning-options">Compare cleaning options ↓</a>
+          <a class="v2-btn v2-btn--outline" href="#cleaning-options">Compare valeting options</a>
         </div>
       </div>
 
-      <figure class="v2-hero-media" data-tilt data-parallax>
+      <figure class="v2-hero-media">
         <Photo
           name="honda-interior"
           alt="Clean Honda interior cabin with fresh seats, mats and dashboard after valeting"
@@ -98,8 +92,8 @@ const faqs = [
           sizes="(max-width: 900px) 100vw, 480px"
         />
         <figcaption class="v2-hero-caption">
-          <span><strong>Honda:</strong> Finished interior detail</span>
-          <a href="/?service=full-valet#estimator" style="color: var(--accent); font-weight: 600;">Price estimator →</a>
+          <span><strong>Honda Civic:</strong> Finished interior detail</span>
+          <a href="/?service=full-valet#estimator">Price estimator</a>
         </figcaption>
       </figure>
     </div>
@@ -109,7 +103,7 @@ const faqs = [
     <div class="v2-container v2-assurance-row">
       <span><Icon name="pin" size={15} /> Darlington, Teesside &amp; 18-mile area</span>
       <span><Icon name="shield" size={15} /> Fully insured</span>
-      <span><Icon name="message" size={15} /> Deal directly with your detailer</span>
+      <span><Icon name="message" size={15} /> Deal directly with John</span>
     </div>
   </div>
 
@@ -117,13 +111,12 @@ const faqs = [
     <div class="v2-container">
       <div class="v2-section-head v2-section-head--split">
         <div>
-          <span class="v2-eyebrow">Valeting Packages</span>
-          <h2 id="cleaning-title">What does your car need?</h2>
+          <h2 id="cleaning-title">Choose the right clean for your car</h2>
+          <p class="v2-lead">
+            Prices marked “From” are starting prices. Vehicle size and condition may affect the
+            final quote, always agreed before work begins.
+          </p>
         </div>
-        <p class="v2-lead">
-          Prices marked “From” are starting prices. Vehicle size and condition may affect the final
-          quote, always agreed before work begins.
-        </p>
       </div>
 
       <div class="v2-option-grid v2-option-grid--3">
@@ -135,7 +128,7 @@ const faqs = [
             <div>
               <div class="v2-option-head">
                 <div>
-                  <span class="v2-work-tag v2-work-tag--teal">{tag}</span>
+                  <span class="v2-work-tag">{tag}</span>
                   <h3>{service.name}</h3>
                 </div>
                 <span class="v2-option-price">{service.price.display}</span>
@@ -157,21 +150,18 @@ const faqs = [
             <a
               class:list={[
                 'v2-btn',
-                featured ? 'v2-btn--primary' : 'v2-btn--outline',
+                featured ? 'v2-btn--dark' : 'v2-btn--outline',
                 'v2-btn--full',
               ]}
               href={`/booking/?service=${service.id}`}
             >
-              Enquire about {service.name} →
+              Enquire about {service.name}
             </a>
           </article>
         ))}
       </div>
 
-      <div
-        id="maintenance-plans"
-        style="margin-top: 20px; padding: 18px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center;"
-      >
+      <div id="maintenance-plans" class="v2-specialist-strip" style="margin-top: 24px;">
         <div style="max-width: 62ch;">
           <h3>{maintenance.name} ({maintenance.price.display})</h3>
           <p style="margin-top: 4px; font-size: 14px; color: var(--ink-2);">
@@ -180,7 +170,7 @@ const faqs = [
           </p>
         </div>
         <a class="v2-btn v2-btn--outline v2-btn--sm" href="/booking/?service=maintenance-plans">
-          Discuss regular care →
+          Discuss regular care
         </a>
       </div>
     </div>
@@ -189,7 +179,6 @@ const faqs = [
   <section class="v2-section v2-section--tint" aria-labelledby="interior-proof-title">
     <div class="v2-container">
       <div class="v2-section-head">
-        <span class="v2-eyebrow">Before &amp; After Proof</span>
         <h2 id="interior-proof-title">A closer look at a real seat clean</h2>
       </div>
 
@@ -203,16 +192,16 @@ const faqs = [
         />
         <div>
           <h3>Targeted shampooing &amp; wet-vac extraction</h3>
-          <p style="margin-top: 8px; font-size: 14px; color: var(--ink-2);">
+          <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
             Cleaning is about the places you sit, touch and use. We extract embedded stains cleanly
             rather than masking them, leaving existing wear unretouched in our photos.
           </p>
           <div class="v2-panel-actions">
-            <a class="v2-btn v2-btn--primary v2-btn--sm" href="/booking/?service=interior-deep-clean">
-              Ask about an interior clean →
+            <a class="v2-btn v2-btn--dark v2-btn--sm" href="/booking/?service=interior-deep-clean">
+              Ask about an interior clean
             </a>
             <a class="v2-btn v2-btn--outline v2-btn--sm" href="/gallery/?filter=interiors#finished-work">
-              More interior work →
+              More interior work
             </a>
           </div>
         </div>
@@ -229,25 +218,25 @@ const faqs = [
     <div class="v2-container">
       <div class="v2-section-head v2-section-head--split">
         <div>
-          <span class="v2-eyebrow">Customer Feedback</span>
-          <h2 id="valeting-reviews-title">Reviews from our customers</h2>
+          <h2 id="valeting-reviews-title">Reviews from valeting customers</h2>
         </div>
-        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/reviews/">Read all reviews →</a>
+        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/reviews/">Read all reviews</a>
       </div>
 
-      <div class="v2-reviews-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));">
+      <div class="v2-reviews-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));">
         {valetingReviews.map((review) => (
           <article class="v2-review-card" data-review-id={review.id}>
             <div>
               <div class="v2-review-head">
-                <span class="v2-review-topic">{review.topic}</span>
                 <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="v2-review-source v2-review-source--cleanme">{review.source}</span>
               </div>
+              <p class="v2-review-topic">{review.topic}</p>
               <p class="v2-review-quote">“{review.quote}”</p>
             </div>
             <div class="v2-review-meta">
               <strong>{review.name}</strong>
-              <span class="v2-review-source v2-review-source--cleanme">{review.source}</span>
+              <span>Verified customer</span>
             </div>
           </article>
         ))}
@@ -258,8 +247,7 @@ const faqs = [
   <section class="v2-section v2-section--tint" aria-labelledby="valeting-faq-title">
     <div class="v2-container">
       <div class="v2-section-head">
-        <span class="v2-eyebrow">FAQ</span>
-        <h2 id="valeting-faq-title">A few things worth knowing</h2>
+        <h2 id="valeting-faq-title">Questions about valeting</h2>
       </div>
       <div class="v2-faq-list">
         {faqs.map(([q, a]) => (
@@ -279,18 +267,18 @@ const faqs = [
     <div class="v2-container">
       <div class="v2-cta-banner">
         <div>
-          <h2>Ask about valeting</h2>
+          <h2>Ask about valeting for your car</h2>
           <p>
             Tell us what you drive and what needs attention. We’ll help you choose the right clean
             and agree the price before you book.
           </p>
         </div>
         <div class="v2-cta-actions">
-          <a class="v2-btn v2-btn--primary" href="/booking/?service=full-valet">
-            Get a quote
-            <Icon name="diagonal" size={15} />
+          <a class="pp-cta-pill" href="/booking/?service=full-valet">
+            <span>Get a quote</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
           </a>
-          <a class="v2-btn v2-btn--outline" href={business.phoneHref} style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">
+          <a class="v2-btn v2-btn--dark-outline" href={business.phoneHref}>
             <Icon name="phone" size={15} />
             Call {business.phone}
           </a>

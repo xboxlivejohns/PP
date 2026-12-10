@@ -20,13 +20,10 @@ const serviceOptions = [
     base: byId('full-valet').price.amount!,
     qualifier: byId('full-valet').price.qualifier,
     display: byId('full-valet').price.display,
-    dotColor: 'teal',
     duration: 'Approx. 3–4 hours',
-    badge: 'Most Popular',
+    badge: 'Most popular',
     depositNote: '',
     includes: byId('full-valet').includes,
-    specs: { gloss: [62, 'Gloss sealant'], protect: [25, 'Short-term'], refine: [18, 'Hand wash'] },
-    timeSplit: [25, 55, 20],
     hours: [3, 4],
   },
   {
@@ -36,13 +33,10 @@ const serviceOptions = [
     base: byId('essential-clean').price.amount!,
     qualifier: byId('essential-clean').price.qualifier,
     display: byId('essential-clean').price.display,
-    dotColor: 'teal',
     duration: byId('essential-clean').duration || 'Approx. 2 hours',
-    badge: 'Regular Upkeep',
+    badge: 'Regular upkeep',
     depositNote: '',
     includes: byId('essential-clean').includes,
-    specs: { gloss: [45, 'Spray sealant'], protect: [15, 'Short-term'], refine: [12, 'Hand wash'] },
-    timeSplit: [30, 50, 20],
     hours: [2, 2],
   },
   {
@@ -52,13 +46,10 @@ const serviceOptions = [
     base: byId('interior-deep-clean').price.amount!,
     qualifier: byId('interior-deep-clean').price.qualifier,
     display: byId('interior-deep-clean').price.display,
-    dotColor: 'teal',
     duration: byId('interior-deep-clean').duration || 'Approx. 2–3 hours',
     badge: '',
     depositNote: '',
     includes: byId('interior-deep-clean').includes,
-    specs: { gloss: [20, 'Cabin focus'], protect: [15, 'Interior'], refine: [10, 'Cabin only'] },
-    timeSplit: [25, 60, 15],
     hours: [2, 3],
   },
   {
@@ -68,13 +59,10 @@ const serviceOptions = [
     base: byId('paint-enhancement').price.amount!,
     qualifier: byId('paint-enhancement').price.qualifier,
     display: byId('paint-enhancement').price.display,
-    dotColor: 'amber',
     duration: byId('paint-enhancement').duration || 'Approx. 3–4 hours',
     badge: '',
     depositNote: '',
     includes: byId('paint-enhancement').includes,
-    specs: { gloss: [82, 'Restored gloss'], protect: [40, 'Up to 3 mos'], refine: [72, '1-stage polish'] },
-    timeSplit: [32, 48, 20],
     hours: [3, 4],
   },
   {
@@ -84,29 +72,23 @@ const serviceOptions = [
     base: byId('paint-correction').price.amount!,
     qualifier: byId('paint-correction').price.qualifier,
     display: byId('paint-correction').price.display,
-    dotColor: 'amber',
     duration: byId('paint-correction').duration || 'Approx. 5 hours',
     badge: '',
     depositNote: '',
     includes: byId('paint-correction').includes,
-    specs: { gloss: [95, 'Deep clarity'], protect: [40, 'Up to 3 mos'], refine: [100, 'Multi-stage'] },
-    timeSplit: [25, 60, 15],
     hours: [5, 6],
   },
   {
     id: 'ceramic-coating',
     name: byId('ceramic-coating').name,
-    shortDesc: 'Autosmart Matrix Blue · Includes single-stage polish, glass & wheel faces',
+    shortDesc: 'Autosmart Matrix Blue — includes single-stage polish, glass & wheels',
     base: byId('ceramic-coating').price.amount!,
     qualifier: byId('ceramic-coating').price.qualifier,
     display: byId('ceramic-coating').price.display,
-    dotColor: 'blue',
     duration: byId('ceramic-coating').duration || 'Approx. one full day',
-    badge: '3-Yr Protection',
+    badge: '3-year protection',
     depositNote: '20% booking deposit applies',
     includes: byId('ceramic-coating').includes,
-    specs: { gloss: [95, 'High gloss'], protect: [100, 'Up to 3 yrs'], refine: [75, '1-stage polish'] },
-    timeSplit: [28, 42, 30],
     hours: [7, 8],
   },
 ];
@@ -152,13 +134,12 @@ const defaultSize = vehicleSizes[1];
   <div class="v2-container">
     <div class="v2-section-head v2-section-head--split">
       <div>
-        <span class="v2-eyebrow">Prices &amp; Package Builder</span>
-        <h2 id="estimator-title">Clear prices for your car, from a £45 clean upwards</h2>
+        <h2 id="estimator-title">Build a clear price guide for your car</h2>
+        <p class="v2-lead">
+          Select your vehicle size and package to see our published starting or fixed prices, then
+          send your quote summary straight to WhatsApp or call John directly.
+        </p>
       </div>
-      <p class="v2-lead">
-        Every make and model is welcome. Pick your car size and treatment to see our published
-        starting or fixed prices, then give us a call or send your details straight to WhatsApp.
-      </p>
     </div>
 
     <div class="v2-builder-layout">
@@ -174,7 +155,7 @@ const defaultSize = vehicleSizes[1];
             <input
               id="builder-model-lookup"
               type="search"
-              placeholder="Not sure? Type your car (e.g. Corsa, Insignia, Golf, Qashqai)…"
+              placeholder="Not sure which size? Type your car model (e.g. Corsa, Golf, Qashqai)…"
               maxlength="40"
               autocomplete="off"
             />
@@ -243,7 +224,7 @@ const defaultSize = vehicleSizes[1];
         <div class="v2-step-block" data-step="2">
           <div class="v2-step-title">
             <span class="v2-step-num">2</span>
-            <h3>What does your car need?</h3>
+            <h3>Choose your treatment</h3>
           </div>
           <div class="v2-service-grid" role="group" aria-label="Primary detailing service">
             {serviceOptions.map((srv) => (
@@ -255,10 +236,7 @@ const defaultSize = vehicleSizes[1];
               >
                 <div style="width: 100%;">
                   <div class="v2-service-top">
-                    <span class="v2-service-name" style="display: inline-flex; align-items: center; gap: 7px;">
-                      <span class={`v2-cat-dot v2-cat-dot--${srv.dotColor}`} aria-hidden="true"></span>
-                      {srv.name}
-                    </span>
+                    <span class="v2-service-name">{srv.name}</span>
                     {srv.badge && <span class="v2-service-tag">{srv.badge}</span>}
                   </div>
                   <p class="v2-choice-sub" style="margin-top: 4px;">
@@ -313,16 +291,16 @@ const defaultSize = vehicleSizes[1];
           </div>
           <label class="v2-multicar-toggle">
             <input type="checkbox" id="builder-multicar" />
-            <span>Booking a 2nd car at the same address (mention when enquiring)</span>
+            <span>Booking a second car at the same address (mention when enquiring)</span>
           </label>
         </div>
       </div>
 
       <!-- Sticky Summary Card -->
-      <aside class="v2-summary-card" data-gloss-sweep aria-live="polite">
+      <aside class="v2-summary-card" aria-live="polite">
         <div class="v2-summary-head">
           <div>
-            <p class="v2-summary-kicker">Selected package</p>
+            <p class="v2-summary-kicker">Your price guide</p>
             <h3 id="builder-summary-service">{defaultService.name}</h3>
           </div>
           <div class="v2-summary-head-right">
@@ -347,64 +325,8 @@ const defaultSize = vehicleSizes[1];
           </p>
         </div>
 
-        <div class="v2-spec-meters" aria-label="Package capability comparison">
-          <div class="v2-spec-row">
-            <div class="v2-spec-head">
-              <span>Gloss &amp; Clarity</span>
-              <span class="v2-spec-val" id="meter-gloss-val">{defaultService.specs.gloss[1]}</span>
-            </div>
-            <div class="v2-spec-track">
-              <span
-                class="v2-spec-fill"
-                id="meter-gloss-bar"
-                style={`width: ${defaultService.specs.gloss[0]}%`}
-              ></span>
-            </div>
-          </div>
-
-          <div class="v2-spec-row">
-            <div class="v2-spec-head">
-              <span>Protection</span>
-              <span class="v2-spec-val" id="meter-protect-val">{defaultService.specs.protect[1]}</span>
-            </div>
-            <div class="v2-spec-track">
-              <span
-                class="v2-spec-fill"
-                id="meter-protect-bar"
-                style={`width: ${defaultService.specs.protect[0]}%`}
-              ></span>
-            </div>
-          </div>
-
-          <div class="v2-spec-row">
-            <div class="v2-spec-head">
-              <span>Paint Refinement</span>
-              <span class="v2-spec-val" id="meter-refine-val">{defaultService.specs.refine[1]}</span>
-            </div>
-            <div class="v2-spec-track">
-              <span
-                class="v2-spec-fill"
-                id="meter-refine-bar"
-                style={`width: ${defaultService.specs.refine[0]}%`}
-              ></span>
-            </div>
-          </div>
-
-          <div class="v2-time-breakdown" aria-label="Time allocation">
-            <div class="v2-spec-head">
-              <span>Time on driveway</span>
-              <span class="v2-spec-val" id="time-split-label">Prep · Core Work · Finish</span>
-            </div>
-            <div class="v2-time-track">
-              <span class="v2-time-seg v2-time-seg--prep" id="time-seg-prep" style={`width: ${defaultService.timeSplit[0]}%`}></span>
-              <span class="v2-time-seg v2-time-seg--core" id="time-seg-core" style={`width: ${defaultService.timeSplit[1]}%`}></span>
-              <span class="v2-time-seg v2-time-seg--finish" id="time-seg-finish" style={`width: ${defaultService.timeSplit[2]}%`}></span>
-            </div>
-          </div>
-        </div>
-
         <div class="v2-includes">
-          <p class="v2-includes-label">Included in this package</p>
+          <p class="v2-includes-label">What’s included</p>
           <ul id="builder-includes-list">
             {defaultService.includes.map((item) => (
               <li>
@@ -434,13 +356,6 @@ const defaultSize = vehicleSizes[1];
 
         <div class="v2-summary-actions">
           <a
-            class="v2-btn v2-btn--primary v2-btn--full"
-            href={business.phoneHref}
-          >
-            <Icon name="phone" size={16} />
-            Call {business.phone}
-          </a>
-          <a
             id="builder-whatsapp-link"
             class="v2-btn v2-btn--whatsapp v2-btn--full"
             href={business.whatsappHref}
@@ -448,7 +363,11 @@ const defaultSize = vehicleSizes[1];
             rel="noopener"
           >
             <Icon name="whatsapp" size={16} />
-            Send this on WhatsApp
+            Send this quote on WhatsApp
+          </a>
+          <a class="pp-cta-pill v2-btn--full" href={business.phoneHref}>
+            <span>Call John: {business.phone}</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="phone" size={13} /></span>
           </a>
           <a
             id="builder-booking-link"
@@ -463,12 +382,12 @@ const defaultSize = vehicleSizes[1];
 
     <div class="v2-specialist-strip">
       <span>
-        <strong>Looking for something else?</strong> We also arrange regular Maintenance Plans,
-        Caravan &amp; Motorhome cleaning, and PPF enquiries.
+        <strong>Looking for regular upkeep or specialist care?</strong> We also arrange ongoing
+        Maintenance Plans, Caravan &amp; Motorhome cleaning, and PPF enquiries.
       </span>
       <span class="v2-specialist-links">
-        <a href="/booking/">Enquire about Maintenance, Caravans or PPF →</a>
-        <a href="/services/">View full 11-service menu →</a>
+        <a href="/booking/">Enquire about specialist work</a>
+        <a href="/services/">See all 11 services</a>
       </span>
     </div>
   </div>
@@ -522,21 +441,12 @@ const defaultSize = vehicleSizes[1];
     const elBookingLink = document.getElementById('builder-booking-link');
     const elCar = document.getElementById('builder-car');
     const elPostcode = document.getElementById('builder-postcode');
-    const elGlossBar = document.getElementById('meter-gloss-bar');
-    const elGlossVal = document.getElementById('meter-gloss-val');
-    const elProtectBar = document.getElementById('meter-protect-bar');
-    const elProtectVal = document.getElementById('meter-protect-val');
-    const elRefineBar = document.getElementById('meter-refine-bar');
-    const elRefineVal = document.getElementById('meter-refine-val');
-    const elTimePrep = document.getElementById('time-seg-prep');
-    const elTimeCore = document.getElementById('time-seg-core');
-    const elTimeFinish = document.getElementById('time-seg-finish');
     let latestCopySummary = '';
 
     if (!elService || !elSize || !elRange || !elIncludes || !elWhatsapp) return;
 
     const checkIconSvg =
-      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>';
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>';
 
     function render(flashPrice = true) {
       const size = vehicleSizes.find((s) => s.id === state.sizeId) || vehicleSizes[1];
@@ -624,21 +534,6 @@ const defaultSize = vehicleSizes[1];
         elDuration.textContent = service.duration;
       }
 
-      if (service.specs) {
-        if (elGlossBar) elGlossBar.style.width = `${service.specs.gloss[0]}%`;
-        if (elGlossVal) elGlossVal.textContent = service.specs.gloss[1];
-        if (elProtectBar) elProtectBar.style.width = `${service.specs.protect[0]}%`;
-        if (elProtectVal) elProtectVal.textContent = service.specs.protect[1];
-        if (elRefineBar) elRefineBar.style.width = `${service.specs.refine[0]}%`;
-        if (elRefineVal) elRefineVal.textContent = service.specs.refine[1];
-      }
-
-      if (Array.isArray(service.timeSplit)) {
-        if (elTimePrep) elTimePrep.style.width = `${service.timeSplit[0]}%`;
-        if (elTimeCore) elTimeCore.style.width = `${service.timeSplit[1]}%`;
-        if (elTimeFinish) elTimeFinish.style.width = `${service.timeSplit[2]}%`;
-      }
-
       if (elDeposit) {
         if (service.depositNote) {
           elDeposit.textContent = `${service.depositNote} for ${service.name}`;
@@ -659,17 +554,17 @@ const defaultSize = vehicleSizes[1];
 
       const lines = [
         `Hi, I’d like a quote for my car:`,
-        `• Vehicle size: ${size.label} (${size.examples})`,
-        `• Service: ${service.name} (${priceText})`,
+        `- Vehicle size: ${size.label} (${size.examples})`,
+        `- Service: ${service.name} (${priceText})`,
       ];
       if (selectedAddonNames.length) {
-        lines.push(`• Extras: ${selectedAddonNames.join(', ')}`);
+        lines.push(`- Extras: ${selectedAddonNames.join(', ')}`);
       }
       if (state.multicar) {
-        lines.push(`• Multi-car: 2nd vehicle at same address`);
+        lines.push(`- Multi-car: 2nd vehicle at same address`);
       }
-      if (state.car.trim()) lines.push(`• Car: ${state.car.trim()}`);
-      if (state.postcode.trim()) lines.push(`• Postcode: ${state.postcode.trim().toUpperCase()}`);
+      if (state.car.trim()) lines.push(`- Car: ${state.car.trim()}`);
+      if (state.postcode.trim()) lines.push(`- Postcode: ${state.postcode.trim().toUpperCase()}`);
       lines.push(`Could we confirm availability and a final quote?`);
 
       latestCopySummary = lines.join('\n');

@@ -5,19 +5,68 @@ import Icon from '../components/Icon.astro';
 import PackageBuilder from '../components/PackageBuilder.astro';
 import BeforeAfterSlider from '../components/BeforeAfterSlider.astro';
 import ComparisonMatrix from '../components/ComparisonMatrix.astro';
-import PostcodeChecker from '../components/PostcodeChecker.astro';
 import { business } from '../data/business';
 import { customerReviews, reviewSources, totalReviews } from '../data/reviews';
+
+const storefrontPackages = [
+  {
+    id: 'full-valet',
+    title: 'Regular & Full Valeting',
+    price: 'From £45',
+    subPrice: 'Full Valet from £85',
+    image: 'vauxhall-finish',
+    alt: 'Clean white Vauxhall Insignia with gleaming bodywork and alloy wheels on a driveway',
+    summary:
+      'Careful hand washing, alloy wheel care, cabin vacuuming and full inside-and-out resets for daily drivers and family cars.',
+    href: '/valeting/',
+    linkText: 'Valeting packages',
+  },
+  {
+    id: 'interior-deep-clean',
+    title: 'Interior Deep Cleaning',
+    price: 'From £80',
+    subPrice: 'Approx. 2–3 hours',
+    image: 'honda-interior',
+    alt: 'Spotless Honda Civic cabin with fresh seats, floor mats and dashboard',
+    summary:
+      'Seat, carpet and mat shampooing, targeted steam cleaning and wet-vac extraction for muddy mats, spills and busy family cabins.',
+    href: '/valeting/#interior-deep-clean',
+    linkText: 'Interior details',
+  },
+  {
+    id: 'paint-enhancement',
+    title: 'Machine Polishing',
+    price: '£170 – £200',
+    subPrice: 'Single or multi-stage',
+    image: 'polishing',
+    alt: 'Machine polisher restoring clarity and gloss on grey vehicle paintwork',
+    summary:
+      'Deep decontamination followed by Paint Enhancement (£170) or Paint Correction (£200) to reduce swirl marks and restore deep gloss.',
+    href: '/paint-correction/',
+    linkText: 'Polishing options',
+  },
+  {
+    id: 'ceramic-coating',
+    title: '3-Year Ceramic Coating',
+    price: 'From £250',
+    subPrice: 'Autosmart Matrix Blue',
+    image: 'art-bmw-rear',
+    alt: 'Glossy emerald green BMW rear quarter and black alloy wheel after ceramic coating',
+    summary:
+      'Full decontamination and single-stage machine polish included, sealed with 3-year protection across paintwork, glass and wheel faces.',
+    href: '/ceramic-coating/',
+    linkText: 'Ceramic protection',
+  },
+];
 
 const recentWork = [
   {
     image: 'vauxhall-finish',
     fullImage: '/media/vauxhall-finish-1080.webp',
     alt: 'White Vauxhall Insignia with clean alloy wheels and freshly detailed paintwork',
-    tag: 'Everyday Cars Welcome',
-    tagTone: 'teal',
+    tag: 'Everyday Valeting',
     title: 'Vauxhall Insignia',
-    note: 'Clean alloy wheels and crisp white bodywork on a customer driveway.',
+    note: 'Clean alloy wheels and crisp white bodywork completed on a customer driveway.',
     serviceId: 'full-valet',
     duration: 'Valeting from £45',
     product: 'Exterior & wheel care',
@@ -29,9 +78,8 @@ const recentWork = [
     fullImage: '/media/honda-interior-1200.webp',
     alt: 'Clean Honda interior cabin with fresh seats, mats and dashboard',
     tag: 'Interior Deep Clean',
-    tagTone: 'teal',
-    title: 'Honda Cabin Reset',
-    note: 'Steam cleaning, fabric shampoo and wet-vac extraction for a fresh interior.',
+    title: 'Honda Civic Cabin Reset',
+    note: 'Steam cleaning, fabric shampoo and wet-vac extraction for a fresh cabin.',
     serviceId: 'interior-deep-clean',
     duration: 'Approx. 2–3 hours',
     product: 'Steam & wet-vac extraction',
@@ -39,25 +87,23 @@ const recentWork = [
       'Thorough vacuuming, steam cleaning of interior plastics and console trims, fabric and carpet shampooing with wet-vac extraction across seats, mats and boot.',
   },
   {
-    image: 'polishing',
-    fullImage: '/media/polishing-1200.webp',
-    alt: 'Machine polishing vehicle bodywork outdoors',
+    image: 'range-detail',
+    fullImage: '/media/range-detail-1600.webp',
+    alt: 'Sky reflections across the machine-polished grey bonnet of a Range Rover Sport',
     tag: 'Machine Polishing',
-    tagTone: 'amber',
-    title: 'Swirl & Haze Reduction',
-    note: 'Single or multi-stage machine polishing tailored to your paint condition.',
+    title: 'Range Rover Sport',
+    note: 'Decontamination and machine polishing to restore crisp clarity and reflection.',
     serviceId: 'paint-enhancement',
     duration: 'Approx. 3–5 hours',
     product: 'Decontamination & polish',
     scope:
-      'Deep wash to remove tar and bonded contamination, followed by machine polishing to reduce wash marks and restore gloss, finished with up to three months of protection.',
+      'Deep wash to remove tar and bonded contamination, followed by machine polishing to reduce wash marks and restore gloss, finished with paint protection.',
   },
   {
     image: 'art-bmw-rear',
     fullImage: '/media/art-bmw-rear-1080.webp',
     alt: 'Glossy emerald green BMW rear quarter and black alloy wheel after ceramic coating',
     tag: '3-Year Ceramic Coating',
-    tagTone: 'blue',
     title: 'Emerald Green BMW',
     note: 'Single-stage machine polish and Autosmart Matrix Blue ceramic protection.',
     serviceId: 'ceramic-coating',
@@ -68,7 +114,7 @@ const recentWork = [
   },
 ];
 
-const featuredReviewIds = ['gordon-interior', 'nadine-valeting', 'ian-coating'];
+const featuredReviewIds = ['ian-coating', 'gordon-interior', 'nadine-valeting'];
 const featuredReviews = featuredReviewIds
   .map((id) => customerReviews.find((r) => r.id === id))
   .filter((r): r is NonNullable<typeof r> => Boolean(r));
@@ -78,185 +124,405 @@ const featuredReviews = featuredReviewIds
   title="Mobile Car Valeting & Detailing | Darlington & Teesside"
   description="Friendly mobile car valeting, interior deep cleaning, machine polishing and ceramic coating in Darlington & Teesside. All makes and models welcome, from £45."
 >
-  <!-- 1. Approachable Split Hero (Everyday Cars + Prominent Phone Call CTA) -->
-  <section class="v2-hero" aria-labelledby="hero-title">
-    <div class="v2-container v2-hero-grid">
-      <div class="v2-hero-copy">
-        <div class="v2-hero-badges">
-          <span class="v2-pill">All Cars Welcome · Darlington, Teesside &amp; Surrounds</span>
-          <a href="/reviews/" class="v2-pill v2-pill--rating">
-            <span class="v2-star" aria-hidden="true">★</span>
-            {totalReviews} reviews across Google, Clean Me &amp; Facebook
-          </a>
-        </div>
+  <!-- 1. Bold Full-Bleed Storefront Hero (WashDoctors + Clean Me + The Valeters DNA) -->
+  <section class="pp-hero" aria-labelledby="hero-title">
+    <div class="v2-container pp-hero-grid">
+      <div class="pp-hero-copy">
+        <a href="/reviews/" class="pp-hero-ratings" aria-label={`Rated 5.0 out of 5 across ${totalReviews} customer reviews`}>
+          <span class="pp-rating-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z" />
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z" />
+              <path fill="#FBBC05" d="M5.84 14.09A6.97 6.97 0 0 1 5.47 12c0-.72.13-1.43.37-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84Z" />
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z" />
+            </svg>
+            <strong>5.0</strong> Google
+          </span>
+          <span class="pp-rating-sep" aria-hidden="true"></span>
+          <span class="pp-rating-chip">
+            <span class="pp-stars" aria-hidden="true">★★★★★</span>
+            <strong>{totalReviews}</strong> verified reviews
+          </span>
+        </a>
 
         <h1 id="hero-title">Clean, glossy cars, right on your driveway.</h1>
 
-        <p class="v2-hero-lead">
-          From a £45 clean on your daily Vauxhall or family car to interior deep cleans, machine
-          polishing and 3-year ceramic coating.
+        <p class="pp-hero-lead">
+          Mobile valeting from £45, interior deep cleans, machine polishing and 3-year ceramic
+          coating across Darlington, Teesside and surrounding towns.
         </p>
 
-        <div class="v2-hero-actions">
-          <a class="v2-btn v2-btn--primary" href="#estimator">
-            Prices &amp; Estimator
-            <Icon name="arrow" size={16} />
-          </a>
-          <a class="v2-btn v2-btn--outline v2-btn--call" href={business.phoneHref}>
-            <Icon name="phone" size={15} />
+        <form class="pp-hero-bar" id="hero-postcode-form" novalidate>
+          <label class="sr-only" for="hero-postcode-input">Enter your postcode to check coverage and see prices</label>
+          <span class="pp-hero-bar-pin" aria-hidden="true">
+            <Icon name="pin" size={18} />
+          </span>
+          <input
+            id="hero-postcode-input"
+            type="text"
+            placeholder="Enter your postcode (e.g. DL1 or TS15)"
+            maxlength="10"
+            autocomplete="postal-code"
+            spellcheck="false"
+          />
+          <button type="submit" class="pp-cta-pill">
+            <span>Check area &amp; prices</span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="arrow" size={14} />
+            </span>
+          </button>
+        </form>
+
+        <div id="hero-postcode-feedback" class="pp-hero-feedback" aria-live="polite" hidden></div>
+
+        <div class="pp-hero-direct">
+          <span>Prefer to speak directly?</span>
+          <a href={business.phoneHref}>
+            <Icon name="phone" size={14} />
             Call {business.phone}
           </a>
+          <a href={business.whatsappHref} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={14} />
+            WhatsApp John
+          </a>
+        </div>
+      </div>
+
+      <div class="pp-hero-visual">
+        <div class="pp-hero-frame">
+          <Photo
+            name="range-detail"
+            alt="Mirror sky reflections across freshly machine-polished grey vehicle paintwork on a customer driveway"
+            eager
+            sizes="(max-width: 900px) 100vw, 540px"
+          />
         </div>
 
-        <ul class="v2-hero-trust">
+        <ul class="pp-floating-pills" aria-label="Key mobile service guarantees">
           <li>
-            <span class="v2-trust-dot v2-trust-dot--blue" aria-hidden="true">
-              <Icon name="check" size={13} />
-            </span>
-            Every make &amp; model welcome
+            <span class="pp-pill-icon" aria-hidden="true"><Icon name="check" size={13} /></span>
+            Valets from £45 — every car welcome
           </li>
           <li>
-            <span class="v2-trust-dot v2-trust-dot--teal" aria-hidden="true">
-              <Icon name="shield" size={13} />
-            </span>
-            Own water, power &amp; insured
+            <span class="pp-pill-icon" aria-hidden="true"><Icon name="shield" size={13} /></span>
+            Own purified water, power &amp; insured
           </li>
           <li>
-            <span class="v2-trust-dot v2-trust-dot--amber" aria-hidden="true">
-              <Icon name="check" size={13} />
-            </span>
-            Price agreed upfront
+            <span class="pp-pill-icon" aria-hidden="true"><Icon name="check" size={13} /></span>
+            Upfront price agreed before booking
           </li>
         </ul>
       </div>
+    </div>
+  </section>
 
-      <div class="v2-hero-media" data-tilt data-parallax>
-        <Photo
-          name="vauxhall-finish"
-          alt="Clean white Vauxhall Insignia with gleaming paintwork and alloy wheels on a driveway"
-          eager
-          sizes="(max-width: 900px) 100vw, 480px"
-        />
-        <div class="v2-hero-caption v2-hero-caption--overlay">
-          <span><strong>Vauxhall Insignia:</strong> Daily drivers &amp; family cars welcome</span>
-          <a href="/gallery/" style="font-weight: 600;">Gallery →</a>
+  <!-- Overlapping Floating 4-Pillar White Trust Dock (Clean Me Style Bridge) -->
+  <div class="pp-trust-dock-wrap">
+    <div class="v2-container">
+      <div class="pp-trust-dock">
+        <div class="pp-trust-item">
+          <span class="pp-trust-icon" aria-hidden="true"><Icon name="sparkle" size={18} /></span>
+          <div>
+            <strong>5.0 ★ customer rating</strong>
+            <span>{totalReviews} reviews on Google, Clean Me &amp; Facebook</span>
+          </div>
         </div>
+        <div class="pp-trust-item">
+          <span class="pp-trust-icon" aria-hidden="true"><Icon name="shield" size={18} /></span>
+          <div>
+            <strong>Self-contained mobile van</strong>
+            <span>Onboard pure water &amp; power at home or work</span>
+          </div>
+        </div>
+        <div class="pp-trust-item">
+          <span class="pp-trust-icon" aria-hidden="true"><Icon name="check" size={18} /></span>
+          <div>
+            <strong>Every make &amp; model</strong>
+            <span>Daily commuters, family SUVs &amp; sports cars</span>
+          </div>
+        </div>
+        <div class="pp-trust-item">
+          <span class="pp-trust-icon" aria-hidden="true"><Icon name="pin" size={18} /></span>
+          <div>
+            <strong>18-mile local coverage</strong>
+            <span>Darlington, Yarm, Stockton &amp; Middlesbrough</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Spacious Storefront Service Cards on Crisp White -->
+  <section class="v2-section pp-services-showcase" aria-labelledby="storefront-title">
+    <div class="v2-container">
+      <div class="v2-section-head v2-section-head--split">
+        <div>
+          <h2 id="storefront-title">Mobile car valeting &amp; detailing at your door</h2>
+          <p class="v2-lead">
+            Choose from regular upkeep cleans, deep interior extraction, swirl-reducing machine
+            polishing or 3-year ceramic protection.
+          </p>
+        </div>
+        <a class="v2-btn v2-btn--outline" href="/services/">
+          View full 11-service menu
+        </a>
+      </div>
+
+      <div class="pp-package-grid">
+        {storefrontPackages.map((pkg) => (
+          <article class="pp-package-card">
+            <a href={pkg.href} class="pp-package-media" tabindex="-1" aria-hidden="true">
+              <Photo
+                name={pkg.image}
+                alt={pkg.alt}
+                sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 270px"
+              />
+              <span class="pp-package-price">{pkg.price}</span>
+            </a>
+            <div class="pp-package-body">
+              <div>
+                <p class="pp-package-sub">{pkg.subPrice}</p>
+                <h3><a href={pkg.href}>{pkg.title}</a></h3>
+                <p class="pp-package-desc">{pkg.summary}</p>
+              </div>
+              <div class="pp-package-actions">
+                <button
+                  type="button"
+                  class="v2-btn v2-btn--dark v2-btn--sm"
+                  onclick={`window.selectBuilderService?.('${pkg.id}')`}
+                >
+                  Estimate price
+                </button>
+                <a class="pp-text-link" href={pkg.href}>{pkg.linkText}</a>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- 2. Interactive Price Guide & Package Builder (Real Approved Prices) -->
+  <!-- 3. Interactive Price Guide & Package Builder (Clean Consumer Configurator) -->
   <PackageBuilder />
 
-  <!-- 3. Side-by-Side Comparison Matrix (Valeting & Interior First!) -->
+  <!-- 4. Side-by-Side Comparison Matrix -->
   <ComparisonMatrix />
 
-  <!-- 4. Recent Real Work (Everyday Cars + Enthusiast Details + Honest Seat Comparison) -->
-  <section class="v2-section" aria-labelledby="work-title">
+  <!-- 5. Verified Social Proof Showcase on Crisp White (Fresh / WashDoctors Style) -->
+  <section class="v2-section" aria-labelledby="reviews-title">
     <div class="v2-container">
-      <div class="v2-graphite-panel v2-reveal" data-gloss-sweep>
-        <div class="v2-section-head v2-section-head--split">
-          <div>
-            <span class="v2-eyebrow">Real Local Results</span>
-            <h2 id="work-title">Everyday cars &amp; full details on customer driveways</h2>
-          </div>
-          <a class="v2-btn v2-btn--outline v2-btn--sm" href="/gallery/">
-            View all 16 real cars →
-          </a>
+      <div class="pp-reviews-header">
+        <div class="pp-reviews-score">
+          <span class="pp-excellent-label">Excellent</span>
+          <span class="pp-excellent-stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <span class="pp-excellent-count">
+            Based on <strong>{totalReviews} reviews</strong> across Google, Clean Me &amp; Facebook
+          </span>
         </div>
-
-        <div class="v2-work-grid">
-          {recentWork.map((item) => (
-            <article class="v2-work-card" data-tilt>
-              <button
-                type="button"
-                class="v2-work-trigger"
-                data-work-open
-                data-work-title={item.title}
-                data-work-tag={item.tag}
-                data-work-image={item.fullImage}
-                data-work-alt={item.alt}
-                data-work-duration={item.duration}
-                data-work-product={item.product}
-                data-work-scope={item.scope}
-                data-work-service={item.serviceId}
-              >
-                <Photo
-                  name={item.image}
-                  alt={item.alt}
-                  sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 270px"
-                />
-                <div class="v2-work-body">
-                  <span class:list={['v2-work-tag', item.tagTone !== 'blue' && `v2-work-tag--${item.tagTone}`]}>
-                    {item.tag}
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.note}</p>
-                  <span class="v2-work-more">View details →</span>
-                </div>
-              </button>
-            </article>
+        <div class="pp-platform-pills">
+          {reviewSources.map((src) => (
+            <a href={src.href} target="_blank" rel="noopener noreferrer" class="pp-platform-pill">
+              <strong>{src.name}</strong>
+              <span>{src.rating} ({src.count})</span>
+            </a>
           ))}
         </div>
+      </div>
 
-        <div class="v2-proof-feature">
-          <BeforeAfterSlider
-            beforeName="seat-before"
-            afterName="seat-after"
-            beforeAlt="Before cleaning: marked grey passenger seat, dust around the console and debris along the seat rail"
-            afterAlt="After cleaning: the same passenger seat with cleaner fabric, console and rail, photographed in sunlight"
-            caption="Same vehicle’s passenger seat before and after extraction (different angle and light; no retouching)"
-          />
-          <div>
-            <span class="v2-eyebrow">Before &amp; After Seat Clean</span>
-            <h3 style="font-size: 20px; margin-top: 6px;">Muddy seats, spills or family wear?</h3>
-            <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
-              You don’t need a show car to book us. Most of our week is spent resetting busy daily
-              drivers, family interiors and commuters using targeted shampooing, steam cleaning and
-              wet-vac extraction.
-            </p>
-            <div class="v2-panel-actions">
-              <button
-                type="button"
-                class="v2-btn v2-btn--primary v2-btn--sm"
-                onclick="window.selectBuilderService?.('interior-deep-clean')"
-              >
-                Select Interior Deep Clean (From £80) ↑
-              </button>
-              <a class="v2-btn v2-btn--outline v2-btn--sm" href={business.phoneHref}>
-                <Icon name="phone" size={14} />
-                Call {business.phone}
-              </a>
+      <div class="v2-reviews-grid">
+        {featuredReviews.map((review) => (
+          <article class="v2-review-card">
+            <div>
+              <div class="v2-review-head">
+                <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span
+                  class:list={[
+                    'v2-review-source',
+                    review.source === 'Google' ? 'v2-review-source--google' : 'v2-review-source--cleanme',
+                  ]}
+                >
+                  {review.source}
+                </span>
+              </div>
+              <p class="v2-review-topic">{review.topic}</p>
+              <p class="v2-review-quote">“{review.quote}”</p>
             </div>
+            <div class="v2-review-meta">
+              <strong>{review.name}</strong>
+              <span>Verified customer</span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="pp-reviews-footer">
+        <a class="v2-btn v2-btn--outline" href="/reviews/">
+          Read all customer reviews
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Full-Bleed Dark Craft Showcase: Real Local Work + Before/After Seat Clean -->
+  <section class="pp-dark-band" aria-labelledby="work-title">
+    <div class="v2-container">
+      <div class="v2-section-head v2-section-head--split">
+        <div>
+          <h2 id="work-title">Real results on local driveways</h2>
+          <p class="v2-lead">
+            Unretouched customer vehicles completed across Darlington and Teesside—from busy family
+            cabins to full ceramic details.
+          </p>
+        </div>
+        <a class="v2-btn v2-btn--dark-outline" href="/gallery/">
+          Browse all 16 vehicles
+        </a>
+      </div>
+
+      <div class="v2-work-grid">
+        {recentWork.map((item) => (
+          <article class="v2-work-card">
+            <button
+              type="button"
+              class="v2-work-trigger"
+              data-work-open
+              data-work-title={item.title}
+              data-work-tag={item.tag}
+              data-work-image={item.fullImage}
+              data-work-alt={item.alt}
+              data-work-duration={item.duration}
+              data-work-product={item.product}
+              data-work-scope={item.scope}
+              data-work-service={item.serviceId}
+            >
+              <Photo
+                name={item.image}
+                alt={item.alt}
+                sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 270px"
+              />
+              <div class="v2-work-body">
+                <span class="v2-work-tag">{item.tag}</span>
+                <h3>{item.title}</h3>
+                <p>{item.note}</p>
+                <span class="v2-work-more">View job breakdown</span>
+              </div>
+            </button>
+          </article>
+        ))}
+      </div>
+
+      <div class="v2-proof-feature">
+        <BeforeAfterSlider
+          beforeName="seat-before"
+          afterName="seat-after"
+          beforeAlt="Before cleaning: marked grey passenger seat, dust around the console and debris along the seat rail"
+          afterAlt="After cleaning: the same passenger seat with cleaner fabric, console and rail, photographed in sunlight"
+          caption="Same vehicle’s passenger seat before and after extraction (different angle and light; no retouching)"
+        />
+        <div class="pp-seat-copy">
+          <h3>Muddy seats, spills or family wear?</h3>
+          <p>
+            You don’t need a show car to book us. Most of our week is spent resetting busy daily
+            drivers, family interiors and commuters using targeted shampooing, steam cleaning and
+            wet-vac extraction.
+          </p>
+          <div class="v2-panel-actions">
+            <button
+              type="button"
+              class="pp-cta-pill pp-cta-pill--sm"
+              onclick="window.selectBuilderService?.('interior-deep-clean')"
+            >
+              <span>Estimate Interior Deep Clean (From £80)</span>
+              <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={12} /></span>
+            </button>
+            <a class="v2-btn v2-btn--dark-outline v2-btn--sm" href={business.phoneHref}>
+              <Icon name="phone" size={14} />
+              Call {business.phone}
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. Meet John + Simple Mobile Process + Postcode Check -->
-  <section class="v2-section v2-section--tint" aria-labelledby="process-title">
+  <!-- 7. How a Mobile Visit Works + Deal Directly with John -->
+  <section class="v2-section" aria-labelledby="process-title">
     <div class="v2-container">
+      <div class="v2-section-head v2-section-head--split">
+        <div>
+          <h2 id="process-title">How a mobile appointment works</h2>
+          <p class="v2-lead">
+            No queues, no dropping keys off across town, and no water or power hookup required.
+          </p>
+        </div>
+        <a class="v2-btn v2-btn--outline" href="/areas-covered/">
+          Check our 18-mile coverage map
+        </a>
+      </div>
+
+      <div class="v2-process-grid">
+        <div class="v2-process-card">
+          <div class="v2-process-top">
+            <span class="v2-process-step">1</span>
+            <span class="v2-icon-badge" aria-hidden="true">
+              <Icon name="phone" size={18} />
+            </span>
+          </div>
+          <h3>Call, WhatsApp or estimate</h3>
+          <p>
+            Ring John on <a href={business.phoneHref} class="pp-inline-link">{business.phone}</a>,
+            or send your car details and a couple of photos on WhatsApp for clear, no-pressure advice.
+          </p>
+        </div>
+
+        <div class="v2-process-card">
+          <div class="v2-process-top">
+            <span class="v2-process-step">2</span>
+            <span class="v2-icon-badge" aria-hidden="true">
+              <Icon name="pin" size={18} />
+            </span>
+          </div>
+          <h3>We arrive fully equipped</h3>
+          <p>
+            Our van comes to your driveway or workplace within 18 miles of Darlington carrying pure
+            mineral-free water, onboard electricity and equipment.
+          </p>
+        </div>
+
+        <div class="v2-process-card">
+          <div class="v2-process-top">
+            <span class="v2-process-step">3</span>
+            <span class="v2-icon-badge" aria-hidden="true">
+              <Icon name="shield" size={18} />
+            </span>
+          </div>
+          <h3>Check the finish together</h3>
+          <p>
+            The scope and price are always agreed upfront before booking, and we walk around the
+            finished car with you once the clean or detail is complete.
+          </p>
+        </div>
+      </div>
+
       <div class="v2-john-card">
         <figure class="v2-john-photo">
           <Photo
             name="john-on-the-job"
             alt="John, owner of Polished & Pristine, beside a customer vehicle with his mobile detailing equipment"
-            sizes="(max-width: 760px) 160px, 200px"
+            sizes="(max-width: 760px) 180px, 220px"
           />
         </figure>
         <div class="v2-john-copy">
-          <span class="v2-eyebrow">Friendly Local Service</span>
-          <h2>Deal directly with John, every car welcome</h2>
+          <h2>Deal directly with John — every car welcome</h2>
           <p>
             Whether you drive a Corsa, a Vauxhall Insignia, a family Qashqai or a weekend sports
-            car, no job is “too ordinary”. You speak directly to me from your first phone call or
-            WhatsApp message right through to the finished walk-round on your driveway.
+            car, no job is “too ordinary”. You speak directly with the person carrying out the work
+            from your first message right through to handover on your driveway.
           </p>
           <div class="v2-panel-actions">
-            <a class="v2-btn v2-btn--primary v2-btn--sm" href={business.phoneHref}>
-              <Icon name="phone" size={14} />
-              Call John: {business.phone}
+            <a class="pp-cta-pill pp-cta-pill--sm" href={business.phoneHref}>
+              <span>Call John: {business.phone}</span>
+              <span class="pp-cta-disc" aria-hidden="true"><Icon name="phone" size={12} /></span>
             </a>
             <a
               class="v2-btn v2-btn--whatsapp v2-btn--sm"
@@ -267,210 +533,116 @@ const featuredReviews = featuredReviewIds
               <Icon name="whatsapp" size={14} />
               WhatsApp {business.whatsappNumber}
             </a>
-            <a class="v2-btn v2-btn--outline v2-btn--sm v2-john-more" href="/about/">
-              More about John →
+            <a class="v2-btn v2-btn--dark-outline v2-btn--sm" href="/about/">
+              Meet your detailer
             </a>
           </div>
         </div>
       </div>
-
-      <div class="v2-section-head v2-section-head--split" style="margin-top: 36px;">
-        <div>
-          <span class="v2-eyebrow">Simple Mobile Process</span>
-          <h2 id="process-title">How a mobile appointment works</h2>
-        </div>
-        <a class="v2-btn v2-btn--ghost" href="/areas-covered/">
-          See all areas we cover →
-        </a>
-      </div>
-
-      <div class="v2-process-grid">
-        <div class="v2-process-card">
-          <div class="v2-process-top">
-            <span class="v2-process-step">Step 1</span>
-            <span class="v2-icon-badge v2-icon-badge--blue" aria-hidden="true">
-              <Icon name="phone" size={18} />
-            </span>
-          </div>
-          <h3>Call, WhatsApp or estimate</h3>
-          <p>
-            Give us a quick ring on <a href={business.phoneHref} style="font-weight: 700; text-decoration: underline;">{business.phone}</a>,
-            or send your car details and a couple of photos on WhatsApp for honest, no-pressure advice.
-          </p>
-        </div>
-
-        <div class="v2-process-card v2-process-card--teal">
-          <div class="v2-process-top">
-            <span class="v2-process-step">Step 2</span>
-            <span class="v2-icon-badge v2-icon-badge--teal" aria-hidden="true">
-              <Icon name="pin" size={18} />
-            </span>
-          </div>
-          <h3>We come to your driveway</h3>
-          <p>
-            Our van arrives at your home or workplace within 18 miles of Darlington carrying pure
-            water, power and equipment. All we need is safe space to park.
-          </p>
-        </div>
-
-        <div class="v2-process-card v2-process-card--amber">
-          <div class="v2-process-top">
-            <span class="v2-process-step">Step 3</span>
-            <span class="v2-icon-badge v2-icon-badge--amber" aria-hidden="true">
-              <Icon name="shield" size={18} />
-            </span>
-          </div>
-          <h3>Check the finish together</h3>
-          <p>
-            The work and price are always agreed upfront before booking, and we check the finished
-            car over with you once the clean, polish or coating is complete.
-          </p>
-        </div>
-      </div>
-
-      <PostcodeChecker compact />
     </div>
   </section>
 
-  <!-- 6. Common Questions -->
-  <section class="v2-section" aria-labelledby="faq-title">
+  <!-- 8. Balanced 2-Column Common Questions + Closing CTA -->
+  <section class="v2-section v2-section--tint" aria-labelledby="faq-title">
     <div class="v2-container">
-      <div class="v2-section-head">
-        <span class="v2-eyebrow">Common Questions</span>
-        <h2 id="faq-title">Quick answers before you get in touch</h2>
-      </div>
-
-      <div class="v2-faq-list">
-        <details class="v2-faq-item" open>
-          <summary>
-            <span>Do you clean everyday cars, or only luxury and sports cars?</span>
-            <span class="v2-faq-plus" aria-hidden="true">+</span>
-          </summary>
-          <div class="v2-faq-body">
-            Every car is welcome! Most of our work is everyday hatchbacks, saloons, estates and
-            family SUVs (Vauxhalls, Fords, Golfs, Nissans and work commuters), starting from £45
-            for an Essential Clean or £85 for a Full Valet.
+      <div class="pp-faq-split">
+        <div class="pp-faq-intro">
+          <h2 id="faq-title">Questions before you get in touch</h2>
+          <p>
+            Straightforward answers on how mobile visits, pricing and weather work across Darlington
+            and Teesside.
+          </p>
+          <div class="pp-faq-helper">
+            <strong>Not sure which service fits?</strong>
+            <p>
+              Send 2 or 3 quick daylight photos on WhatsApp and John will point you to the most
+              sensible option for your car and budget.
+            </p>
+            <a
+              class="v2-btn v2-btn--whatsapp v2-btn--sm"
+              href={business.whatsappHref}
+              target="_blank"
+              rel="noopener"
+            >
+              <Icon name="whatsapp" size={14} />
+              Send photos on WhatsApp
+            </a>
           </div>
-        </details>
-
-        <details class="v2-faq-item">
-          <summary>
-            <span>Do you need access to my water or electricity?</span>
-            <span class="v2-faq-plus" aria-hidden="true">+</span>
-          </summary>
-          <div class="v2-faq-body">
-            No. Our mobile van carries its own pure, mineral-free water supply and onboard power, so
-            we can work cleanly at your home or workplace as long as there is safe space to park.
-          </div>
-        </details>
-
-        <details class="v2-faq-item">
-          <summary>
-            <span>Are the prices fixed?</span>
-            <span class="v2-faq-plus" aria-hidden="true">+</span>
-          </summary>
-          <div class="v2-faq-body">
-            Services marked “From” are starting prices where vehicle size and condition can affect
-            the final quote. Services like Paint Enhancement (£170), Paint Correction (£200) and
-            Headlight Restoration (£60) have published prices, and we always agree the exact final
-            price before confirming your appointment.
-          </div>
-        </details>
-
-        <details class="v2-faq-item">
-          <summary>
-            <span>What happens if the weather is unsuitable?</span>
-            <span class="v2-faq-plus" aria-hidden="true">+</span>
-          </summary>
-          <div class="v2-faq-body">
-            Some work, especially ceramic coating, requires suitable dry weather and curing
-            conditions. We’ll discuss conditions beforehand and arrange a suitable dry slot if the
-            forecast doesn’t cooperate.
-          </div>
-        </details>
-
-        <details class="v2-faq-item">
-          <summary>
-            <span>Which areas do you cover?</span>
-            <span class="v2-faq-plus" aria-hidden="true">+</span>
-          </summary>
-          <div class="v2-faq-body">
-            {business.coverageSummary}
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Customer Reviews (Verbatim) + Direct Call/WhatsApp CTA -->
-  <section class="v2-section v2-section--tint" aria-labelledby="reviews-title" style="border-bottom: 0;">
-    <div class="v2-container">
-      <div class="v2-section-head v2-section-head--split">
-        <div>
-          <span class="v2-eyebrow">Verified Feedback</span>
-          <h2 id="reviews-title">{totalReviews} customer reviews across 3 platforms</h2>
         </div>
-        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/reviews/">
-          Read all reviews →
-        </a>
-      </div>
 
-      <div class="v2-rating-bar">
-        <div class="v2-rating-sources">
-          {reviewSources.map((src) => (
-            <span>
-              <strong>{src.name}:</strong> {src.rating} ({src.count})
-            </span>
-          ))}
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <a href={business.phoneHref} class="v2-btn v2-btn--outline v2-btn--sm">
-            <Icon name="phone" size={14} />
-            Call {business.phone}
-          </a>
-          <a href="/booking/" class="v2-btn v2-btn--primary v2-btn--sm">
-            Get a Quote
-          </a>
-        </div>
-      </div>
-
-      <div class="v2-reviews-grid">
-        {featuredReviews.map((review) => (
-          <article class="v2-review-card">
-            <div>
-              <div class="v2-review-head">
-                <span class="v2-review-topic">{review.topic}</span>
-                <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
-              </div>
-              <p class="v2-review-quote">“{review.quote}”</p>
+        <div class="v2-faq-list">
+          <details class="v2-faq-item" open>
+            <summary>
+              <span>Do you clean everyday cars, or only luxury and sports cars?</span>
+              <span class="v2-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="v2-faq-body">
+              Every car is welcome. Most of our work is everyday hatchbacks, saloons, estates and
+              family SUVs (Vauxhalls, Fords, Golfs, Nissans and commuters), starting from £45 for an
+              Essential Clean or £85 for a Full Valet.
             </div>
-            <div class="v2-review-meta">
-              <strong>{review.name}</strong>
-              <span
-                class:list={[
-                  'v2-review-source',
-                  review.source === 'Google' ? 'v2-review-source--google' : 'v2-review-source--cleanme',
-                ]}
-              >
-                {review.source}
-              </span>
+          </details>
+
+          <details class="v2-faq-item">
+            <summary>
+              <span>Do you need access to my water or electricity?</span>
+              <span class="v2-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="v2-faq-body">
+              No. Our mobile van carries its own pure, mineral-free water supply and onboard power,
+              so we can work cleanly at your home or workplace as long as there is safe space to park.
             </div>
-          </article>
-        ))}
+          </details>
+
+          <details class="v2-faq-item">
+            <summary>
+              <span>Are the prices fixed?</span>
+              <span class="v2-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="v2-faq-body">
+              Services marked “From” are starting prices where vehicle size and condition can affect
+              the final quote. Services like Paint Enhancement (£170), Paint Correction (£200) and
+              Headlight Restoration (£60) have published fixed prices, and we always agree the exact
+              final price before confirming your appointment.
+            </div>
+          </details>
+
+          <details class="v2-faq-item">
+            <summary>
+              <span>What happens if the weather is unsuitable?</span>
+              <span class="v2-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="v2-faq-body">
+              Some work, especially ceramic coating, requires suitable dry weather and curing
+              conditions. We discuss conditions beforehand and arrange a suitable dry slot if the
+              forecast doesn’t cooperate.
+            </div>
+          </details>
+
+          <details class="v2-faq-item">
+            <summary>
+              <span>Which areas do you cover?</span>
+              <span class="v2-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="v2-faq-body">
+              {business.coverageSummary}
+            </div>
+          </details>
+        </div>
       </div>
 
-      <div class="v2-cta-banner" style="margin-top: 32px;">
+      <div class="v2-cta-banner" style="margin-top: 56px;">
         <div>
           <h2>Ready to get your car sorted?</h2>
           <p>
-            Give us a quick call, drop a WhatsApp message, or use the quote form. Every car is
-            welcome and there’s zero obligation.
+            Give John a quick call, drop a WhatsApp message, or use the quote form. Every car is
+            welcome and there is zero obligation.
           </p>
         </div>
         <div class="v2-cta-actions">
-          <a class="v2-btn v2-btn--primary" href={business.phoneHref}>
-            <Icon name="phone" size={15} />
-            Call {business.phone}
+          <a class="pp-cta-pill" href={business.phoneHref}>
+            <span>Call {business.phone}</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="phone" size={13} /></span>
           </a>
           <a
             class="v2-btn v2-btn--whatsapp"
@@ -481,7 +653,7 @@ const featuredReviews = featuredReviewIds
             <Icon name="whatsapp" size={15} />
             WhatsApp
           </a>
-          <a class="v2-btn v2-btn--outline" href="/booking/" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">
+          <a class="v2-btn v2-btn--dark-outline" href="/booking/">
             Quote form
           </a>
         </div>
@@ -498,7 +670,7 @@ const featuredReviews = featuredReviewIds
     </div>
     <div class="v2-job-dialog-body">
       <span class="v2-work-tag" id="work-dialog-tag">Detail</span>
-      <h3 id="work-dialog-title" style="font-size: 22px; margin-top: 4px;">Vehicle detail</h3>
+      <h3 id="work-dialog-title" style="font-size: 22px; margin-top: 6px;">Vehicle detail</h3>
       <div class="v2-job-specs">
         <span class="v2-job-spec" id="work-dialog-duration"></span>
         <span class="v2-job-spec" id="work-dialog-product"></span>
@@ -506,16 +678,118 @@ const featuredReviews = featuredReviewIds
       <p id="work-dialog-scope" style="margin-top: 12px; font-size: 14px; color: var(--ink-2);"></p>
       <div class="v2-panel-actions" style="margin-top: 18px;">
         <button type="button" class="v2-btn v2-btn--primary v2-btn--sm" id="work-dialog-estimate">
-          Load in Estimator ↑
+          Load in price estimator
         </button>
-        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/gallery/">Full gallery →</a>
+        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/gallery/">Full gallery</a>
       </div>
     </div>
   </dialog>
 </V2Layout>
 
-<script is:inline>
+<script is:inline define:vars={{ whatsappBase: business.whatsapp, phoneDisplay: business.phone }}>
   (() => {
+    // 1. Hero Postcode Bar -> Instant 18-mile Coverage Feedback + Pre-fill Estimator
+    const heroForm = document.getElementById('hero-postcode-form');
+    const heroInput = document.getElementById('hero-postcode-input');
+    const heroFeedback = document.getElementById('hero-postcode-feedback');
+
+    const coreDistricts = {
+      DL1: 'Darlington',
+      DL2: 'Darlington & Middleton St George',
+      DL3: 'Darlington',
+      DL4: 'Shildon',
+      DL5: 'Newton Aycliffe',
+      DL6: 'Northallerton',
+      DL7: 'Northallerton',
+      DL9: 'Catterick Garrison',
+      DL10: 'Richmond & Scotch Corner',
+      DL14: 'Bishop Auckland',
+      DL16: 'Spennymoor',
+      DL17: 'Ferryhill & Chilton',
+      TS1: 'Middlesbrough',
+      TS2: 'Middlesbrough',
+      TS3: 'Middlesbrough',
+      TS4: 'Middlesbrough',
+      TS5: 'Middlesbrough & Acklam',
+      TS6: 'Middlesbrough & Normanby',
+      TS7: 'Nunthorpe & Marton',
+      TS8: 'Coulby Newham',
+      TS15: 'Yarm & Kirklevington',
+      TS16: 'Eaglescliffe',
+      TS17: 'Thornaby & Ingleby Barwick',
+      TS18: 'Stockton-on-Tees',
+      TS19: 'Stockton-on-Tees',
+      TS20: 'Norton',
+      TS21: 'Sedgefield & Stillington',
+      TS22: 'Billingham & Wynyard',
+      TS23: 'Billingham',
+    };
+
+    const edgeDistricts = [
+      'DL8', 'DL11', 'DL12', 'DL13', 'DL15',
+      'TS9', 'TS10', 'TS11', 'TS12', 'TS13', 'TS14', 'TS24', 'TS25', 'TS26', 'TS27', 'TS28', 'TS29',
+      'DH1', 'DH2', 'DH3', 'DH4', 'DH5', 'DH6', 'DH7', 'DH8', 'DH9', 'YO7',
+    ];
+
+    function extractDistrict(value) {
+      const trimmed = value.trim().toUpperCase();
+      const compact = trimmed.replace(/\s+/g, '');
+      const full = compact.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);
+      if (full) return full[1];
+      if (/\s/.test(trimmed)) {
+        const first = trimmed.split(/\s+/)[0];
+        if (/^[A-Z]{1,2}\d[A-Z\d]?$/.test(first)) return first;
+      }
+      const outwardOnly = compact.match(/^([A-Z]{1,2}\d[A-Z\d]?)$/);
+      if (outwardOnly) return outwardOnly[1];
+      return null;
+    }
+
+    heroForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = heroInput ? heroInput.value.trim() : '';
+      if (!raw) {
+        document.getElementById('estimator')?.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      const district = extractDistrict(raw);
+      if (heroFeedback) {
+        heroFeedback.hidden = false;
+        heroFeedback.className = 'pp-hero-feedback';
+        if (!district) {
+          heroFeedback.classList.add('pp-hero-feedback--warn');
+          heroFeedback.textContent = 'Enter a UK postcode like DL1 1AA or TS15, or scroll below to view prices.';
+          heroInput?.focus();
+          return;
+        }
+
+        const builderPostcode = document.getElementById('builder-postcode');
+        if (builderPostcode) {
+          builderPostcode.value = raw.toUpperCase();
+          builderPostcode.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+
+        if (coreDistricts[district]) {
+          heroFeedback.classList.add('pp-hero-feedback--ok');
+          heroFeedback.textContent = `✓ We cover ${district} (${coreDistricts[district]}). Pick your car size below to build your quote.`;
+          setTimeout(() => {
+            document.getElementById('estimator')?.scrollIntoView({ behavior: 'smooth' });
+          }, 360);
+        } else if (edgeDistricts.includes(district)) {
+          heroFeedback.classList.add('pp-hero-feedback--warn');
+          heroFeedback.textContent = `${district} is near the edge of our 18-mile Darlington radius — pick a package below or call ${phoneDisplay} to check.`;
+          setTimeout(() => {
+            document.getElementById('estimator')?.scrollIntoView({ behavior: 'smooth' });
+          }, 420);
+        } else {
+          heroFeedback.classList.add('pp-hero-feedback--warn');
+          heroFeedback.textContent = `${district} sits outside our standard 18-mile radius, though further-afield enquiries are welcome on ${phoneDisplay}.`;
+        }
+      }
+    });
+
+    // 2. Job Breakdown Dialog
     const dialog = document.getElementById('work-dialog');
     if (!dialog) return;
 

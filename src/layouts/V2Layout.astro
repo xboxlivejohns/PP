@@ -5,6 +5,7 @@ import '../styles/v2-system.css';
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
 import { business } from '../data/business';
+import { totalReviews } from '../data/reviews';
 import servicesData from '../../content/services.json';
 
 const {
@@ -20,26 +21,30 @@ const canonical = new URL(current === '/404/' ? '/404.html' : current, Astro.sit
 
 const navLinks = [
   { href: '/services/', label: 'Services' },
-  { href: '/#estimator', label: 'Estimator' },
+  { href: '/valeting/', label: 'Valeting' },
+  { href: '/paint-correction/', label: 'Polishing' },
+  { href: '/ceramic-coating/', label: 'Ceramic' },
   { href: '/gallery/', label: 'Gallery' },
   { href: '/reviews/', label: 'Reviews' },
   { href: '/areas-covered/', label: 'Areas' },
-  { href: '/about/', label: 'About' },
 ];
 
-const serviceChildPaths = new Set(['/services/', '/ceramic-coating/', '/paint-correction/', '/valeting/']);
-const isNavCurrent = (href: string) =>
-  href === '/services/' ? serviceChildPaths.has(current) : current === href;
+const isNavCurrent = (href: string) => current === href;
 
-const footerLinks = [
-  { href: '/ceramic-coating/', label: 'Ceramic coating' },
-  { href: '/paint-correction/', label: 'Paint correction' },
-  { href: '/valeting/', label: 'Valeting & interior' },
-  { href: '/services/', label: 'All services' },
-  { href: '/gallery/', label: 'Work gallery' },
-  { href: '/reviews/', label: 'Customer reviews' },
-  { href: '/areas-covered/', label: 'Areas we cover' },
-  { href: '/about/', label: 'About us' },
+const serviceLinks = [
+  { href: '/valeting/', label: 'Valeting & interior cleaning' },
+  { href: '/paint-correction/', label: 'Paint enhancement & correction' },
+  { href: '/ceramic-coating/', label: '3-year ceramic coating' },
+  { href: '/services/', label: 'Full services & price list' },
+  { href: '/#estimator', label: 'Interactive price estimator' },
+];
+
+const companyLinks = [
+  { href: '/gallery/', label: 'Customer car gallery' },
+  { href: '/reviews/', label: `Customer reviews (${totalReviews})` },
+  { href: '/areas-covered/', label: 'Darlington & Teesside coverage' },
+  { href: '/about/', label: 'Meet John, your detailer' },
+  { href: '/booking/', label: 'Request a quote' },
 ];
 
 const schema = {
@@ -79,7 +84,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | Polished & Pristine</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0a1e36" />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
@@ -97,58 +102,86 @@ const schema = {
   <body class="v2-body">
     <a class="v2-skip" href="#main">Skip to content</a>
 
-    <header class="site-header v2-header" id="top">
-      <div class="v2-container v2-header-shell">
-        <div class="v2-header-inner">
-          <Brand />
-
-          <nav class="v2-nav" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <a href={link.href} aria-current={isNavCurrent(link.href) ? 'page' : undefined}>
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div class="v2-header-actions">
-            <a class="v2-header-phone" href={business.phoneHref}>
-              <Icon name="phone" size={14} />
-              <span>{business.phone}</span>
-            </a>
-            <a class="v2-btn v2-btn--primary v2-btn--sm" href={quoteHref}>
-              Get a Quote
-              <Icon name="diagonal" size={14} />
-            </a>
-          </div>
-
-          <button
-            type="button"
-            class="v2-menu-btn"
-            id="v2-menu-toggle"
-            aria-expanded="false"
-            aria-controls="v2-mobile-drawer"
-          >
-            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
-              <path d="M1 2h14M1 10h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-            <span>Menu</span>
-          </button>
-        </div>
+    <!-- Full-Width Top Utility Strip (WashDoctors / Clean Me style) -->
+    <div class="pp-topbar">
+      <div class="v2-container pp-topbar-inner">
+        <p class="pp-topbar-help">
+          <span>Need help choosing the right clean or detail? Call John on</span>
+          <a href={business.phoneHref}>{business.phone}</a>
+        </p>
+        <ul class="pp-topbar-perks" aria-label="Service highlights">
+          <li>Valets from £45</li>
+          <li>Own purified water &amp; power</li>
+          <li>Darlington, Teesside &amp; 18-mile area</li>
+        </ul>
       </div>
+    </div>
 
-      <div class="v2-mobile-drawer" id="v2-mobile-drawer" hidden>
-        <nav aria-label="Mobile navigation">
+    <!-- Full-Width Clean White Storefront Header -->
+    <header class="site-header v2-header" id="top">
+      <div class="v2-container v2-header-inner">
+        <Brand />
+
+        <nav class="v2-nav" aria-label="Main navigation">
           {navLinks.map((link) => (
             <a href={link.href} aria-current={isNavCurrent(link.href) ? 'page' : undefined}>
               {link.label}
             </a>
           ))}
-          <a class="v2-btn v2-btn--outline v2-btn--full" href={business.phoneHref}>
-            <Icon name="phone" size={15} />
-            Call {business.phone}
-          </a>
-          <a class="v2-btn v2-btn--primary v2-btn--full" href={quoteHref}>Get a Quote</a>
         </nav>
+
+        <div class="v2-header-actions">
+          <a class="v2-header-phone" href={business.phoneHref}>
+            <Icon name="phone" size={14} />
+            <span>{business.phone}</span>
+          </a>
+          <a class="pp-cta-pill pp-cta-pill--sm" href={quoteHref}>
+            <span>Get a quote</span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="arrow" size={13} />
+            </span>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          class="v2-menu-btn"
+          id="v2-menu-toggle"
+          aria-expanded="false"
+          aria-controls="v2-mobile-drawer"
+        >
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+            <path d="M1 2h14M1 6h14M1 10h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+
+      <div class="v2-mobile-drawer" id="v2-mobile-drawer" hidden>
+        <div class="v2-container">
+          <nav aria-label="Mobile navigation">
+            {navLinks.map((link) => (
+              <a href={link.href} aria-current={isNavCurrent(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            ))}
+            <a href="/about/" aria-current={isNavCurrent('/about/') ? 'page' : undefined}>
+              About John
+            </a>
+            <div class="v2-mobile-drawer-actions">
+              <a class="v2-btn v2-btn--outline v2-btn--full" href={business.phoneHref}>
+                <Icon name="phone" size={15} />
+                Call {business.phone}
+              </a>
+              <a class="pp-cta-pill v2-btn--full" href={quoteHref}>
+                <span>Get a quote</span>
+                <span class="pp-cta-disc" aria-hidden="true">
+                  <Icon name="arrow" size={13} />
+                </span>
+              </a>
+            </div>
+          </nav>
+        </div>
       </div>
     </header>
 
@@ -159,40 +192,58 @@ const schema = {
     <footer class="v2-footer site-footer">
       <div class="v2-container">
         <div class="v2-footer-grid">
-          <div>
+          <div class="v2-footer-brand-col">
             <Brand footer />
             <p class="v2-footer-copy">
-              {business.coverageSummary}
+              Fully insured mobile car valeting, interior deep cleaning, machine polishing and
+              ceramic coating. Carrying our own purified water and onboard electricity to homes and
+              workplaces within 18 miles of Darlington.
             </p>
+            <a href="/reviews/" class="v2-footer-rating">
+              <span class="v2-footer-stars" aria-hidden="true">★★★★★</span>
+              <span><strong>5.0 / 5</strong> across {totalReviews} customer reviews</span>
+            </a>
           </div>
 
           <div>
-            <h2>Explore</h2>
+            <h2>Services</h2>
             <div class="v2-footer-links">
-              {footerLinks.map((link) => (
+              {serviceLinks.map((link) => (
                 <a href={link.href}>{link.label}</a>
               ))}
             </div>
           </div>
 
           <div>
-            <h2>Contact</h2>
+            <h2>Explore</h2>
+            <div class="v2-footer-links">
+              {companyLinks.map((link) => (
+                <a href={link.href}>{link.label}</a>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2>Speak with John</h2>
             <div class="v2-footer-contact">
-              <a href={business.phoneHref}>{business.phone}</a>
+              <a class="v2-footer-phone" href={business.phoneHref}>{business.phone}</a>
               <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">
-                Message on WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+                WhatsApp {business.whatsappNumber}<span class="sr-only"> (opens in a new tab)</span>
               </a>
               <a href={`mailto:${business.email}`}>{business.email}</a>
               <a href={business.googleMaps} target="_blank" rel="noopener noreferrer">
-                Google reviews<span class="sr-only"> (opens in a new tab)</span>
+                View Google Business Profile<span class="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
           </div>
         </div>
 
         <div class="v2-footer-bottom">
-          <span>© {new Date().getFullYear()} Polished & Pristine Mobile · Darlington & North East</span>
-          <a href="/privacy/">Privacy policy</a>
+          <span>© {new Date().getFullYear()} Polished &amp; Pristine Mobile. Based in Darlington, North East England.</span>
+          <div class="v2-footer-legal">
+            <a href="/privacy/">Privacy policy</a>
+            <a href="/areas-covered/">Coverage map</a>
+          </div>
         </div>
       </div>
     </footer>
@@ -215,138 +266,33 @@ const schema = {
       (() => {
         const btn = document.getElementById('v2-menu-toggle');
         const drawer = document.getElementById('v2-mobile-drawer');
-        if (!btn || !drawer) return;
-        const closeMenu = (restoreFocus = false) => {
-          btn.setAttribute('aria-expanded', 'false');
-          drawer.hidden = true;
-          if (restoreFocus) btn.focus();
-        };
-        btn.addEventListener('click', () => {
-          const open = btn.getAttribute('aria-expanded') === 'true';
-          btn.setAttribute('aria-expanded', String(!open));
-          drawer.hidden = open;
-        });
-        drawer.querySelectorAll('a').forEach((link) => {
-          link.addEventListener('click', () => closeMenu(false));
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !drawer.hidden) closeMenu(true);
-        });
-
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-        if (!reduced && finePointer) {
-          document.querySelectorAll('[data-tilt]').forEach((el) => {
-            el.addEventListener('pointermove', (e) => {
-              const r = el.getBoundingClientRect();
-              const px = (e.clientX - r.left) / r.width;
-              const py = (e.clientY - r.top) / r.height;
-              const rx = ((0.5 - py) * 4.5).toFixed(2);
-              const ry = ((px - 0.5) * 4.5).toFixed(2);
-              el.style.setProperty('--rx', `${rx}deg`);
-              el.style.setProperty('--ry', `${ry}deg`);
-              el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-              el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-            });
-            el.addEventListener('pointerleave', () => {
-              el.style.setProperty('--rx', '0deg');
-              el.style.setProperty('--ry', '0deg');
-            });
+        if (btn && drawer) {
+          const closeMenu = (restoreFocus = false) => {
+            btn.setAttribute('aria-expanded', 'false');
+            drawer.hidden = true;
+            if (restoreFocus) btn.focus();
+          };
+          btn.addEventListener('click', () => {
+            const open = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!open));
+            drawer.hidden = open;
+          });
+          drawer.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => closeMenu(false));
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !drawer.hidden) closeMenu(true);
           });
         }
 
-        const reveals = Array.from(document.querySelectorAll('.v2-reveal'));
-        if (reveals.length && !reduced && 'IntersectionObserver' in window) {
-          document.documentElement.classList.add('v2-motion');
-          const io = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-visible');
-                  io.unobserve(entry.target);
-                }
-              });
-            },
-            { rootMargin: '0px 0px -40px 0px', threshold: 0.05 },
-          );
-          reveals.forEach((el) => io.observe(el));
-        }
-
-        const sweeps = Array.from(document.querySelectorAll('[data-gloss-sweep]'));
-        if (sweeps.length && !reduced && 'IntersectionObserver' in window) {
-          const sweepIo = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('has-swept');
-                  sweepIo.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.2 },
-          );
-          sweeps.forEach((el) => sweepIo.observe(el));
-        }
-
-        const spySections = [
-          { el: document.getElementById('finder'), href: '/#estimator' },
-          { el: document.getElementById('estimator'), href: '/#estimator' },
-          { el: document.getElementById('services'), href: '/services/' },
-          { el: document.getElementById('compare'), href: '/services/' },
-        ].filter((item) => item.el);
-        const navLinks = Array.from(document.querySelectorAll('.v2-nav a[href]'));
-        if (spySections.length && navLinks.length && 'IntersectionObserver' in window) {
-          const spyIo = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const match = spySections.find((s) => s.el === entry.target);
-                if (!match) return;
-                navLinks.forEach((link) => {
-                  link.classList.toggle(
-                    'is-section-active',
-                    link.getAttribute('href') === match.href,
-                  );
-                });
-              });
-            },
-            { rootMargin: '-30% 0px -55% 0px', threshold: 0 },
-          );
-          spySections.forEach((s) => spyIo.observe(s.el));
-        }
-
         const headerEl = document.querySelector('.v2-header');
-        const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
-        let scrollRaf = 0;
-
-        const updateScrollEffects = () => {
-          scrollRaf = 0;
-          const y = window.scrollY;
-          if (headerEl) {
-            headerEl.classList.toggle('is-scrolled', y > 12);
-          }
-          if (parallaxEls.length && !reduced && window.innerWidth >= 768) {
-            const vh = window.innerHeight;
-            parallaxEls.forEach((el) => {
-              const rect = el.getBoundingClientRect();
-              if (rect.bottom > 0 && rect.top < vh) {
-                const norm = ((rect.top + rect.height / 2) / vh - 0.5) * 2;
-                el.style.setProperty('--py', `${(norm * -9).toFixed(2)}px`);
-              }
-            });
-          }
-        };
-
-        const scheduleScrollEffects = () => {
-          if (!scrollRaf) {
-            scrollRaf = window.requestAnimationFrame(updateScrollEffects);
-          }
-        };
-
-        updateScrollEffects();
-        window.addEventListener('scroll', scheduleScrollEffects, { passive: true });
-        window.addEventListener('resize', scheduleScrollEffects, { passive: true });
+        if (headerEl) {
+          const syncScroll = () => {
+            headerEl.classList.toggle('is-scrolled', window.scrollY > 10);
+          };
+          syncScroll();
+          window.addEventListener('scroll', syncScroll, { passive: true });
+        }
       })();
     </script>
   </body>

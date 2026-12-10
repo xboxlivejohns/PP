@@ -8,10 +8,10 @@ const resultId = compact ? 'home-postcode-result' : 'area-postcode-result';
 
 <div class="v2-postcode-card" data-postcode-checker>
   <div>
-    <span class="v2-eyebrow">Instant Postcode Guide</span>
-    <h3 style="margin-top: 4px; font-size: 17px;">Do we cover your driveway or workplace?</h3>
-    <p style="margin-top: 4px; font-size: 13px; color: var(--muted);">
-      Enter the first part or full postcode (e.g. DL1 or TS15) for a quick 18-mile area guide.
+    <h3 style="font-size: 19px;">Do we cover your driveway or workplace?</h3>
+    <p style="margin-top: 6px; font-size: 14px; color: var(--muted);">
+      Enter the first part or full postcode (for example DL1 or TS15) to check our 18-mile
+      Darlington service area.
     </p>
   </div>
 
@@ -26,7 +26,7 @@ const resultId = compact ? 'home-postcode-result' : 'area-postcode-result';
         autocomplete="postal-code"
         spellcheck="false"
       />
-      <button type="submit" class="v2-btn v2-btn--primary v2-btn--sm">Check coverage</button>
+      <button type="submit" class="v2-btn v2-btn--dark">Check postcode</button>
     </form>
 
     <div
@@ -150,17 +150,17 @@ const resultId = compact ? 'home-postcode-result' : 'area-postcode-result';
         if (coreDistricts[district]) {
           result.classList.add('v2-postcode-result--ok');
           result.textContent = `✓ ${district} (${coreDistricts[district]}) is within our usual 18-mile Darlington service area (call ${phoneDisplay} or message to confirm your address). `;
-          msgLink.textContent = 'Confirm on WhatsApp →';
+          msgLink.textContent = 'Confirm on WhatsApp';
           result.appendChild(msgLink);
         } else if (edgeDistricts.includes(district)) {
           result.classList.add('v2-postcode-result--edge');
           result.textContent = `${district} sits near the edge of our 18-mile Darlington radius. Send your full postcode or call ${phoneDisplay} so we can check. `;
-          msgLink.textContent = 'Check on WhatsApp →';
+          msgLink.textContent = 'Check on WhatsApp';
           result.appendChild(msgLink);
         } else {
           result.classList.add('v2-postcode-result--out');
           result.textContent = `${district} looks outside our standard 18-mile radius, but further afield enquiries are welcome. `;
-          msgLink.textContent = 'Ask on WhatsApp →';
+          msgLink.textContent = 'Ask on WhatsApp';
           result.appendChild(msgLink);
         }
       });

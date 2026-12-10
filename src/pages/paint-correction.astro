@@ -15,22 +15,22 @@ const leslieReview = customerReviews.find((review) => review.id === 'leslie-pain
 
 const steps = [
   {
-    step: 'Step 1',
+    step: '1',
     title: 'Wash & decontaminate',
     text: 'Deep wash plus tar, iron fallout and clay-bar treatment so the pad meets clean paint.',
   },
   {
-    step: 'Step 2',
+    step: '2',
     title: 'Inspect the clear coat',
     text: 'Assess swirls, dullness and deeper scratches to agree what can be safely improved.',
   },
   {
-    step: 'Step 3',
+    step: '3',
     title: 'Machine polishing',
     text: 'Single-stage Enhancement or multi-stage Correction depending on the condition and goal.',
   },
   {
-    step: 'Step 4',
+    step: '4',
     title: 'Protection applied',
     text: 'Finished with up to three months of sealant protection, or upgrade to a 3-year coating.',
   },
@@ -66,7 +66,7 @@ const faqs = [
   image="/media/blue-bmw-finish-1080.webp"
   quoteHref="/booking/?service=paint-correction"
 >
-  <section class="v2-inner-hero v2-inner-hero--amber" aria-labelledby="paint-title">
+  <section class="v2-inner-hero" aria-labelledby="paint-title">
     <div class="v2-container v2-hero-grid">
       <div>
         <nav class="v2-breadcrumb" aria-label="Breadcrumb">
@@ -77,16 +77,9 @@ const faqs = [
           <span>Paintwork</span>
         </nav>
 
-        <span class="v2-pill" style="background: var(--amber-soft); color: var(--amber-ink); border-color: var(--amber-border);">
-          <Icon name="sparkle" size={14} />
-          Machine Polishing · Paint Enhancement &amp; Correction
-        </span>
+        <h1 id="paint-title">Reduce swirls. Restore gloss and depth.</h1>
 
-        <h1 id="paint-title" style="margin-top: 12px;">
-          Reduce swirls. Restore gloss and depth.
-        </h1>
-
-        <p class="v2-hero-lead" style="margin-top: 12px; font-size: 16px; color: var(--ink-2);">
+        <p class="v2-hero-lead" style="margin-top: 14px;">
           Dull paint or fine circular marks catching the light? Machine polishing restores clarity
           and gloss safely based on the condition of your paintwork.
         </p>
@@ -101,15 +94,15 @@ const faqs = [
         </div>
 
         <div class="v2-hero-actions">
-          <a class="v2-btn v2-btn--primary" href="/booking/?service=not-sure">
-            Discuss your paintwork
-            <Icon name="message" size={15} />
+          <a class="pp-cta-pill" href="/booking/?service=not-sure">
+            <span>Discuss your paintwork</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
           </a>
-          <a class="v2-btn v2-btn--outline" href="#polishing-options">Compare options ↓</a>
+          <a class="v2-btn v2-btn--outline" href="#polishing-options">Compare options</a>
         </div>
       </div>
 
-      <figure class="v2-hero-media" data-tilt data-parallax>
+      <figure class="v2-hero-media">
         <Photo
           name="range-detail"
           alt="Clear sky reflections on finished grey Range Rover paintwork"
@@ -118,7 +111,7 @@ const faqs = [
         />
         <figcaption class="v2-hero-caption">
           <span><strong>Range Rover:</strong> Finished paintwork reflection</span>
-          <a href="/?service=paint-correction#estimator" style="color: var(--accent); font-weight: 600;">Price estimator →</a>
+          <a href="/?service=paint-correction#estimator">Price estimator</a>
         </figcaption>
       </figure>
     </div>
@@ -136,13 +129,12 @@ const faqs = [
     <div class="v2-container">
       <div class="v2-section-head v2-section-head--split">
         <div>
-          <span class="v2-eyebrow">Side-by-Side Comparison</span>
           <h2 id="polishing-title">Enhancement or correction?</h2>
+          <p class="v2-lead">
+            Both use machine polishing after deep decontamination. Neither is a promise to remove
+            every scratch, so we inspect your paint first and agree what is safely achievable.
+          </p>
         </div>
-        <p class="v2-lead">
-          Both use machine polishing after deep decontamination. Neither is a promise to remove
-          every scratch, so we inspect your paint first and agree what is safely achievable.
-        </p>
       </div>
 
       <div class="v2-option-grid v2-option-grid--2">
@@ -150,7 +142,7 @@ const faqs = [
           <div>
             <div class="v2-option-head">
               <div>
-                <span class="v2-work-tag v2-work-tag--amber">Single-stage polish</span>
+                <span class="v2-work-tag">Single-stage polish</span>
                 <h3>{enhancement.name}</h3>
               </div>
               <span class="v2-option-price">{enhancement.price.display}</span>
@@ -172,7 +164,7 @@ const faqs = [
             </details>
           </div>
           <a class="v2-btn v2-btn--outline v2-btn--full" href="/booking/?service=paint-enhancement">
-            Enquire about Paint Enhancement →
+            Enquire about Paint Enhancement
           </a>
         </article>
 
@@ -201,16 +193,13 @@ const faqs = [
               </ul>
             </details>
           </div>
-          <a class="v2-btn v2-btn--primary v2-btn--full" href="/booking/?service=paint-correction">
-            Enquire about Paint Correction →
+          <a class="v2-btn v2-btn--dark v2-btn--full" href="/booking/?service=paint-correction">
+            Enquire about Paint Correction
           </a>
         </article>
       </div>
 
-      <div
-        id="paint-decontamination"
-        style="margin-top: 20px; padding: 18px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center;"
-      >
+      <div id="paint-decontamination" class="v2-specialist-strip" style="margin-top: 24px;">
         <div style="max-width: 62ch;">
           <h3>{preparation.name} ({preparation.price.display})</h3>
           <p style="margin-top: 4px; font-size: 14px; color: var(--ink-2);">
@@ -219,7 +208,7 @@ const faqs = [
           </p>
         </div>
         <a class="v2-btn v2-btn--outline v2-btn--sm" href="/booking/?service=paint-decontamination">
-          Ask about decontamination →
+          Ask about decontamination
         </a>
       </div>
     </div>
@@ -228,45 +217,43 @@ const faqs = [
   <section class="v2-section v2-section--tint" aria-labelledby="paint-process-title">
     <div class="v2-container">
       <div class="v2-section-head">
-        <span class="v2-eyebrow">The Polishing Process</span>
         <h2 id="paint-process-title">How we restore clarity safely</h2>
       </div>
 
       <div class="v2-process-4">
         {steps.map((s) => (
-          <div class="v2-process-card v2-process-card--amber">
-            <span class="v2-process-step">{s.step}</span>
+          <div class="v2-process-card">
+            <div class="v2-process-top">
+              <span class="v2-process-step">{s.step}</span>
+            </div>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
           </div>
         ))}
       </div>
 
-      <div class="v2-detail-split" style="margin-top: 24px;">
-        <figure class="v2-media-card" data-tilt>
+      <div class="v2-detail-split" style="margin-top: 28px;">
+        <figure class="v2-media-card">
           <Photo
-            name="blue-bmw-finish"
-            alt="Blue BMW X5 bonnet and front end with clear reflections, from the later job footage"
+            name="art-porsche-front"
+            alt="Blue Porsche 911 bonnet reflecting the sky after machine polishing"
             sizes="(max-width: 860px) 100vw, 520px"
           />
-          <figcaption>Blue BMW X5: Finished paintwork example</figcaption>
+          <figcaption>Finished bonnet clarity after machine polishing</figcaption>
         </figure>
-        <div
-          style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px;"
-        >
-          <span class="v2-eyebrow">Polish, then protect</span>
-          <h3 style="font-size: 20px; margin-top: 6px;">Want 3-year ceramic protection too?</h3>
-          <p style="margin-top: 8px; font-size: 14px; color: var(--ink-2);">
+        <div class="v2-process-card">
+          <h3>Want 3-year ceramic protection too?</h3>
+          <p>
             Polishing improves the appearance of suitable marks, while ceramic coating locks in
             protection after preparation. Our separate 3-year Ceramic Coating package already
             includes decontamination and a single-stage machine polish.
           </p>
           <div class="v2-panel-actions">
-            <a class="v2-btn v2-btn--primary v2-btn--sm" href="/ceramic-coating/">
-              Explore 3-Year Ceramic Coating →
+            <a class="v2-btn v2-btn--dark v2-btn--sm" href="/ceramic-coating/">
+              Explore 3-year ceramic coating
             </a>
             <a class="v2-btn v2-btn--outline v2-btn--sm" href="/#estimator">
-              Compare in Estimator
+              Compare in estimator
             </a>
           </div>
         </div>
@@ -278,23 +265,23 @@ const faqs = [
     <div class="v2-container">
       <div class="v2-section-head v2-section-head--split">
         <div>
-          <span class="v2-eyebrow">Customer Experience</span>
-          <h2 id="paint-review-title">Paintwork feedback</h2>
+          <h2 id="paint-review-title">Paintwork customer feedback</h2>
         </div>
-        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/reviews/">Read all reviews →</a>
+        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/reviews/">Read all reviews</a>
       </div>
 
       <article class="v2-review-card" data-review-id={leslieReview.id} style="max-width: 680px;">
         <div>
           <div class="v2-review-head">
-            <span class="v2-review-topic">{leslieReview.topic}</span>
             <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="v2-review-source v2-review-source--cleanme">{leslieReview.source}</span>
           </div>
+          <p class="v2-review-topic">{leslieReview.topic}</p>
           <p class="v2-review-quote">“{leslieReview.quote}”</p>
         </div>
         <div class="v2-review-meta">
           <strong>{leslieReview.name}</strong>
-          <span class="v2-review-source v2-review-source--cleanme">{leslieReview.source}</span>
+          <span>Verified customer</span>
         </div>
       </article>
     </div>
@@ -305,8 +292,7 @@ const faqs = [
   <section class="v2-section v2-section--tint" aria-labelledby="paint-faq-title">
     <div class="v2-container">
       <div class="v2-section-head">
-        <span class="v2-eyebrow">FAQ</span>
-        <h2 id="paint-faq-title">Common questions about polishing</h2>
+        <h2 id="paint-faq-title">Questions about machine polishing</h2>
       </div>
       <div class="v2-faq-list">
         {faqs.map(([q, a]) => (
@@ -333,11 +319,11 @@ const faqs = [
           </p>
         </div>
         <div class="v2-cta-actions">
-          <a class="v2-btn v2-btn--primary" href="/booking/?service=paint-correction">
-            Get a quote
-            <Icon name="diagonal" size={15} />
+          <a class="pp-cta-pill" href="/booking/?service=paint-correction">
+            <span>Get a quote</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
           </a>
-          <a class="v2-btn v2-btn--outline" href={business.phoneHref} style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">
+          <a class="v2-btn v2-btn--dark-outline" href={business.phoneHref}>
             <Icon name="phone" size={15} />
             Call {business.phone}
           </a>

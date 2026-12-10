@@ -11,7 +11,6 @@ const groups = [
   {
     id: 'valeting',
     legacyId: 'clean-maintain',
-    dotColor: 'teal',
     name: 'Valeting & interior care',
     intro:
       'Everyday cars, family SUVs and commuters welcome. Choose a regular inside-and-out clean or a deeper cabin reset.',
@@ -24,10 +23,9 @@ const groups = [
   {
     id: 'paintwork',
     legacyId: 'restore-refine',
-    dotColor: 'amber',
     name: 'Paint enhancement & correction',
     intro:
-      'Machine polishing can reduce marks and restore gloss. The right level depends on your paint’s condition.',
+      'Machine polishing reduces surface wash marks and restores deep gloss, tailored safely to your paint’s condition.',
     categories: ['Paintwork'],
     image: 'range-detail',
     alt: 'Smooth reflections on finished grey Range Rover paint',
@@ -37,10 +35,9 @@ const groups = [
   {
     id: 'protection',
     legacyId: 'protect-preserve',
-    dotColor: 'blue',
     name: 'Ceramic protection',
     intro:
-      'A liquid protective coating applied after careful cleaning and polishing, designed to last up to three years.',
+      'A liquid protective coating applied after thorough decontamination and machine polishing, designed to last up to three years.',
     categories: ['Ceramic protection'],
     image: 'art-bmw-rear',
     alt: 'Glossy green BMW rear quarter and black alloy wheel from a completed ceramic coating detail',
@@ -50,10 +47,9 @@ const groups = [
   {
     id: 'specialist',
     legacyId: 'specialist-care',
-    dotColor: 'indigo',
     name: 'Specialist care',
     intro:
-      'Need something more specific? Tell us about the vehicle and what you would like to improve.',
+      'Need headlight restoration, caravan cleaning or paint protection film advice? Tell us about your vehicle and goal.',
     categories: ['Specialist services', 'Specialist enquiries'],
     image: null,
     alt: '',
@@ -82,34 +78,31 @@ const serviceRecommendations: Record<string, string> = {
           <span>Services &amp; prices</span>
         </nav>
 
-        <span class="v2-eyebrow">Full Menu · All Cars Welcome</span>
-        <h1 id="services-page-title" style="margin-top: 6px;">
-          Valeting &amp; detailing services from £45
-        </h1>
-        <p class="v2-hero-lead" style="margin-top: 10px; font-size: 16px; color: var(--ink-2);">
-          Every make and model is welcome, from a regular £45 clean on your daily driver to
-          interior extraction, machine polishing and 3-year ceramic protection.
+        <h1 id="services-page-title">Valeting &amp; detailing services from £45</h1>
+        <p class="v2-hero-lead" style="margin-top: 14px;">
+          Every make and model is welcome—from a regular £45 clean on your daily driver to interior
+          extraction, machine polishing and 3-year ceramic protection across Darlington and Teesside.
         </p>
 
         <div class="v2-hero-actions">
-          <a class="v2-btn v2-btn--primary" href={business.phoneHref}>
-            <Icon name="phone" size={15} />
-            Call {business.phone}
+          <a class="pp-cta-pill" href={business.phoneHref}>
+            <span>Call {business.phone}</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="phone" size={13} /></span>
           </a>
           <a class="v2-btn v2-btn--outline" href="/booking/">Get a tailored quote</a>
         </div>
       </div>
 
-      <figure class="v2-hero-media" data-tilt data-parallax>
+      <figure class="v2-hero-media">
         <Photo
-          name="vauxhall-finish"
-          alt="White Vauxhall Insignia with glossy finished paintwork and clean wheels"
+          name="art-mercedes-exterior"
+          alt="Finished black Mercedes SUV with crisp reflections across its doors and alloy wheels"
           eager
           sizes="(max-width: 900px) 100vw, 480px"
         />
         <figcaption class="v2-hero-caption">
-          <span><strong>Vauxhall Insignia:</strong> Finished exterior &amp; wheels</span>
-          <a href="/gallery/" style="color: var(--accent); font-weight: 600;">Gallery →</a>
+          <span><strong>Customer driveway detail:</strong> All makes &amp; models welcome</span>
+          <a href="/gallery/">View gallery</a>
         </figcaption>
       </figure>
     </div>
@@ -118,10 +111,7 @@ const serviceRecommendations: Record<string, string> = {
   <nav class="v2-jump-bar" aria-label="Service categories">
     <div class="v2-container v2-jump-links">
       {groups.map((g) => (
-        <a href={`#${g.id}`}>
-          <span class={`v2-cat-dot v2-cat-dot--${g.dotColor}`} aria-hidden="true"></span>
-          {g.name}
-        </a>
+        <a href={`#${g.id}`}>{g.name}</a>
       ))}
     </div>
   </nav>
@@ -136,26 +126,22 @@ const serviceRecommendations: Record<string, string> = {
         <div
           class="v2-section-head v2-section-head--split"
           id={g.legacyId}
-          style="scroll-margin-top: 120px;"
+          style="scroll-margin-top: 130px;"
         >
           <div>
-            <span class="v2-eyebrow" style="display: inline-flex; align-items: center; gap: 7px;">
-              <span class={`v2-cat-dot v2-cat-dot--${g.dotColor}`} aria-hidden="true"></span>
-              Category
-            </span>
             <h2 id={`${g.id}-heading`}>{g.name}</h2>
-            <p class="v2-lead" style="margin-top: 6px;">{g.intro}</p>
+            <p class="v2-lead">{g.intro}</p>
           </div>
           {g.href && (
             <a class="v2-btn v2-btn--outline v2-btn--sm" href={g.href}>
-              {g.linkLabel} →
+              {g.linkLabel}
             </a>
           )}
         </div>
 
         {g.image && (
-          <div class="v2-detail-split" style="margin-bottom: 24px;">
-            <figure class="v2-media-card" data-tilt>
+          <div class="v2-detail-split" style="margin-bottom: 28px;">
+            <figure class="v2-media-card">
               <Photo
                 name={g.image}
                 alt={g.alt}
@@ -170,34 +156,31 @@ const serviceRecommendations: Record<string, string> = {
                     <article class="v2-review-card" data-review-id={review.id}>
                       <div>
                         <div class="v2-review-head">
-                          <span class="v2-review-topic">{review.topic}</span>
                           <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                          <span class="v2-review-source v2-review-source--cleanme">{review.source}</span>
                         </div>
+                        <p class="v2-review-topic">{review.topic}</p>
                         <p class="v2-review-quote">“{review.quote}”</p>
                       </div>
                       <div class="v2-review-meta">
                         <strong>{review.name}</strong>
-                        <span class="v2-review-source v2-review-source--cleanme">
-                          {review.source}
-                        </span>
+                        <span>Verified customer</span>
                       </div>
                     </article>
                   ))
               ) : (
-                <div
-                  style="padding: 18px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border);"
-                >
-                  <h3>Autosmart Matrix Blue · 3-Year Protection</h3>
-                  <p style="margin-top: 8px; font-size: 14px; color: var(--ink-2);">
+                <div class="v2-process-card">
+                  <h3>Autosmart Matrix Blue — 3-year protection</h3>
+                  <p>
                     Includes full decontamination, single-stage machine polish, and ceramic coating
                     across paintwork, exterior glass and wheel faces.
                   </p>
-                  <div class="v2-panel-actions" style="margin-top: 14px;">
-                    <a class="v2-btn v2-btn--primary v2-btn--sm" href="/?service=ceramic-coating#estimator">
-                      Estimate Ceramic Coating ↑
+                  <div class="v2-panel-actions">
+                    <a class="v2-btn v2-btn--dark v2-btn--sm" href="/?service=ceramic-coating#estimator">
+                      Estimate ceramic coating
                     </a>
                     <a class="v2-btn v2-btn--outline v2-btn--sm" href="/ceramic-coating/">
-                      Full package details →
+                      Full package details
                     </a>
                   </div>
                 </div>
@@ -246,18 +229,18 @@ const serviceRecommendations: Record<string, string> = {
                   )}
 
                   {s.id === 'ceramic-coating' && (
-                    <p style="margin-top: 10px; font-size: 12px; color: var(--muted);">
+                    <p style="margin-top: 10px; font-size: 12.5px; color: var(--muted);">
                       {s.deposit?.description}. {s.booking_notes?.join(' ')}
                     </p>
                   )}
                   {s.id === 'paint-correction' && (
-                    <p style="margin-top: 10px; font-size: 12px; color: var(--muted);">
-                      We’ll inspect the paint first because some marks are too deep to remove safely.
+                    <p style="margin-top: 10px; font-size: 12.5px; color: var(--muted);">
+                      We inspect the paint first because some marks are too deep to remove safely.
                     </p>
                   )}
                   {s.id === 'maintenance-plans' && (
-                    <p style="margin-top: 10px; font-size: 12px; color: var(--muted);">
-                      Frequency, price and visit duration are agreed with you.
+                    <p style="margin-top: 10px; font-size: 12.5px; color: var(--muted);">
+                      Frequency, price and visit duration are agreed directly with you.
                     </p>
                   )}
 
@@ -267,26 +250,26 @@ const serviceRecommendations: Record<string, string> = {
                       <div
                         class="v2-review-card"
                         data-review-id={review.id}
-                        style="margin-top: 14px; background: var(--surface);"
+                        style="margin-top: 16px; background: var(--surface); padding: 18px;"
                       >
                         <div>
                           <div class="v2-review-head">
-                            <span class="v2-review-topic">{review.topic}</span>
                             <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            <span class="v2-review-source">{review.source}</span>
                           </div>
                           <p class="v2-review-quote">“{review.quote}”</p>
                         </div>
                         <div class="v2-review-meta">
                           <strong>{review.name}</strong>
-                          <span class="v2-review-source">{review.source}</span>
+                          <span>Verified review</span>
                         </div>
                       </div>
                     ))}
                 </div>
 
                 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-                  <a class="v2-btn v2-btn--primary v2-btn--sm" href={`/booking/?service=${s.id}`}>
-                    Enquire about {s.name} →
+                  <a class="v2-btn v2-btn--dark v2-btn--sm" href={`/booking/?service=${s.id}`}>
+                    Enquire about {s.name}
                   </a>
                   {s.id === 'ceramic-coating' && (
                     <a class="v2-btn v2-btn--ghost" href="/ceramic-coating/">
@@ -308,14 +291,14 @@ const serviceRecommendations: Record<string, string> = {
         <div>
           <h2>Not sure which service fits your car?</h2>
           <p>
-            Give us a quick call or send a few photos on WhatsApp. Prices marked “From” may change
-            with vehicle size and condition, and we always agree the final quote upfront.
+            Give John a quick call or send a few photos on WhatsApp. Prices marked “From” vary with
+            vehicle size and condition, and we always agree the final quote upfront.
           </p>
         </div>
         <div class="v2-cta-actions">
-          <a class="v2-btn v2-btn--primary" href={business.phoneHref}>
-            <Icon name="phone" size={15} />
-            Call {business.phone}
+          <a class="pp-cta-pill" href={business.phoneHref}>
+            <span>Call {business.phone}</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="phone" size={13} /></span>
           </a>
           <a
             class="v2-btn v2-btn--whatsapp"
@@ -326,7 +309,7 @@ const serviceRecommendations: Record<string, string> = {
             <Icon name="whatsapp" size={15} />
             WhatsApp
           </a>
-          <a class="v2-btn v2-btn--outline" href="/booking/" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">
+          <a class="v2-btn v2-btn--dark-outline" href="/booking/">
             Get a quote
           </a>
         </div>

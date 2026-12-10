@@ -12,22 +12,22 @@ const quoteHref = '/booking/?service=ceramic-coating';
 
 const steps = [
   {
-    step: 'Step 1',
+    step: '1',
     title: 'Deep wash & decontamination',
     text: 'Thorough exterior wash, tar and iron fallout removal, and clay-bar treatment so the paint is clean.',
   },
   {
-    step: 'Step 2',
+    step: '2',
     title: 'Single-stage machine polish',
     text: 'Light marks and haze are refined to bring back depth and clarity before sealing the finish.',
   },
   {
-    step: 'Step 3',
+    step: '3',
     title: 'Panel wipe & Matrix Blue bond',
     text: 'Final surface prep so Autosmart Matrix Blue bonds cleanly to paintwork, exterior glass and wheel faces.',
   },
   {
-    step: 'Step 4',
+    step: '4',
     title: 'Inspection & aftercare',
     text: 'Walk around the finished vehicle together and go through simple washing habits for lasting performance.',
   },
@@ -63,20 +63,18 @@ const faqs = [
           <span aria-hidden="true">/</span>
           <a href="/services/">Services</a>
           <span aria-hidden="true">/</span>
-          <span>Ceramic Coating</span>
+          <span>Ceramic coating</span>
         </nav>
 
         <span class="v2-pill">
           <Icon name="shield" size={14} />
-          {service.product} · 3-Year Protection
+          {service.product} — 3-year protection
         </span>
 
-        <h1 id="coating-title" style="margin-top: 12px;">
-          3-Year Ceramic Coating
-        </h1>
+        <h1 id="coating-title" style="margin-top: 14px;">3-Year Ceramic Coating</h1>
 
-        <p class="v2-hero-lead" style="margin-top: 12px; font-size: 16px; color: var(--ink-2);">
-          A deeper gloss and a finish that’s far easier to wash. Careful decontamination and
+        <p class="v2-hero-lead" style="margin-top: 14px;">
+          A deeper gloss and a finish that is far easier to wash. Careful decontamination and
           machine-polish prep followed by water-repellent ceramic protection.
         </p>
 
@@ -89,19 +87,21 @@ const faqs = [
         </div>
 
         <div class="v2-hero-actions">
-          <a class="v2-btn v2-btn--primary" href={quoteHref}>
-            Enquire about ceramic coating
-            <Icon name="diagonal" size={15} />
+          <a class="pp-cta-pill" href={quoteHref}>
+            <span>Enquire about ceramic coating</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
           </a>
-          <a class="v2-btn v2-btn--outline" href="/?service=ceramic-coating#estimator">Estimate for your car size</a>
+          <a class="v2-btn v2-btn--outline" href="/?service=ceramic-coating#estimator">
+            Estimate for your car size
+          </a>
         </div>
 
-        <p style="margin-top: 12px; font-size: 12px; color: var(--muted);">
+        <p style="margin-top: 14px; font-size: 12.5px;">
           {service.deposit?.description}. Final price depends on vehicle size and condition.
         </p>
       </div>
 
-      <figure class="v2-hero-media" data-tilt data-parallax>
+      <figure class="v2-hero-media">
         <Photo
           name="art-bmw-rear"
           alt="Glossy emerald green BMW rear quarter, rear lamp and black wheel after ceramic coating"
@@ -110,7 +110,7 @@ const faqs = [
         />
         <figcaption class="v2-hero-caption">
           <span><strong>Emerald BMW:</strong> Real customer coating detail</span>
-          <a href="#real-results" style="color: var(--accent); font-weight: 600;">Watch video ↓</a>
+          <a href="#real-results">Watch video</a>
         </figcaption>
       </figure>
     </div>
@@ -127,15 +127,15 @@ const faqs = [
   <section class="v2-section coating-details" aria-labelledby="coating-details-title">
     <div class="v2-container v2-detail-split">
       <div class="v2-photo-stack v2-photo-stack--2col">
-        <figure class="v2-media-card" data-tilt>
+        <figure class="v2-media-card">
           <Photo
             name="polishing"
             alt="Machine polishing a Range Rover side panel during paint preparation"
             sizes="(max-width: 760px) 100vw, 320px"
           />
-          <figcaption>In progress · Machine polishing</figcaption>
+          <figcaption>Machine polishing preparation</figcaption>
         </figure>
-        <figure class="v2-media-card" data-tilt>
+        <figure class="v2-media-card">
           <Photo
             name="coating-product"
             alt="Autosmart Matrix Blue ceramic coating bottle held beside the Range Rover"
@@ -146,9 +146,8 @@ const faqs = [
       </div>
 
       <div>
-        <span class="v2-eyebrow">Full Package Breakdown</span>
-        <h2 id="coating-details-title" style="margin-top: 4px;">What’s included</h2>
-        <p style="margin-top: 8px; font-size: 15px; color: var(--ink-2);">
+        <h2 id="coating-details-title">What is included in the package</h2>
+        <p style="margin-top: 10px; font-size: 15.5px; color: var(--ink-2);">
           Paint preparation and <strong>{service.product}</strong> ceramic protection in one
           complete package ({service.price.display}, {service.duration}).
         </p>
@@ -168,9 +167,8 @@ const faqs = [
         </div>
 
         <div class="v2-panel-actions">
-          <a class="v2-btn v2-btn--primary" href={quoteHref}>
+          <a class="v2-btn v2-btn--dark" href={quoteHref}>
             Get your coating quote
-            <Icon name="diagonal" size={15} />
           </a>
           <a class="v2-btn v2-btn--outline" href="/paint-correction/">
             Need deeper scratch correction?
@@ -183,9 +181,8 @@ const faqs = [
   <section class="v2-section v2-section--tint" id="real-results" aria-labelledby="bmw-story-title">
     <div class="v2-container v2-detail-split">
       <div>
-        <span class="v2-eyebrow">Real Customer Work</span>
-        <h2 id="bmw-story-title" style="margin-top: 4px;">Emerald BMW coating detail</h2>
-        <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
+        <h2 id="bmw-story-title">Emerald BMW coating detail</h2>
+        <p style="margin-top: 10px; font-size: 15.5px; color: var(--ink-2);">
           Careful decontamination and single-stage machine polishing brought out deep emerald
           clarity before applying Autosmart Matrix Blue protection.
         </p>
@@ -193,11 +190,10 @@ const faqs = [
           Real customer car. Real footage. No colour grading or paint retouching.
         </p>
         <div class="v2-panel-actions">
-          <a class="v2-btn v2-btn--primary" href={quoteHref}>
+          <a class="v2-btn v2-btn--dark" href={quoteHref}>
             Protect your paintwork
-            <Icon name="diagonal" size={15} />
           </a>
-          <a class="v2-btn v2-btn--outline" href="/gallery/">View full gallery →</a>
+          <a class="v2-btn v2-btn--outline" href="/gallery/">View full gallery</a>
         </div>
       </div>
 
@@ -226,7 +222,7 @@ const faqs = [
             <span>Play video</span>
           </button>
           <figcaption style="background: var(--bg);">
-            Video · Finished side panel after Matrix Blue application
+            Finished side panel after Matrix Blue application
           </figcaption>
         </figure>
       </div>
@@ -238,13 +234,14 @@ const faqs = [
   <section class="v2-section" aria-labelledby="coating-process-title">
     <div class="v2-container">
       <div class="v2-section-head">
-        <span class="v2-eyebrow">4-Stage Application</span>
         <h2 id="coating-process-title">How we prepare and coat your car</h2>
       </div>
       <div class="v2-process-4">
         {steps.map((s) => (
           <div class="v2-process-card">
-            <span class="v2-process-step">{s.step}</span>
+            <div class="v2-process-top">
+              <span class="v2-process-step">{s.step}</span>
+            </div>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
           </div>
@@ -258,7 +255,6 @@ const faqs = [
   <section class="v2-section v2-section--tint" aria-labelledby="coating-faq-title">
     <div class="v2-container">
       <div class="v2-section-head">
-        <span class="v2-eyebrow">Good to know</span>
         <h2 id="coating-faq-title">Ceramic coating questions</h2>
       </div>
       <div class="v2-faq-list">
@@ -286,11 +282,11 @@ const faqs = [
           </p>
         </div>
         <div class="v2-cta-actions">
-          <a class="v2-btn v2-btn--primary" href={quoteHref}>
-            Get a quote
-            <Icon name="diagonal" size={15} />
+          <a class="pp-cta-pill" href={quoteHref}>
+            <span>Get a quote</span>
+            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
           </a>
-          <a class="v2-btn v2-btn--outline" href={business.phoneHref} style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">
+          <a class="v2-btn v2-btn--dark-outline" href={business.phoneHref}>
             <Icon name="phone" size={15} />
             Call {business.phone}
           </a>
