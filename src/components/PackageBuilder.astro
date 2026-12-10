@@ -142,7 +142,42 @@ const defaultSize = vehicleSizes[1];
       </div>
     </div>
 
-    <div class="v2-builder-layout">
+    <div class="v2-builder-layout" id="estimator-window" data-wizard-step="1">
+      <div class="pp-wizard-chrome">
+        <div class="pp-wizard-livebar" aria-live="polite">
+          <div class="pp-wizard-live-meta">
+            <span class="pp-wizard-live-pill" id="wizard-live-size">
+              {defaultSize.label}
+            </span>
+            <span class="pp-wizard-live-service" id="wizard-live-service">
+              {defaultService.name}
+            </span>
+            <span class="pp-wizard-live-extras" id="wizard-live-extras" hidden></span>
+          </div>
+          <span class="pp-wizard-live-price" id="wizard-live-price">
+            {defaultService.display}
+          </span>
+        </div>
+        <nav class="pp-wizard-stepper" aria-label="Quote builder steps">
+          <button type="button" class="pp-wizard-step-tab" data-wizard-goto="1" aria-current="step">
+            <span class="pp-wizard-step-num">1</span>
+            <span class="pp-wizard-step-label">Size</span>
+          </button>
+          <button type="button" class="pp-wizard-step-tab" data-wizard-goto="2">
+            <span class="pp-wizard-step-num">2</span>
+            <span class="pp-wizard-step-label">Package</span>
+          </button>
+          <button type="button" class="pp-wizard-step-tab" data-wizard-goto="3">
+            <span class="pp-wizard-step-num">3</span>
+            <span class="pp-wizard-step-label">Extras</span>
+          </button>
+          <button type="button" class="pp-wizard-step-tab" data-wizard-goto="4">
+            <span class="pp-wizard-step-num">4</span>
+            <span class="pp-wizard-step-label">Quote</span>
+          </button>
+        </nav>
+      </div>
+
       <div class="v2-builder-steps">
         <!-- Step 1: Vehicle size -->
         <div class="v2-step-block" data-step="1" data-step-active="true">
@@ -157,7 +192,7 @@ const defaultSize = vehicleSizes[1];
             <input
               id="builder-model-lookup"
               type="search"
-              placeholder="Not sure which size? Type your car model (e.g. Corsa, Golf, Qashqai)…"
+              placeholder="Type your model (e.g. Corsa, Golf, X5)…"
               maxlength="40"
               autocomplete="off"
             />
@@ -303,6 +338,11 @@ const defaultSize = vehicleSizes[1];
               </button>
             ))}
           </div>
+          <div class="pp-wizard-footer">
+            <button type="button" class="v2-btn v2-btn--primary v2-btn--full" data-wizard-next="2">
+              Next: Choose treatment
+            </button>
+          </div>
         </div>
 
         <!-- Step 2: Core Service -->
@@ -334,6 +374,14 @@ const defaultSize = vehicleSizes[1];
                 </div>
               </button>
             ))}
+          </div>
+          <div class="pp-wizard-footer pp-wizard-footer--split">
+            <button type="button" class="v2-btn v2-btn--outline" data-wizard-prev="1">
+              Back
+            </button>
+            <button type="button" class="v2-btn v2-btn--primary" data-wizard-next="3">
+              Next: Optional extras
+            </button>
           </div>
         </div>
 
@@ -380,11 +428,27 @@ const defaultSize = vehicleSizes[1];
             <input type="checkbox" id="builder-multicar" />
             <span>Booking a second car at the same address (mention when enquiring)</span>
           </label>
+          <div class="pp-wizard-footer pp-wizard-footer--split">
+            <button type="button" class="v2-btn v2-btn--outline" data-wizard-prev="2">
+              Back
+            </button>
+            <button type="button" class="v2-btn v2-btn--primary" data-wizard-next="4">
+              Next: View your quote
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Sticky Summary Card -->
       <aside class="v2-summary-card" aria-live="polite">
+        <div class="pp-wizard-summary-back">
+          <button type="button" class="pp-wizard-back-link" data-wizard-prev="3">
+            Back to extras
+          </button>
+          <button type="button" class="pp-wizard-back-link" data-wizard-goto="1">
+            Change car or package
+          </button>
+        </div>
         <div class="v2-summary-head">
           <div>
             <p class="v2-summary-kicker">Your price guide</p>
@@ -510,6 +574,8 @@ const defaultSize = vehicleSizes[1];
       car: '',
       postcode: '',
       multicar: false,
+      wizardStep: 1,
+      maxVisitedStep: 1,
     };
 
     const ukModels = {
@@ -651,6 +717,14 @@ const defaultSize = vehicleSizes[1];
     const elBookingLink = document.getElementById('builder-booking-link');
     const elCar = document.getElementById('builder-car');
     const elPostcode = document.getElementById('builder-postcode');
+    const elWizardWindow = document.getElementById('estimator-window');
+    const elLiveSize = document.getElementById('wizard-live-size');
+    const elLiveService = document.getElementById('wizard-live-service');
+    const elLiveExtras = document.getElementById('wizard-live-extras');
+    const elLivePrice = document.getElementById('wizard-live-price');
+    const wizardTabBtns = Array.from(document.querySelectorAll('[data-wizard-goto]'));
+    const wizardNextBtns = document.querySelectorAll('[data-wizard-next]');
+    const wizardPrevBtns = document.querySelectorAll('[data-wizard-prev]');
     let latestCopySummary = '';
 
     if (!elService || !elSize || !elRange || !elIncludes || !elWhatsapp) return;
@@ -728,6 +802,26 @@ const defaultSize = vehicleSizes[1];
         elRange.classList.add('is-updated');
       }
       elRange.textContent = priceText;
+
+      if (elLiveSize) elLiveSize.textContent = size.label;
+      if (elLiveService) elLiveService.textContent = service.name;
+      if (elLiveExtras) {
+        if (selectedAddonNames.length > 0) {
+          elLiveExtras.textContent = `+${selectedAddonNames.length} ${selectedAddonNames.length === 1 ? 'extra' : 'extras'}`;
+          elLiveExtras.hidden = false;
+        } else {
+          elLiveExtras.textContent = '';
+          elLiveExtras.hidden = true;
+        }
+      }
+      if (elLivePrice) {
+        if (flashPrice && !reduced && elLivePrice.textContent !== priceText) {
+          elLivePrice.classList.remove('is-updated');
+          void elLivePrice.offsetWidth;
+          elLivePrice.classList.add('is-updated');
+        }
+        elLivePrice.textContent = priceText;
+      }
 
       if (elPriceNote) {
         elPriceNote.textContent = isFromPrice
@@ -818,12 +912,70 @@ const defaultSize = vehicleSizes[1];
       }
     }
 
+    function setWizardStep(stepNum, keepTopInView = false) {
+      const clamped = Math.max(1, Math.min(4, Number(stepNum) || 1));
+      state.wizardStep = clamped;
+      state.maxVisitedStep = Math.max(state.maxVisitedStep, clamped);
+
+      if (elWizardWindow) {
+        elWizardWindow.dataset.wizardStep = String(clamped);
+      }
+
+      wizardTabBtns.forEach((btn) => {
+        const n = Number(btn.dataset.wizardGoto);
+        if (n === clamped) {
+          btn.setAttribute('aria-current', 'step');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+        btn.dataset.stepDone = String(n < clamped);
+      });
+
+      if (clamped === 4) {
+        focusStep(3, 3, true);
+      } else {
+        focusStep(clamped, clamped - 1, false);
+      }
+
+      if (keepTopInView && window.innerWidth < 980 && elWizardWindow) {
+        const rect = elWizardWindow.getBoundingClientRect();
+        if (rect.top < 72 || rect.top > window.innerHeight * 0.45) {
+          window.scrollTo({
+            top: Math.max(0, window.scrollY + rect.top - 84),
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              ? 'auto'
+              : 'smooth',
+          });
+        }
+      }
+    }
+
+    wizardNextBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setWizardStep(Number(btn.dataset.wizardNext), true);
+      });
+    });
+
+    wizardPrevBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setWizardStep(Number(btn.dataset.wizardPrev), true);
+      });
+    });
+
+    wizardTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setWizardStep(Number(btn.dataset.wizardGoto), true);
+      });
+    });
+
     sizeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.sizeId = btn.dataset.builderSize || 'medium';
         isModified = true;
         render(true);
-        focusStep(2, 1, false);
+        if (window.innerWidth >= 980) {
+          focusStep(2, 1, false);
+        }
       });
     });
 
@@ -832,7 +984,9 @@ const defaultSize = vehicleSizes[1];
         state.serviceId = btn.dataset.builderService || 'full-valet';
         isModified = true;
         render(true);
-        focusStep(3, 2, true);
+        if (window.innerWidth >= 980) {
+          focusStep(3, 2, true);
+        }
       });
     });
 
@@ -845,7 +999,9 @@ const defaultSize = vehicleSizes[1];
         else state.addonIds.add(id);
         isModified = true;
         render(true);
-        focusStep(3, 2, true);
+        if (window.innerWidth >= 980) {
+          focusStep(3, 2, true);
+        }
       });
     });
 
@@ -928,7 +1084,8 @@ const defaultSize = vehicleSizes[1];
       ['service', 'size', 'addons'].forEach((k) => url.searchParams.delete(k));
       history.replaceState({}, '', url);
       render(true);
-      focusStep(1, 0, false);
+      state.maxVisitedStep = 1;
+      setWizardStep(1, false);
     });
 
     window.selectBuilderService = (serviceId) => {
@@ -936,6 +1093,9 @@ const defaultSize = vehicleSizes[1];
         state.serviceId = serviceId;
         isModified = true;
         render(true);
+      }
+      if (window.innerWidth < 980) {
+        setWizardStep(1, false);
       }
       document.getElementById('estimator')?.scrollIntoView({ behavior: 'smooth' });
     };
@@ -962,5 +1122,6 @@ const defaultSize = vehicleSizes[1];
     }
 
     render(false);
+    setWizardStep(urlSize && !urlService ? 2 : 1, false);
   })();
 </script>

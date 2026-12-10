@@ -6,6 +6,7 @@ const byId = (id: string) => data.services.find((s) => s.id === id)!;
 const cleanCols = [
   {
     id: 'essential-clean',
+    shortName: 'Essential',
     name: byId('essential-clean').name,
     price: byId('essential-clean').price.display,
     duration: byId('essential-clean').duration || 'Approx. 2 hours',
@@ -19,6 +20,7 @@ const cleanCols = [
   },
   {
     id: 'interior-deep-clean',
+    shortName: 'Interior',
     name: byId('interior-deep-clean').name,
     price: byId('interior-deep-clean').price.display,
     duration: byId('interior-deep-clean').duration || 'Approx. 2–3 hours',
@@ -32,6 +34,7 @@ const cleanCols = [
   },
   {
     id: 'full-valet',
+    shortName: 'Full Valet',
     name: byId('full-valet').name,
     price: byId('full-valet').price.display,
     duration: byId('full-valet').duration || 'Approx. 3–4 hours',
@@ -58,6 +61,7 @@ const cleanRows: Array<{ label: string; key: keyof (typeof cleanCols)[number] }>
 const paintCols = [
   {
     id: 'paint-enhancement',
+    shortName: 'Enhancement',
     name: byId('paint-enhancement').name,
     price: byId('paint-enhancement').price.display,
     duration: byId('paint-enhancement').duration || 'Approx. 3–4 hours',
@@ -71,6 +75,7 @@ const paintCols = [
   },
   {
     id: 'paint-correction',
+    shortName: 'Correction',
     name: byId('paint-correction').name,
     price: byId('paint-correction').price.display,
     duration: byId('paint-correction').duration || 'Approx. 5 hours',
@@ -84,6 +89,7 @@ const paintCols = [
   },
   {
     id: 'ceramic-coating',
+    shortName: '3-Yr Ceramic',
     name: byId('ceramic-coating').name,
     price: byId('ceramic-coating').price.display,
     duration: byId('ceramic-coating').duration || 'Approx. one full day',
@@ -147,125 +153,251 @@ const paintRows: Array<{ label: string; key: keyof (typeof paintCols)[number] }>
 
     <!-- Tab 1 (Default): Valeting & Interior -->
     <div
-      class="v2-matrix-wrap"
+      class="v2-compare-panel"
       role="tabpanel"
       id="compare-panel-clean"
       aria-labelledby="compare-tab-clean"
     >
-      <table class="v2-matrix-table">
-        <thead>
-          <tr>
-            <th scope="col">Cleaning &amp; Interior</th>
-            {cleanCols.map((col) => (
-              <th scope="col" class:list={[{ 'v2-matrix-featured': col.featured }]}>
-                {col.name}
-                <span class="v2-matrix-price">{col.price}</span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {cleanRows.map((row) => (
+      <div class="v2-matrix-wrap v2-matrix-desktop">
+        <table class="v2-matrix-table">
+          <thead>
             <tr>
-              <th scope="row">{row.label}</th>
-              {cleanCols.map((col) => {
-                const val = col[row.key];
-                return (
-                  <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
-                    {val === true ? (
-                      <span class="v2-tick">✓ Included</span>
-                    ) : val === false ? (
-                      <span class="v2-dash">—</span>
-                    ) : (
-                      <span>{String(val)}</span>
-                    )}
-                  </td>
-                );
-              })}
+              <th scope="col">Cleaning &amp; Interior</th>
+              {cleanCols.map((col) => (
+                <th scope="col" class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                  {col.name}
+                  <span class="v2-matrix-price">{col.price}</span>
+                </th>
+              ))}
             </tr>
-          ))}
-          <tr>
-            <th scope="row">Choose package</th>
-            {cleanCols.map((col) => (
-              <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
-                <button
-                  type="button"
-                  class:list={[
-                    'v2-btn',
-                    col.featured ? 'v2-btn--dark' : 'v2-btn--outline',
-                    'v2-btn--sm',
-                  ]}
-                  data-matrix-estimate={col.id}
-                >
-                  Select package
-                </button>
-              </td>
+          </thead>
+          <tbody>
+            {cleanRows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                {cleanCols.map((col) => {
+                  const val = col[row.key];
+                  return (
+                    <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                      {val === true ? (
+                        <span class="v2-tick">✓ Included</span>
+                      ) : val === false ? (
+                        <span class="v2-dash">—</span>
+                      ) : (
+                        <span>{String(val)}</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
             ))}
-          </tr>
-        </tbody>
-      </table>
+            <tr>
+              <th scope="row">Choose package</th>
+              {cleanCols.map((col) => (
+                <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                  <button
+                    type="button"
+                    class:list={[
+                      'v2-btn',
+                      col.featured ? 'v2-btn--dark' : 'v2-btn--outline',
+                      'v2-btn--sm',
+                    ]}
+                    data-matrix-estimate={col.id}
+                  >
+                    Select package
+                  </button>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pp-mcompare" data-mcompare-group="clean">
+        <div class="pp-mcompare-dock" role="group" aria-label="Choose valeting package to inspect">
+          {cleanCols.map((col) => (
+            <button
+              type="button"
+              class="pp-mcompare-pill"
+              data-mcompare-btn={col.id}
+              aria-pressed={col.featured ? 'true' : 'false'}
+            >
+              {col.featured && <span class="pp-mcompare-star">Popular</span>}
+              <span class="pp-mcompare-pill-name">{col.shortName}</span>
+              <span class="pp-mcompare-pill-price">{col.price}</span>
+            </button>
+          ))}
+        </div>
+
+        {cleanCols.map((col) => (
+          <div class="pp-mcompare-card" data-mcompare-card={col.id} hidden={!col.featured}>
+            <div class="pp-mcompare-head">
+              <div>
+                <h3>{col.name}</h3>
+                <p class="pp-mcompare-bestfor">Best for: {col.bestFor}</p>
+              </div>
+              <span class="pp-mcompare-price">{col.price}</span>
+            </div>
+
+            <dl class="pp-mcompare-list">
+              {cleanRows
+                .filter((row) => row.key !== 'bestFor')
+                .map((row) => {
+                  const val = col[row.key];
+                  return (
+                    <div class="pp-mcompare-row">
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {val === true ? (
+                          <span class="v2-tick">✓ Included</span>
+                        ) : val === false ? (
+                          <span class="pp-mcompare-no">Not included</span>
+                        ) : (
+                          <span class="pp-mcompare-val">{String(val)}</span>
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
+            </dl>
+
+            <div class="pp-mcompare-foot">
+              <button
+                type="button"
+                class="v2-btn v2-btn--primary v2-btn--full"
+                data-matrix-estimate={col.id}
+              >
+                Build quote with {col.name}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
 
     <!-- Tab 2: Paint & Ceramic -->
     <div
-      class="v2-matrix-wrap"
+      class="v2-compare-panel"
       role="tabpanel"
       id="compare-panel-paint"
       aria-labelledby="compare-tab-paint"
       hidden
     >
-      <table class="v2-matrix-table">
-        <thead>
-          <tr>
-            <th scope="col">Paint &amp; Protection</th>
-            {paintCols.map((col) => (
-              <th scope="col" class:list={[{ 'v2-matrix-featured': col.featured }]}>
-                {col.name}
-                <span class="v2-matrix-price">{col.price}</span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {paintRows.map((row) => (
+      <div class="v2-matrix-wrap v2-matrix-desktop">
+        <table class="v2-matrix-table">
+          <thead>
             <tr>
-              <th scope="row">{row.label}</th>
-              {paintCols.map((col) => {
-                const val = col[row.key];
-                return (
-                  <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
-                    {val === true ? (
-                      <span class="v2-tick">✓ Included</span>
-                    ) : val === false ? (
-                      <span class="v2-dash">—</span>
-                    ) : (
-                      <span>{String(val)}</span>
-                    )}
-                  </td>
-                );
-              })}
+              <th scope="col">Paint &amp; Protection</th>
+              {paintCols.map((col) => (
+                <th scope="col" class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                  {col.name}
+                  <span class="v2-matrix-price">{col.price}</span>
+                </th>
+              ))}
             </tr>
-          ))}
-          <tr>
-            <th scope="row">Choose package</th>
-            {paintCols.map((col) => (
-              <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
-                <button
-                  type="button"
-                  class:list={[
-                    'v2-btn',
-                    col.featured ? 'v2-btn--dark' : 'v2-btn--outline',
-                    'v2-btn--sm',
-                  ]}
-                  data-matrix-estimate={col.id}
-                >
-                  Select package
-                </button>
-              </td>
+          </thead>
+          <tbody>
+            {paintRows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                {paintCols.map((col) => {
+                  const val = col[row.key];
+                  return (
+                    <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                      {val === true ? (
+                        <span class="v2-tick">✓ Included</span>
+                      ) : val === false ? (
+                        <span class="v2-dash">—</span>
+                      ) : (
+                        <span>{String(val)}</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
             ))}
-          </tr>
-        </tbody>
-      </table>
+            <tr>
+              <th scope="row">Choose package</th>
+              {paintCols.map((col) => (
+                <td class:list={[{ 'v2-matrix-featured': col.featured }]}>
+                  <button
+                    type="button"
+                    class:list={[
+                      'v2-btn',
+                      col.featured ? 'v2-btn--dark' : 'v2-btn--outline',
+                      'v2-btn--sm',
+                    ]}
+                    data-matrix-estimate={col.id}
+                  >
+                    Select package
+                  </button>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pp-mcompare" data-mcompare-group="paint">
+        <div class="pp-mcompare-dock" role="group" aria-label="Choose paint package to inspect">
+          {paintCols.map((col) => (
+            <button
+              type="button"
+              class="pp-mcompare-pill"
+              data-mcompare-btn={col.id}
+              aria-pressed={col.featured ? 'true' : 'false'}
+            >
+              {col.featured && <span class="pp-mcompare-star">Popular</span>}
+              <span class="pp-mcompare-pill-name">{col.shortName}</span>
+              <span class="pp-mcompare-pill-price">{col.price}</span>
+            </button>
+          ))}
+        </div>
+
+        {paintCols.map((col) => (
+          <div class="pp-mcompare-card" data-mcompare-card={col.id} hidden={!col.featured}>
+            <div class="pp-mcompare-head">
+              <div>
+                <h3>{col.name}</h3>
+                <p class="pp-mcompare-bestfor">Best for: {col.bestFor}</p>
+              </div>
+              <span class="pp-mcompare-price">{col.price}</span>
+            </div>
+
+            <dl class="pp-mcompare-list">
+              {paintRows
+                .filter((row) => row.key !== 'bestFor')
+                .map((row) => {
+                  const val = col[row.key];
+                  return (
+                    <div class="pp-mcompare-row">
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {val === true ? (
+                          <span class="v2-tick">✓ Included</span>
+                        ) : val === false ? (
+                          <span class="pp-mcompare-no">Not included</span>
+                        ) : (
+                          <span class="pp-mcompare-val">{String(val)}</span>
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
+            </dl>
+
+            <div class="pp-mcompare-foot">
+              <button
+                type="button"
+                class="v2-btn v2-btn--primary v2-btn--full"
+                data-matrix-estimate={col.id}
+              >
+                Build quote with {col.name}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>
@@ -320,6 +452,24 @@ const paintRows: Array<{ label: string; key: keyof (typeof paintCols)[number] }>
           prev.focus();
           activateTab(prev);
         }
+      });
+    });
+
+    document.querySelectorAll('[data-mcompare-group]').forEach((group) => {
+      const groupBtns = Array.from(group.querySelectorAll('[data-mcompare-btn]'));
+      const groupCards = Array.from(group.querySelectorAll('[data-mcompare-card]'));
+
+      groupBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.mcompareBtn;
+          if (!targetId) return;
+          groupBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          groupCards.forEach((card) => {
+            card.hidden = card.dataset.mcompareCard !== targetId;
+          });
+        });
       });
     });
 
