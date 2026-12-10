@@ -96,9 +96,13 @@ const faqs = [
         <div class="v2-hero-actions">
           <a class="pp-cta-pill" href="/booking/?service=not-sure">
             <span>Discuss your paintwork</span>
-            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="arrow" size={13} />
+            </span>
           </a>
-          <a class="v2-btn v2-btn--outline" href="#polishing-options">Compare options</a>
+          <a class="v2-btn v2-btn--outline" href="#polishing-options">
+            Compare options
+          </a>
         </div>
       </div>
 
@@ -110,7 +114,9 @@ const faqs = [
           sizes="(max-width: 900px) 100vw, 480px"
         />
         <figcaption class="v2-hero-caption">
-          <span><strong>Range Rover:</strong> Finished paintwork reflection</span>
+          <span>
+            <strong>Range Rover:</strong> Finished paintwork reflection
+          </span>
           <a href="/?service=paint-correction#estimator">Price estimator</a>
         </figcaption>
       </figure>
@@ -119,9 +125,15 @@ const faqs = [
 
   <div class="v2-assurance">
     <div class="v2-container v2-assurance-row">
-      <span><Icon name="pin" size={15} /> Darlington, Teesside &amp; 18-mile area</span>
-      <span><Icon name="shield" size={15} /> Fully insured</span>
-      <span><Icon name="check" size={15} /> Work and quote agreed first</span>
+      <span>
+        <Icon name="pin" size={15} /> Darlington, Teesside &amp; 18-mile area
+      </span>
+      <span>
+        <Icon name="shield" size={15} /> Fully insured
+      </span>
+      <span>
+        <Icon name="check" size={15} /> Work and quote agreed first
+      </span>
     </div>
   </div>
 
@@ -201,7 +213,9 @@ const faqs = [
 
       <div id="paint-decontamination" class="v2-specialist-strip" style="margin-top: 24px;">
         <div style="max-width: 62ch;">
-          <h3>{preparation.name} ({preparation.price.display})</h3>
+          <h3>
+            {preparation.name} ({preparation.price.display})
+          </h3>
           <p style="margin-top: 4px; font-size: 14px; color: var(--ink-2);">
             {preparation.summary} Already included in Enhancement, Correction and Ceramic Coating,
             and also available standalone if your paint feels rough after washing.
@@ -232,7 +246,7 @@ const faqs = [
         ))}
       </div>
 
-      <div class="v2-detail-split" style="margin-top: 28px;">
+      <div class="v2-detail-split" style="margin-top: 28px; align-items: center;">
         <figure class="v2-media-card">
           <Photo
             name="art-porsche-front"
@@ -267,13 +281,17 @@ const faqs = [
         <div>
           <h2 id="paint-review-title">Paintwork customer feedback</h2>
         </div>
-        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/reviews/">Read all reviews</a>
+        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/reviews/">
+          Read all reviews
+        </a>
       </div>
 
       <article class="v2-review-card" data-review-id={leslieReview.id} style="max-width: 680px;">
         <div>
           <div class="v2-review-head">
-            <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="v2-review-stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </span>
             <span class="v2-review-source v2-review-source--cleanme">{leslieReview.source}</span>
           </div>
           <p class="v2-review-topic">{leslieReview.topic}</p>
@@ -299,7 +317,9 @@ const faqs = [
           <details class="v2-faq-item">
             <summary>
               <span>{q}</span>
-              <span class="v2-faq-plus" aria-hidden="true">+</span>
+              <span class="v2-faq-plus" aria-hidden="true">
+                +
+              </span>
             </summary>
             <div class="v2-faq-body">{a}</div>
           </details>
@@ -321,7 +341,9 @@ const faqs = [
         <div class="v2-cta-actions">
           <a class="pp-cta-pill" href="/booking/?service=paint-correction">
             <span>Get a quote</span>
-            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="arrow" size={13} />
+            </span>
           </a>
           <a class="v2-btn v2-btn--dark-outline" href={business.phoneHref}>
             <Icon name="phone" size={15} />

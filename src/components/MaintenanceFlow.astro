@@ -53,7 +53,6 @@ const intervals = [
   <div class="v2-container">
     <div class="v2-section-head v2-section-head--split">
       <div>
-        <span class="v2-eyebrow">Regular Upkeep &amp; Practical Notes</span>
         <h2 id="maintenance-flow-title">How maintenance valeting works</h2>
       </div>
       <p class="v2-lead">
@@ -92,7 +91,6 @@ const intervals = [
       <div class="v2-maintenance-cadence" data-maintenance-widget>
         <div class="v2-maintenance-cadence-head">
           <div>
-            <span class="v2-eyebrow">Pick a rhythm</span>
             <h3>Preview a maintenance schedule</h3>
           </div>
           <div class="v2-maintenance-pills" role="group" aria-label="Maintenance visit frequency">
@@ -205,10 +203,8 @@ const intervals = [
     icsBtn?.addEventListener('click', () => {
       const targetDate = new Date(Date.now() + activeDays * 86400000);
       const pad = (n) => String(n).padStart(2, '0');
-      const stamp =
-        `${targetDate.getUTCFullYear()}${pad(targetDate.getUTCMonth() + 1)}${pad(targetDate.getUTCDate())}T090000Z`;
-      const nowStamp =
-        `${new Date().getUTCFullYear()}${pad(new Date().getUTCMonth() + 1)}${pad(new Date().getUTCDate())}T080000Z`;
+      const stamp = `${targetDate.getUTCFullYear()}${pad(targetDate.getUTCMonth() + 1)}${pad(targetDate.getUTCDate())}T090000Z`;
+      const nowStamp = `${new Date().getUTCFullYear()}${pad(new Date().getUTCMonth() + 1)}${pad(new Date().getUTCDate())}T080000Z`;
 
       const ics = [
         'BEGIN:VCALENDAR',

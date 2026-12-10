@@ -40,14 +40,18 @@ const topicFilters = [
       </nav>
 
       <span class="v2-pill v2-pill--rating">
-        <span class="v2-star" aria-hidden="true">★</span>
+        <span class="v2-star" aria-hidden="true">
+          ★★★★★
+        </span>
         {totalReviews} verified reviews across 3 platforms
       </span>
 
-      <h1 id="reviews-title" style="margin-top: 12px;">Recommended by customers</h1>
-      <p class="v2-hero-lead" style="margin-top: 10px; font-size: 16px; color: var(--ink-2); max-width: 60ch;">
-        Choosing someone to look after your car is personal. Read what customers say about the
-        work, communication and care their vehicles receive.
+      <h1 id="reviews-title" style="margin-top: 14px;">
+        Rated 5.0 out of 5 by local drivers
+      </h1>
+      <p class="v2-hero-lead" style="margin-top: 14px; max-width: 60ch;">
+        Choosing someone to look after your car is personal. Read what customers across Darlington
+        and Teesside say about the work, communication and care their vehicles receive.
       </p>
     </div>
   </section>
@@ -56,10 +60,9 @@ const topicFilters = [
     <div class="v2-container">
       <div class="v2-section-head v2-section-head--split">
         <div>
-          <span class="v2-eyebrow">In Their Own Words</span>
-          <h2 id="customer-words-title">Customer feedback</h2>
+          <h2 id="customer-words-title">Customer feedback in their own words</h2>
+          <p class="v2-lead">Full customer reviews, reproduced verbatim in their original words.</p>
         </div>
-        <p class="v2-lead">Full customer reviews, reproduced exactly in their original words.</p>
       </div>
 
       <div class="v2-review-filterbar">
@@ -89,37 +92,37 @@ const topicFilters = [
           >
             <div>
               <div class="v2-review-head">
-                <span class="v2-review-topic">{review.topic}</span>
-                <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="v2-review-stars" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </span>
+                <a
+                  href={review.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={[
+                    'v2-review-source',
+                    review.source === 'Google'
+                      ? 'v2-review-source--google'
+                      : 'v2-review-source--cleanme',
+                  ]}
+                >
+                  {review.sourceLabel || review.source}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
               </div>
+              <p class="v2-review-topic">{review.topic}</p>
               <blockquote style="margin: 0;">
-                <p class="v2-review-quote" style="font-style: italic;">
-                  <q>{review.quote}</q>
-                </p>
+                <p class="v2-review-quote">“{review.quote}”</p>
               </blockquote>
             </div>
 
             <div class="v2-review-meta">
-              <div>
-                <strong>{review.name}</strong>
-                {review.date && (
-                  <time datetime={review.date} style="display: block; font-size: 11px;">
-                    {review.dateLabel}
-                  </time>
-                )}
-              </div>
-              <a
-                href={review.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class:list={[
-                  'v2-review-source',
-                  review.source === 'Google' ? 'v2-review-source--google' : 'v2-review-source--cleanme',
-                ]}
-              >
-                {review.sourceLabel || review.source}
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
+              <strong>{review.name}</strong>
+              {review.date ? (
+                <time datetime={review.date}>{review.dateLabel}</time>
+              ) : (
+                <span>Verified customer</span>
+              )}
             </div>
           </article>
         ))}
@@ -135,11 +138,10 @@ const topicFilters = [
     <div class="v2-container">
       <div class="v2-section-head v2-section-head--split">
         <div>
-          <span class="v2-eyebrow">Review Platforms</span>
           <h2 id="platforms-title">Read reviews on each platform</h2>
         </div>
-        <p style="font-size: 13px; color: var(--muted);">
-          Totals as at <time datetime={reviewsConfirmedOn}>{reviewsConfirmedLabel}</time>.
+        <p style="font-size: 13.5px; color: var(--muted);">
+          Totals confirmed <time datetime={reviewsConfirmedOn}>{reviewsConfirmedLabel}</time>.
         </p>
       </div>
 
@@ -150,39 +152,83 @@ const topicFilters = [
               <div class="v2-platform-head">
                 <span class="v2-platform-title">
                   {source.id === 'google' && (
-                    <svg class="v2-platform-mark" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z" />
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z" />
-                      <path fill="#FBBC05" d="M5.84 14.09A6.97 6.97 0 0 1 5.47 12c0-.72.13-1.43.37-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84Z" />
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z" />
+                    <svg
+                      class="v2-platform-mark"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.84 14.09A6.97 6.97 0 0 1 5.47 12c0-.72.13-1.43.37-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84Z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z"
+                      />
                     </svg>
                   )}
                   {source.id === 'clean-me' && (
-                    <svg class="v2-platform-mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg
+                      class="v2-platform-mark"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
                       <path d="M12 2.5 5 6v6c0 4.8 3 8.9 7 10 4-1.1 7-5.2 7-10V6l-7-3.5Z" />
                       <path d="m9.5 12.2 1.8 1.8 3.6-3.8" />
                     </svg>
                   )}
                   {source.id === 'facebook' && (
-                    <svg class="v2-platform-mark" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-                      <path fill="#1877F2" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z" />
+                    <svg
+                      class="v2-platform-mark"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill="#1877F2"
+                        d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"
+                      />
                     </svg>
                   )}
                   <h3 id={`review-${source.id}`}>{source.name}</h3>
                 </span>
                 {source.id !== 'facebook' ? (
-                  <span class="v2-review-stars" aria-hidden="true">★★★★★</span>
+                  <span class="v2-review-stars" aria-hidden="true">
+                    ★★★★★
+                  </span>
                 ) : (
                   <span class="v2-work-tag">Recommended</span>
                 )}
               </div>
-              <p class="v2-platform-rating" style="margin-top: 10px;" aria-label={source.ratingLabel}>
+              <p
+                class="v2-platform-rating"
+                style="margin-top: 12px;"
+                aria-label={source.ratingLabel}
+              >
                 {source.rating}
               </p>
-              <p style="font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 2px;">
+              <p style="font-size: 14px; font-weight: 700; color: var(--ink-2); margin-top: 2px;">
                 {source.count} reviews
               </p>
-              <p style="font-size: 13px; color: var(--muted); margin-top: 8px;">{source.note}</p>
+              <p style="font-size: 13.5px; color: var(--muted); margin-top: 8px;">{source.note}</p>
             </div>
             <a
               class="v2-btn v2-btn--outline v2-btn--sm"
@@ -190,7 +236,7 @@ const topicFilters = [
               target="_blank"
               rel="noopener noreferrer"
             >
-              Read on {source.name} →
+              Read on {source.name}
               <span class="sr-only"> (opens in a new tab)</span>
             </a>
           </article>
@@ -205,7 +251,7 @@ const topicFilters = [
           target="_blank"
           rel="noopener noreferrer"
         >
-          Leave a Google review →
+          Leave a Google review
           <span class="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
@@ -222,15 +268,22 @@ const topicFilters = [
           </p>
         </div>
         <div class="v2-cta-actions">
-          <a class="v2-btn v2-btn--primary" href={business.phoneHref}>
-            <Icon name="phone" size={15} />
-            Call {business.phone}
+          <a class="pp-cta-pill" href={business.phoneHref}>
+            <span>Call {business.phone}</span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="phone" size={13} />
+            </span>
           </a>
-          <a class="v2-btn v2-btn--whatsapp" href={business.whatsappHref} target="_blank" rel="noopener">
+          <a
+            class="v2-btn v2-btn--whatsapp"
+            href={business.whatsappHref}
+            target="_blank"
+            rel="noopener"
+          >
             <Icon name="whatsapp" size={15} />
             WhatsApp
           </a>
-          <a class="v2-btn v2-btn--outline" href="/gallery/" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">
+          <a class="v2-btn v2-btn--dark-outline" href="/gallery/">
             Explore gallery
           </a>
         </div>

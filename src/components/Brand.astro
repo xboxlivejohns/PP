@@ -3,19 +3,8 @@ const { footer = false } = Astro.props;
 const gradId = `pp-mark-${footer ? 'f' : 'h'}`;
 ---
 
-<a
-  href="/"
-  class:list={['brand', { 'footer-brand': footer }]}
-  translate="no"
->
-  <svg
-    class="brand-mark"
-    width="38"
-    height="38"
-    viewBox="0 0 64 64"
-    fill="none"
-    aria-hidden="true"
-  >
+<a href="/" class:list={['brand', { 'footer-brand': footer }]} translate="no">
+  <svg class="brand-mark" width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
     <defs>
       <linearGradient id={gradId} x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="#155eef" />
@@ -23,7 +12,15 @@ const gradId = `pp-mark-${footer ? 'f' : 'h'}`;
       </linearGradient>
     </defs>
     <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${gradId})`} />
-    <rect x="3" y="3" width="58" height="58" rx="15" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+    <rect
+      x="3"
+      y="3"
+      width="58"
+      height="58"
+      rx="15"
+      stroke="rgba(255,255,255,0.22)"
+      stroke-width="1.5"
+    />
     <!-- Crisp automotive silhouette + sparkle mark -->
     <path
       d="M46.5 14.5 48.2 19l4.5 1.7-4.5 1.7-1.7 4.5-1.7-4.5-4.5-1.7 4.5-1.7 1.7-4.5Z"

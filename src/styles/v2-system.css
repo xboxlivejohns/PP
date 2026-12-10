@@ -48,7 +48,8 @@
   --whatsapp-soft: #f0fdf4;
   --whatsapp-border: #bbf7d0;
 
-  --font-sans: 'Manrope Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans:
+    'Manrope Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
@@ -56,7 +57,8 @@
 
   --shadow-xs: 0 2px 8px -2px rgba(10, 30, 54, 0.06), 0 1px 2px rgba(10, 30, 54, 0.04);
   --shadow-sm: 0 12px 28px -10px rgba(10, 30, 54, 0.12), 0 2px 6px rgba(10, 30, 54, 0.05);
-  --shadow-elevated: 0 24px 54px -16px rgba(10, 30, 54, 0.22), 0 6px 16px -4px rgba(10, 30, 54, 0.08);
+  --shadow-elevated:
+    0 24px 54px -16px rgba(10, 30, 54, 0.22), 0 6px 16px -4px rgba(10, 30, 54, 0.08);
 }
 
 *,
@@ -286,7 +288,10 @@ h3 {
   line-height: 1.2;
   white-space: nowrap;
   box-shadow: 0 6px 18px -4px rgba(245, 179, 1, 0.42);
-  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .pp-cta-pill:hover {
@@ -337,7 +342,11 @@ h3 {
   font-weight: 700;
   line-height: 1.25;
   border: 1px solid transparent;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
   white-space: nowrap;
   max-width: 100%;
 }
@@ -445,14 +454,15 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  min-height: 38px;
-  padding-block: 6px;
+  gap: 12px;
+  min-height: 34px;
+  padding-block: 5px;
   text-align: center;
 }
 
 @media (min-width: 960px) {
   .pp-topbar-inner {
+    min-height: 38px;
     justify-content: space-between;
     text-align: left;
   }
@@ -465,6 +475,19 @@ h3 {
   justify-content: center;
   gap: 6px;
   font-weight: 500;
+}
+
+.pp-topbar-long {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .pp-topbar-short {
+    display: none;
+  }
+  .pp-topbar-long {
+    display: inline;
+  }
 }
 
 .pp-topbar-help a {
@@ -616,7 +639,9 @@ h3 {
   font-size: 13.5px;
   font-weight: 750;
   white-space: nowrap;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
 }
 
 .v2-header-phone svg {
@@ -754,7 +779,9 @@ h3 {
   font-weight: 600;
   color: #f1f5f9;
   margin-bottom: 20px;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .pp-hero-ratings:hover {
@@ -798,14 +825,15 @@ h3 {
   max-width: 50ch;
 }
 
-/* Unified White Postcode & Price Action Bar (Clean Me / WashDoctors signature) */
+/* Unified White Postcode & Price Action Bar (Single-Row Sleek Pill on Mobile & Desktop) */
 .pp-hero-bar {
-  margin-top: 26px;
+  margin-top: 24px;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 10px;
-  border-radius: 20px;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 5px 5px 14px;
+  border-radius: var(--radius-pill);
   background: #ffffff;
   box-shadow: 0 20px 44px -12px rgba(4, 12, 24, 0.45);
   max-width: 540px;
@@ -813,24 +841,15 @@ h3 {
 
 @media (min-width: 560px) {
   .pp-hero-bar {
-    flex-direction: row;
-    align-items: center;
     gap: 8px;
     padding: 7px 7px 7px 18px;
-    border-radius: var(--radius-pill);
   }
 }
 
 .pp-hero-bar-pin {
-  display: none;
+  display: inline-flex;
   color: var(--accent);
   flex-shrink: 0;
-}
-
-@media (min-width: 560px) {
-  .pp-hero-bar-pin {
-    display: inline-flex;
-  }
 }
 
 .pp-hero-bar input {
@@ -838,8 +857,8 @@ h3 {
   min-width: 0;
   border: 0;
   background: transparent;
-  padding: 10px 8px;
-  font-size: 15px;
+  padding: 8px 2px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -847,6 +866,40 @@ h3 {
 @media (min-width: 560px) {
   .pp-hero-bar input {
     padding: 8px 4px;
+    font-size: 15px;
+  }
+}
+
+.pp-hero-bar .pp-cta-pill {
+  padding: 7px 7px 7px 14px;
+  font-size: 13px;
+  gap: 7px;
+}
+
+.pp-hero-bar .pp-cta-disc {
+  width: 24px;
+  height: 24px;
+}
+
+.pp-cta-label-long {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .pp-hero-bar .pp-cta-pill {
+    padding: 8px 8px 8px 20px;
+    font-size: 14.5px;
+    gap: 10px;
+  }
+  .pp-hero-bar .pp-cta-disc {
+    width: 28px;
+    height: 28px;
+  }
+  .pp-cta-label-short {
+    display: none;
+  }
+  .pp-cta-label-long {
+    display: inline;
   }
 }
 
@@ -860,7 +913,9 @@ h3 {
 }
 
 .pp-hero-bar:focus-within {
-  box-shadow: 0 0 0 3px rgba(245, 179, 1, 0.45), 0 20px 44px -12px rgba(4, 12, 24, 0.45);
+  box-shadow:
+    0 0 0 3px rgba(245, 179, 1, 0.45),
+    0 20px 44px -12px rgba(4, 12, 24, 0.45);
 }
 
 .pp-hero-feedback {
@@ -885,13 +940,23 @@ h3 {
 }
 
 .pp-hero-direct {
-  margin-top: 18px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 18px;
   font-size: 13.5px;
   color: #bfd0e3;
+}
+
+.pp-direct-label {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .pp-direct-label {
+    display: inline;
+  }
 }
 
 .pp-hero-direct a {
@@ -942,36 +1007,49 @@ h3 {
 }
 
 .pp-floating-pills {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
   list-style: none;
   padding: 0;
-  margin: 14px 0 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 6px;
+  z-index: 3;
 }
 
 @media (min-width: 600px) {
   .pp-floating-pills {
-    position: absolute;
+    left: auto;
     right: -8px;
     bottom: 18px;
-    margin: 0;
+    gap: 8px;
     align-items: flex-end;
-    z-index: 3;
   }
 }
 
 .pp-floating-pills li {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 15px 9px 10px;
+  gap: 8px;
+  padding: 7px 13px 7px 8px;
   border-radius: var(--radius-pill);
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.97);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 750;
-  box-shadow: 0 12px 28px -8px rgba(6, 19, 36, 0.38);
+  box-shadow: 0 12px 28px -8px rgba(6, 19, 36, 0.42);
+}
+
+@media (min-width: 600px) {
+  .pp-floating-pills li {
+    gap: 9px;
+    padding: 9px 15px 9px 10px;
+    font-size: 13px;
+  }
 }
 
 .pp-pill-icon {
@@ -997,7 +1075,9 @@ h3 {
   background: #ffffff;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  box-shadow: 0 20px 48px -16px rgba(10, 30, 54, 0.14), 0 2px 8px rgba(10, 30, 54, 0.04);
+  box-shadow:
+    0 20px 48px -16px rgba(10, 30, 54, 0.14),
+    0 2px 8px rgba(10, 30, 54, 0.04);
   display: grid;
   grid-template-columns: 1fr;
 }
@@ -1061,7 +1141,8 @@ h3 {
   line-height: 1.25;
 }
 
-.pp-trust-item span {
+.pp-trust-item div > span,
+.pp-trust-item p {
   display: block;
   margin-top: 3px;
   font-size: 12.5px;
@@ -1099,7 +1180,10 @@ h3 {
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-xs);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .pp-package-card:hover {
@@ -1130,14 +1214,18 @@ h3 {
 .pp-package-price {
   position: absolute;
   left: 12px;
-  bottom: 12px;
+  top: 12px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.96);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   box-shadow: 0 6px 16px rgba(6, 19, 36, 0.28);
+}
+
+.pp-package-media--low img {
+  object-position: center 75%;
 }
 
 .pp-package-body {
@@ -1184,6 +1272,7 @@ h3 {
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
+  white-space: nowrap;
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: var(--border-strong);
@@ -1327,7 +1416,10 @@ h3 {
   border-radius: 14px;
   border: 1.5px solid var(--border);
   background: var(--surface);
-  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease;
 }
 
 .v2-choice-card:hover {
@@ -1411,7 +1503,10 @@ h3 {
   border-radius: 14px;
   border: 1.5px solid var(--border);
   background: var(--bg);
-  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease;
 }
 
 .v2-service-card:hover {
@@ -1489,7 +1584,9 @@ h3 {
   border: 1.5px solid var(--border);
   background: var(--bg);
   text-align: left;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .v2-addon-item:hover:not(:disabled) {
@@ -1857,7 +1954,11 @@ h3 {
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 120ms ease;
 }
 
 .v2-tablist[data-has-slider='true'] .v2-tab-indicator {
@@ -1877,7 +1978,9 @@ h3 {
   color: var(--ink-2);
   font-size: 13.5px;
   font-weight: 700;
-  transition: color 150ms ease, background-color 150ms ease;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
 }
 
 .v2-tab[aria-selected='true'] {
@@ -2028,7 +2131,9 @@ thead th.v2-matrix-featured {
   border: 1px solid var(--border);
   font-size: 13px;
   color: var(--ink-2);
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
 }
 
 .pp-platform-pill strong {
@@ -2185,7 +2290,9 @@ thead th.v2-matrix-featured {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: transform 180ms ease, border-color 180ms ease;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
 }
 
 .v2-work-card:hover {
@@ -2539,7 +2646,9 @@ thead th.v2-matrix-featured {
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .v2-faq-item[open] {
@@ -2577,7 +2686,10 @@ thead th.v2-matrix-featured {
   font-weight: 700;
   line-height: 1;
   flex-shrink: 0;
-  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 .v2-faq-item[open] .v2-faq-plus {
@@ -2596,7 +2708,11 @@ thead th.v2-matrix-featured {
 /* Closing Banner & Rich 4-Column Footer */
 .v2-cta-banner {
   background: var(--coachwork);
-  background-image: radial-gradient(480px circle at 92% 18%, rgba(21, 94, 239, 0.28), transparent 65%);
+  background-image: radial-gradient(
+    480px circle at 92% 18%,
+    rgba(21, 94, 239, 0.28),
+    transparent 65%
+  );
   color: #ffffff;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-elevated);
@@ -2899,7 +3015,11 @@ thead th.v2-matrix-featured {
   overflow: hidden;
   padding-block: 44px 56px;
   background-color: var(--coachwork);
-  background-image: radial-gradient(620px circle at 88% 20%, rgba(21, 94, 239, 0.26), transparent 65%);
+  background-image: radial-gradient(
+    620px circle at 88% 20%,
+    rgba(21, 94, 239, 0.26),
+    transparent 65%
+  );
   color: #ffffff;
   border-bottom: 0;
 }
@@ -3091,6 +3211,8 @@ thead th.v2-matrix-featured {
 .v2-hero-caption a {
   color: var(--marigold) !important;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .v2-inner-hero .v2-media-card {
@@ -3175,7 +3297,10 @@ thead th.v2-matrix-featured {
   font-size: 13px;
   font-weight: 700;
   color: var(--ink-2);
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
 }
 
 .v2-jump-links a:hover {
@@ -3217,7 +3342,10 @@ thead th.v2-matrix-featured {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xs);
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
 }
 
 .v2-option-card:hover {
@@ -3511,7 +3639,9 @@ thead th.v2-matrix-featured {
   border: 1px solid var(--border);
   background: #ffffff;
   box-shadow: var(--shadow-xs);
-  transition: border-color 150ms ease, transform 150ms ease;
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
 }
 
 .v2-contact-route:hover {
@@ -3809,7 +3939,9 @@ thead th.v2-matrix-featured {
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-xs);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .v2-gallery-card:hover {
@@ -4300,7 +4432,9 @@ thead th.v2-matrix-featured {
   transform: translate(-50%, -50%);
   border-radius: var(--radius-pill);
   border: 2px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 0 0 1px rgba(6, 19, 36, 0.4), 0 0 28px rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(6, 19, 36, 0.4),
+    0 0 28px rgba(255, 255, 255, 0.25);
   pointer-events: none;
   z-index: 4;
 }

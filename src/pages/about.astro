@@ -15,41 +15,45 @@ import { business } from '../data/business';
         <nav class="v2-breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
-          <span>About us</span>
+          <span>About</span>
         </nav>
 
-        <span class="v2-eyebrow">The Person Behind the Polish</span>
-        <h1 id="about-title" style="margin-top: 6px;">Meet your local detailer</h1>
+        <h1 id="about-title">Meet John, your local mobile detailer</h1>
 
-        <p style="margin-top: 12px; font-size: 16px; color: var(--ink-2); max-width: 54ch;">
-          I’m John, the owner and detailer behind Polished &amp; Pristine. I provide professional
-          mobile car care from my base in Darlington, looking after vehicles at customers’ homes
-          and workplaces.
+        <p style="margin-top: 14px; font-size: 16.5px; max-width: 54ch;">
+          I’m John, the owner and detailer behind Polished &amp; Pristine. I provide mobile car
+          valeting and detailing from my base in Darlington, looking after vehicles at customers’
+          homes and workplaces.
         </p>
-        <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2); max-width: 54ch;">
-          One pair of hands from quote to walk-round. John personally inspects your vehicle, agrees
-          what is realistic and carries out every detail himself. Whether your car needs a thorough
-          clean, machine polishing or ceramic protection, we start by discussing the result you
-          want and what is right for the paintwork.
+        <p style="margin-top: 12px; font-size: 15.5px; max-width: 54ch;">
+          One pair of hands from quote to walk-round. I personally inspect your vehicle, agree what
+          is realistic and carry out every clean, polish and ceramic coating myself.
         </p>
 
         <div class="v2-hero-actions">
-          <a class="v2-btn v2-btn--primary" href="/booking/">
-            Get in touch
-            <Icon name="message" size={15} />
+          <a class="pp-cta-pill" href="/booking/">
+            <span>Get in touch</span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="arrow" size={13} />
+            </span>
           </a>
-          <a class="v2-btn v2-btn--outline" href="/#estimator">Open Price Estimator</a>
+          <a class="v2-btn v2-btn--outline" href="/#estimator">
+            Open price estimator
+          </a>
         </div>
       </div>
 
-      <figure class="v2-media-card v2-media-card--portrait" data-tilt style="max-width: 280px; justify-self: center; width: 100%;">
+      <figure
+        class="v2-media-card v2-media-card--portrait"
+        style="max-width: 280px; justify-self: center; width: 100%;"
+      >
         <Photo
           name="john-on-the-job"
           alt="John, owner of Polished & Pristine, beside a customer's Range Rover with his polishing equipment"
           eager
           sizes="(max-width: 760px) 220px, 280px"
         />
-        <figcaption>John · Owner and detailer, based in Darlington</figcaption>
+        <figcaption>John — Owner &amp; detailer, Darlington</figcaption>
       </figure>
     </div>
   </section>
@@ -57,50 +61,46 @@ import { business } from '../data/business';
   <section class="v2-section v2-section--tint" aria-labelledby="values-title">
     <div class="v2-container">
       <div class="v2-section-head">
-        <span class="v2-eyebrow">How We Work</span>
         <h2 id="values-title">Personal care, zero guesswork</h2>
       </div>
 
       <div class="v2-process-grid">
         <div class="v2-process-card">
           <div class="v2-process-top">
-            <span class="v2-process-step">Direct</span>
-            <span class="v2-icon-badge v2-icon-badge--blue" aria-hidden="true">
+            <span class="v2-icon-badge" aria-hidden="true">
               <Icon name="message" size={18} />
             </span>
           </div>
           <h3>A direct conversation</h3>
           <p>
             Speak directly with the person doing the work. Discuss the condition, the finish you
-            want and the service that makes sense.
+            want and the service that makes sense for your car.
           </p>
         </div>
 
-        <div class="v2-process-card v2-process-card--teal">
+        <div class="v2-process-card">
           <div class="v2-process-top">
-            <span class="v2-process-step">Self-contained</span>
-            <span class="v2-icon-badge v2-icon-badge--teal" aria-hidden="true">
+            <span class="v2-icon-badge" aria-hidden="true">
               <Icon name="pin" size={18} />
             </span>
           </div>
-          <h3>Care that comes to you</h3>
+          <h3>Self-contained mobile van</h3>
           <p>
-            Professional equipment, our own water and power, and mineral-free water to reduce water
-            spots. Everything comes to your agreed location.
+            Professional equipment, onboard electricity and purified mineral-free water to reduce
+            water spots—everything arrives at your agreed location.
           </p>
         </div>
 
-        <div class="v2-process-card v2-process-card--amber">
+        <div class="v2-process-card">
           <div class="v2-process-top">
-            <span class="v2-process-step">Protected</span>
-            <span class="v2-icon-badge v2-icon-badge--amber" aria-hidden="true">
+            <span class="v2-icon-badge" aria-hidden="true">
               <Icon name="shield" size={18} />
             </span>
           </div>
           <h3>Fully insured detailing</h3>
           <p>
-            Fully insured detailing, with the service and quote agreed before work begins. Any
-            machine polishing is tailored to the condition of your paint.
+            Fully insured care, with the scope and quote agreed before work begins. Any machine
+            polishing is tailored safely to the condition of your paintwork.
           </p>
         </div>
       </div>
@@ -110,17 +110,16 @@ import { business } from '../data/business';
   <section class="v2-section" id="service-area" aria-labelledby="about-area-title">
     <div class="v2-container v2-detail-split">
       <div>
-        <span class="v2-eyebrow">Based in Darlington</span>
-        <h2 id="about-area-title" style="margin-top: 4px;">Areas we cover</h2>
-        <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
+        <h2 id="about-area-title">Areas we cover from Darlington</h2>
+        <p style="margin-top: 10px; font-size: 15.5px; color: var(--ink-2);">
           {business.coverageSummary}
         </p>
         <p style="margin-top: 8px; font-size: 14px; color: var(--muted);">
           Send your postcode with your enquiry so we can confirm availability for your address.
         </p>
         <div class="v2-panel-actions">
-          <a class="v2-btn v2-btn--primary" href="/areas-covered/">
-            Explore the areas we cover →
+          <a class="v2-btn v2-btn--dark" href="/areas-covered/">
+            Explore our coverage map
           </a>
         </div>
       </div>
@@ -134,7 +133,7 @@ import { business } from '../data/business';
             </li>
           ))}
         </ul>
-        <p style="margin-top: 10px; font-size: 12px; color: var(--muted);">
+        <p style="margin-top: 10px; font-size: 12.5px; color: var(--muted);">
           Nearby towns are a guide. Coverage is confirmed for your postcode.
         </p>
       </div>
@@ -146,18 +145,25 @@ import { business } from '../data/business';
       <div class="v2-cta-banner">
         <div>
           <h2>Get in touch about your car</h2>
-          <p>Tell us what you drive and what you’d like to improve, with no pushy upsells.</p>
+          <p>Tell John what you drive and what you’d like to improve, with no pushy upsells.</p>
         </div>
         <div class="v2-cta-actions">
-          <a class="v2-btn v2-btn--primary" href={business.phoneHref}>
-            <Icon name="phone" size={15} />
-            Call {business.phone}
+          <a class="pp-cta-pill" href={business.phoneHref}>
+            <span>Call {business.phone}</span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="phone" size={13} />
+            </span>
           </a>
-          <a class="v2-btn v2-btn--whatsapp" href={business.whatsappHref} target="_blank" rel="noopener">
+          <a
+            class="v2-btn v2-btn--whatsapp"
+            href={business.whatsappHref}
+            target="_blank"
+            rel="noopener"
+          >
             <Icon name="whatsapp" size={15} />
             WhatsApp
           </a>
-          <a class="v2-btn v2-btn--outline" href="/booking/" style="color: #ffffff; border-color: #475569; background: transparent;">
+          <a class="v2-btn v2-btn--dark-outline" href="/booking/">
             Get a quote
           </a>
         </div>

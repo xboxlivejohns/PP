@@ -81,15 +81,20 @@ const serviceRecommendations: Record<string, string> = {
         <h1 id="services-page-title">Valeting &amp; detailing services from £45</h1>
         <p class="v2-hero-lead" style="margin-top: 14px;">
           Every make and model is welcome—from a regular £45 clean on your daily driver to interior
-          extraction, machine polishing and 3-year ceramic protection across Darlington and Teesside.
+          extraction, machine polishing and 3-year ceramic protection across Darlington and
+          Teesside.
         </p>
 
         <div class="v2-hero-actions">
           <a class="pp-cta-pill" href={business.phoneHref}>
             <span>Call {business.phone}</span>
-            <span class="pp-cta-disc" aria-hidden="true"><Icon name="phone" size={13} /></span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="phone" size={13} />
+            </span>
           </a>
-          <a class="v2-btn v2-btn--outline" href="/booking/">Get a tailored quote</a>
+          <a class="v2-btn v2-btn--outline" href="/booking/">
+            Get a tailored quote
+          </a>
         </div>
       </div>
 
@@ -101,7 +106,9 @@ const serviceRecommendations: Record<string, string> = {
           sizes="(max-width: 900px) 100vw, 480px"
         />
         <figcaption class="v2-hero-caption">
-          <span><strong>Customer driveway detail:</strong> All makes &amp; models welcome</span>
+          <span>
+            <strong>Customer driveway detail:</strong> All makes &amp; models welcome
+          </span>
           <a href="/gallery/">View gallery</a>
         </figcaption>
       </figure>
@@ -142,11 +149,7 @@ const serviceRecommendations: Record<string, string> = {
         {g.image && (
           <div class="v2-detail-split" style="margin-bottom: 28px;">
             <figure class="v2-media-card">
-              <Photo
-                name={g.image}
-                alt={g.alt}
-                sizes="(max-width: 860px) 100vw, 480px"
-              />
+              <Photo name={g.image} alt={g.alt} sizes="(max-width: 860px) 100vw, 480px" />
             </figure>
             <div>
               {customerReviews.some((review) => review.groupId === g.id) ? (
@@ -156,8 +159,12 @@ const serviceRecommendations: Record<string, string> = {
                     <article class="v2-review-card" data-review-id={review.id}>
                       <div>
                         <div class="v2-review-head">
-                          <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
-                          <span class="v2-review-source v2-review-source--cleanme">{review.source}</span>
+                          <span class="v2-review-stars" aria-label="5 out of 5 stars">
+                            ★★★★★
+                          </span>
+                          <span class="v2-review-source v2-review-source--cleanme">
+                            {review.source}
+                          </span>
                         </div>
                         <p class="v2-review-topic">{review.topic}</p>
                         <p class="v2-review-quote">“{review.quote}”</p>
@@ -176,7 +183,10 @@ const serviceRecommendations: Record<string, string> = {
                     across paintwork, exterior glass and wheel faces.
                   </p>
                   <div class="v2-panel-actions">
-                    <a class="v2-btn v2-btn--dark v2-btn--sm" href="/?service=ceramic-coating#estimator">
+                    <a
+                      class="v2-btn v2-btn--dark v2-btn--sm"
+                      href="/?service=ceramic-coating#estimator"
+                    >
                       Estimate ceramic coating
                     </a>
                     <a class="v2-btn v2-btn--outline v2-btn--sm" href="/ceramic-coating/">
@@ -254,7 +264,9 @@ const serviceRecommendations: Record<string, string> = {
                       >
                         <div>
                           <div class="v2-review-head">
-                            <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            <span class="v2-review-stars" aria-label="5 out of 5 stars">
+                              ★★★★★
+                            </span>
                             <span class="v2-review-source">{review.source}</span>
                           </div>
                           <p class="v2-review-quote">“{review.quote}”</p>
@@ -298,7 +310,9 @@ const serviceRecommendations: Record<string, string> = {
         <div class="v2-cta-actions">
           <a class="pp-cta-pill" href={business.phoneHref}>
             <span>Call {business.phone}</span>
-            <span class="pp-cta-disc" aria-hidden="true"><Icon name="phone" size={13} /></span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="phone" size={13} />
+            </span>
           </a>
           <a
             class="v2-btn v2-btn--whatsapp"

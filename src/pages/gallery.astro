@@ -8,113 +8,113 @@ import { business } from '../data/business';
 const works = [
   {
     image: 'vauxhall-finish',
-    title: 'Finished exterior.',
+    title: 'Finished exterior & wheels',
     car: 'Vauxhall Insignia',
     category: 'exteriors',
     alt: 'White Vauxhall Insignia with clean wheels and finished paintwork',
   },
   {
     image: 'blue-bmw-finish',
-    title: 'Finished blue paintwork.',
+    title: 'Finished blue paintwork',
     car: 'BMW X5',
     category: 'exteriors',
     alt: 'Blue BMW X5 bonnet and front end with clear reflections, from the later job footage',
   },
   {
     image: 'light-leather-interior',
-    title: 'Clean leather and door trim.',
+    title: 'Clean leather & door trim',
     car: 'Light-leather interior',
     category: 'interiors',
     alt: 'Clean light leather passenger seat and detailed door trim',
   },
   {
     image: 'audi-wheel-finish',
-    title: 'Down to the wheels.',
+    title: 'Alloy wheel & arch detail',
     car: 'Audi',
     category: 'exteriors',
     alt: 'White Audi rear quarter with clean dark alloy wheel',
   },
   {
     image: 'art-porsche-front',
-    title: 'Finished blue bodywork.',
+    title: 'Finished blue bodywork',
     car: 'Porsche 911',
     category: 'exteriors',
     alt: 'Sky reflected across the blue bonnet and rounded headlights of a freshly detailed Porsche 911',
   },
   {
     image: 'bmw',
-    title: 'Gloss after ceramic coating.',
-    car: 'BMW · Ceramic coating detail',
+    title: 'Gloss after ceramic coating',
+    car: 'BMW ceramic detail',
     category: 'exteriors',
     alt: 'Green BMW bonnet and headlight reflecting the sky',
   },
   {
     image: 'taycan-interior',
-    title: 'Clean seats and dashboard.',
+    title: 'Clean seats, carpets & dash',
     car: 'Porsche Taycan',
     category: 'interiors',
     alt: 'Clean black leather seats and dashboard in a Porsche Taycan',
   },
   {
     image: 'art-bmw-rear',
-    title: 'Finished green paintwork.',
-    car: 'BMW · Finished exterior',
+    title: 'Finished green paintwork',
+    car: 'Emerald BMW exterior',
     category: 'exteriors',
     alt: 'Glossy emerald green BMW rear quarter, red rear lamp and black alloy wheel after detailing',
   },
   {
     image: 'art-porsche-console',
-    title: 'The details inside.',
+    title: 'Centre console & trim detail',
     car: 'Porsche 911',
     category: 'interiors',
     alt: 'Detailed Porsche interior showing the centre console, carbon trim and yellow rev counter',
   },
   {
     image: 'art-mercedes-exterior',
-    title: 'A deeper gloss.',
-    car: 'Mercedes-Benz',
+    title: 'Reflective black paintwork',
+    car: 'Mercedes-Benz SUV',
     category: 'exteriors',
     alt: 'Finished black Mercedes SUV with clear reflections across its side panels and bonnet',
   },
   {
     image: 'range-rover',
-    title: 'Finished coating detail.',
-    car: 'Range Rover Sport · Ceramic coating detail',
+    title: 'Finished ceramic coating detail',
+    car: 'Range Rover Sport',
     category: 'exteriors',
     alt: 'Grey Range Rover Sport parked on a driveway after detailing',
   },
   {
     image: 'porsche-interior',
-    title: 'Clean seats and console.',
+    title: 'Clean seats & console',
     car: 'Porsche 911',
     category: 'interiors',
     alt: 'Clean Porsche 911 front seats and console',
   },
   {
     image: 'range-detail',
-    title: 'Finished bonnet.',
+    title: 'Finished bonnet reflections',
     car: 'Range Rover Sport',
     category: 'exteriors',
     alt: 'Detailed Range Rover bonnet with clear sky reflections',
   },
   {
     image: 'honda-interior',
-    title: 'Clean cabin and dashboard.',
+    title: 'Clean cabin & dashboard',
     car: 'Honda Civic',
     category: 'interiors',
     alt: 'Clean Honda Civic cabin with spotless fabric seats, floor mat and dashboard',
   },
   {
     image: 'polishing',
-    title: 'The work behind the gloss.',
-    car: 'Machine polishing',
+    title: 'Machine polishing stage',
+    car: 'Preparation work',
     category: 'process',
     alt: 'Machine polisher working on a grey Range Rover door',
   },
   {
     image: 'coating-product',
-    title: 'The coating we use.',
-    car: 'Matrix Blue · Ceramic coating product',
+    title: 'Autosmart Matrix Blue',
+    car: '3-year ceramic coating',
     category: 'process',
     alt: 'Autosmart Matrix Blue coating bottle held beside a Range Rover',
   },
@@ -141,31 +141,38 @@ const fullWidth = (name: string) =>
           <span>Gallery</span>
         </nav>
 
-        <span class="v2-eyebrow">Portfolio · {works.length} Real Details</span>
-        <h1 id="gallery-heading" style="margin-top: 6px;">Our detailing work</h1>
-        <p class="v2-hero-lead" style="margin-top: 10px; font-size: 16px; color: var(--ink-2);">
+        <h1 id="gallery-heading">Real customer cars on local driveways</h1>
+        <p class="v2-hero-lead" style="margin-top: 14px;">
           Finished paintwork, refreshed interiors and the preparation work behind them. Every
-          photograph shows genuine customer vehicles detailed by Polished &amp; Pristine.
+          photograph shows genuine customer vehicles detailed by Polished &amp; Pristine with zero
+          colour grading or retouching.
         </p>
 
         <div class="v2-hero-actions">
-          <a class="v2-btn v2-btn--primary" href="#finished-work">
-            Explore the work ↓
+          <a class="pp-cta-pill" href="#finished-work">
+            <span>Browse {works.length} vehicles</span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="arrow" size={13} />
+            </span>
           </a>
-          <a class="v2-btn v2-btn--outline" href="#transformation">Interior transformation</a>
+          <a class="v2-btn v2-btn--outline" href="#transformation">
+            Seat clean transformation
+          </a>
         </div>
       </div>
 
-      <figure class="v2-hero-media" data-tilt data-parallax>
+      <figure class="v2-hero-media">
         <Photo
-          name="range-detail"
-          alt="The sky reflected in the finished bonnet of a Range Rover Sport"
+          name="range-rover"
+          alt="Grey Range Rover Sport parked on a customer driveway after ceramic coating detail"
           eager
           sizes="(max-width: 900px) 100vw, 480px"
         />
         <figcaption class="v2-hero-caption">
-          <span><strong>Range Rover Sport:</strong> Finished detail</span>
-          <a href="/#estimator" style="color: var(--accent); font-weight: 600;">Price estimator →</a>
+          <span>
+            <strong>Range Rover Sport:</strong> Finished customer detail
+          </span>
+          <a href="/#estimator">Price estimator</a>
         </figcaption>
       </figure>
     </div>
@@ -175,10 +182,9 @@ const fullWidth = (name: string) =>
     <div class="v2-container">
       <div class="v2-section-head v2-section-head--split">
         <div>
-          <span class="v2-eyebrow">Customer Cars</span>
           <h2 id="gallery-selection-heading">Browse recent work</h2>
+          <p class="v2-lead">Filter by category or select any photograph to inspect full size.</p>
         </div>
-        <p class="v2-lead">Filter by category or select any photograph for a closer look.</p>
       </div>
 
       <div class="v2-filter-bar">
@@ -193,14 +199,14 @@ const fullWidth = (name: string) =>
             Interiors
           </button>
           <button type="button" class="v2-filter-btn" data-filter="process" aria-pressed="false">
-            The process
+            Preparation
           </button>
         </div>
         <p
           id="gallery-count"
           aria-live="polite"
           aria-atomic="true"
-          style="font-size: 13px; font-weight: 600; color: var(--muted);"
+          style="font-size: 13.5px; font-weight: 700; color: var(--muted);"
         >
           {works.length} selected details
         </p>
@@ -212,7 +218,7 @@ const fullWidth = (name: string) =>
             <a
               href={`/media/${work.image}-${fullWidth(work.image)}.webp`}
               class="v2-gallery-open gallery-open"
-              data-title={`${work.car}: ${work.title}${work.category === 'process' ? ' In progress.' : ''}`}
+              data-title={`${work.car}: ${work.title}${work.category === 'process' ? ' (in progress)' : ''}`}
               aria-label={`Enlarge ${work.car} photo`}
             >
               <Photo
@@ -236,7 +242,7 @@ const fullWidth = (name: string) =>
         ))}
       </div>
 
-      <p style="margin-top: 16px; font-size: 13px; color: var(--muted);">
+      <p style="margin-top: 18px; font-size: 13px; color: var(--muted);">
         All photographs show our own detailing work. No colour grading or defect retouching.
       </p>
     </div>
@@ -249,7 +255,6 @@ const fullWidth = (name: string) =>
   >
     <div class="v2-container">
       <div class="v2-section-head">
-        <span class="v2-eyebrow">Interior Deep Cleaning</span>
         <h2 id="transformation-heading">Before and after seat extraction</h2>
       </div>
 
@@ -263,14 +268,14 @@ const fullWidth = (name: string) =>
         />
         <div>
           <h3>Targeted fabric &amp; rail detailing</h3>
-          <p style="margin-top: 8px; font-size: 14px; color: var(--ink-2);">
+          <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
             We clean the seat fabric thoroughly and work into the gaps around the rails and centre
             console. Those easily missed areas make a real difference to how fresh the whole cabin
             feels.
           </p>
           <div class="v2-panel-actions">
-            <a class="v2-btn v2-btn--primary v2-btn--sm" href="/booking/?service=interior-deep-clean">
-              Discuss your interior clean →
+            <a class="v2-btn v2-btn--dark v2-btn--sm" href="/booking/?service=interior-deep-clean">
+              Discuss your interior clean
             </a>
             <a class="v2-btn v2-btn--outline v2-btn--sm" href="/valeting/">
               Valeting packages
@@ -279,17 +284,18 @@ const fullWidth = (name: string) =>
         </div>
       </div>
 
-      <div class="v2-story-trio" style="margin-top: 24px;">
-        <span class="v2-eyebrow">Range Rover Sport · Ceramic Coating Preparation</span>
-        <h3 style="font-size: 19px; margin-top: 4px;">From first inspection to finished gloss</h3>
-        <div class="v2-story-photos" style="margin-top: 12px;">
+      <div class="v2-story-trio" style="margin-top: 28px;">
+        <h3 style="font-size: 20px;">Range Rover Sport — from inspection to finished gloss</h3>
+        <div class="v2-story-photos" style="margin-top: 14px;">
           <figure class="v2-story-step">
             <Photo
               name="range-assessment"
               alt="Fine marks and droplets visible on the Range Rover door before machine preparation"
               sizes="(max-width: 760px) 100vw, 320px"
             />
-            <figcaption><strong>Before</strong> · Door paint check</figcaption>
+            <figcaption>
+              <strong>Before:</strong> Door paint check
+            </figcaption>
           </figure>
           <figure class="v2-story-step">
             <Photo
@@ -297,7 +303,9 @@ const fullWidth = (name: string) =>
               alt="Machine polisher refining the grey Range Rover door during preparation"
               sizes="(max-width: 760px) 100vw, 320px"
             />
-            <figcaption><strong>During</strong> · Machine polishing</figcaption>
+            <figcaption>
+              <strong>During:</strong> Machine polishing
+            </figcaption>
           </figure>
           <figure class="v2-story-step">
             <Photo
@@ -305,10 +313,12 @@ const fullWidth = (name: string) =>
               alt="Finished Range Rover bonnet and headlight reflecting the sky after the detail"
               sizes="(max-width: 760px) 100vw, 320px"
             />
-            <figcaption><strong>After</strong> · Finished bonnet</figcaption>
+            <figcaption>
+              <strong>After:</strong> Finished bonnet
+            </figcaption>
           </figure>
         </div>
-        <p class="v2-ba-caption" style="margin-top: 10px;">
+        <p class="v2-ba-caption" style="margin-top: 12px;">
           Photographs from the same job showing different panels, angles and lighting. They document
           preparation and finish rather than claim a fixed defect-removal percentage.
         </p>
@@ -319,9 +329,8 @@ const fullWidth = (name: string) =>
   <section class="v2-section" aria-labelledby="film-heading">
     <div class="v2-container v2-detail-split">
       <div>
-        <span class="v2-eyebrow">Captured on the job</span>
-        <h2 id="film-heading" style="margin-top: 4px;">Finished paintwork on video</h2>
-        <p id="video-description" style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
+        <h2 id="film-heading">Finished paintwork on video</h2>
+        <p id="video-description" style="margin-top: 10px; font-size: 15.5px; color: var(--ink-2);">
           Follow the reflections along this emerald green BMW’s side panel after a ceramic coating
           detail. A short, silent look at the finished paintwork.
         </p>
@@ -329,8 +338,8 @@ const fullWidth = (name: string) =>
           Real footage. No colour grading or retouching.
         </p>
         <div class="v2-panel-actions">
-          <a class="v2-btn v2-btn--primary" href="/ceramic-coating/">
-            Discover the coating package →
+          <a class="v2-btn v2-btn--dark" href="/ceramic-coating/">
+            Explore 3-year ceramic coating
           </a>
         </div>
       </div>
@@ -359,9 +368,7 @@ const fullWidth = (name: string) =>
           <span aria-hidden="true">▶</span>
           <span>Play video</span>
         </button>
-        <figcaption style="background: var(--bg);">
-          BMW: Ceramic coating detail
-        </figcaption>
+        <figcaption style="background: var(--bg);">BMW ceramic coating detail</figcaption>
       </figure>
     </div>
   </section>
@@ -372,14 +379,16 @@ const fullWidth = (name: string) =>
         <div>
           <h2>Want results like these for your car?</h2>
           <p>
-            Build a guide estimate in seconds or message us a few photos on WhatsApp for tailored
+            Build a guide estimate in seconds or message John a few photos on WhatsApp for tailored
             advice.
           </p>
         </div>
         <div class="v2-cta-actions">
-          <a class="v2-btn v2-btn--primary" href={business.phoneHref}>
-            <Icon name="phone" size={15} />
-            Call {business.phone}
+          <a class="pp-cta-pill" href={business.phoneHref}>
+            <span>Call {business.phone}</span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="phone" size={13} />
+            </span>
           </a>
           <a
             class="v2-btn v2-btn--whatsapp"
@@ -390,7 +399,7 @@ const fullWidth = (name: string) =>
             <Icon name="whatsapp" size={15} />
             WhatsApp
           </a>
-          <a class="v2-btn v2-btn--outline" href="/#estimator" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">
+          <a class="v2-btn v2-btn--dark-outline" href="/#estimator">
             Check prices
           </a>
         </div>
@@ -407,23 +416,24 @@ const fullWidth = (name: string) =>
           class="v2-lightbox-step"
           aria-label="Previous photo"
         >
-          ← Prev
+          Previous
         </button>
         <span id="gallery-pos" class="v2-lightbox-pos" aria-live="polite"></span>
-        <button
-          type="button"
-          id="gallery-next"
-          class="v2-lightbox-step"
-          aria-label="Next photo"
-        >
-          Next →
+        <button type="button" id="gallery-next" class="v2-lightbox-step" aria-label="Next photo">
+          Next
         </button>
       </div>
       <button type="button" class="dialog-close" aria-label="Close enlarged photo">
         <Icon name="close" size={18} />
       </button>
     </div>
-    <img id="dialog-image" alt="" width="1200" height="1600" />
+    <img
+      id="dialog-image"
+      src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="
+      alt=""
+      width="1200"
+      height="1600"
+    />
     <p id="dialog-caption"></p>
   </dialog>
 </V2Layout>

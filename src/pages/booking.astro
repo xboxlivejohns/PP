@@ -16,52 +16,50 @@ import { business } from '../data/business';
         <span aria-hidden="true">/</span>
         <span>Get a quote</span>
       </nav>
-      <span class="v2-eyebrow">All Makes &amp; Models Welcome</span>
-      <h1 id="booking-title" style="margin-top: 6px;">Get a quote for your car</h1>
-      <p class="v2-lead" style="margin-top: 10px;">
-        Whether it’s a quick regular clean on your daily driver or a full machine polish and ceramic
-        coating, give us a call, message on WhatsApp, or prepare an enquiry below.
+      <h1 id="booking-title">Get a quote for your car</h1>
+      <p class="v2-lead" style="margin-top: 12px;">
+        Whether it is a regular £45 clean on your daily driver or a machine polish and ceramic
+        coating, give John a call, message on WhatsApp, or prepare an enquiry below.
       </p>
     </div>
   </section>
 
   <section class="v2-section">
     <div class="v2-container v2-booking-layout">
-      <!-- Left column: Direct contact routes (Phone first for callers!) -->
+      <!-- Left column: Direct contact routes -->
       <div class="contact-options">
-        <h2>Get in touch directly</h2>
+        <h2>Speak with John directly</h2>
         <p style="margin-top: 8px; font-size: 15px; color: var(--ink-2);">
           Prefer a quick chat? Give us a call. Have a few photos of your paintwork or seats?
-          WhatsApp is great for showing your car’s condition.
+          WhatsApp is ideal for showing your car’s condition.
         </p>
 
         <div class="v2-contact-stack">
           <a class="v2-contact-route" href={business.phoneHref}>
             <span class="v2-contact-route-left">
-              <span class="v2-icon-badge v2-icon-badge--blue" aria-hidden="true">
+              <span class="v2-icon-badge" aria-hidden="true">
                 <Icon name="phone" size={18} />
               </span>
               <span>
-                <strong>Give us a call</strong>
-                <small>{business.phone}</small>
+                <strong>Call {business.phone}</strong>
+                <small>Direct mobile line to John</small>
               </span>
             </span>
             <Icon name="diagonal" size={16} />
           </a>
 
-          <a
-            class="v2-contact-route"
-            href={business.whatsappHref}
-            target="_blank"
-            rel="noopener"
-          >
+          <a class="v2-contact-route" href={business.whatsappHref} target="_blank" rel="noopener">
             <span class="v2-contact-route-left">
-              <span class="v2-icon-badge v2-icon-badge--teal" aria-hidden="true">
+              <span
+                class="v2-icon-badge"
+                style="background: #ecfdf5; color: #15803d;"
+                aria-hidden="true"
+              >
                 <Icon name="whatsapp" size={18} />
               </span>
               <span>
                 <strong>Message on WhatsApp</strong>
-                <small>{business.whatsappNumber}</small>
+                <small>{business.whatsappNumber} — great for sending car photos</small>
               </span>
             </span>
             <Icon name="diagonal" size={16} />
@@ -69,7 +67,7 @@ import { business } from '../data/business';
 
           <a class="v2-contact-route" href={`mailto:${business.email}`}>
             <span class="v2-contact-route-left">
-              <span class="v2-icon-badge v2-icon-badge--indigo" aria-hidden="true">
+              <span class="v2-icon-badge" aria-hidden="true">
                 <Icon name="message" size={18} />
               </span>
               <span>
@@ -81,25 +79,25 @@ import { business } from '../data/business';
           </a>
         </div>
 
-        <div
-          style="margin-top: 20px; padding: 16px; border-radius: var(--radius-md); background: var(--bg); border: 1px solid var(--border-strong);"
-        >
+        <div class="v2-process-card" style="margin-top: 20px;">
           <h3>3 photos for a faster quote</h3>
-          <p style="margin-top: 6px; font-size: 13px; color: var(--muted);">
-            Quick phone snaps in daylight help us give an accurate answer right away:
-          </p>
+          <p>Quick phone snaps in daylight help us give an accurate answer right away:</p>
           <ol class="v2-photo-tips">
-            <li><strong>Whole side view:</strong> shows vehicle size and overall condition</li>
-            <li><strong>Close-up of any marks or stains:</strong> shows swirls, scuffs or fabric spills</li>
-            <li><strong>Cabin seats/carpets or wheels:</strong> if interior or wheel care is needed</li>
+            <li>
+              <strong>Whole side view:</strong> shows vehicle size and overall condition
+            </li>
+            <li>
+              <strong>Close-up of marks or stains:</strong> shows swirls, scuffs or fabric spills
+            </li>
+            <li>
+              <strong>Cabin seats/carpets or wheels:</strong> if interior or wheel care is needed
+            </li>
           </ol>
         </div>
 
-        <div
-          style="margin-top: 14px; padding: 16px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border);"
-        >
+        <div class="v2-process-card" style="margin-top: 16px; background: var(--surface);">
           <h3>What happens next?</h3>
-          <p style="margin-top: 8px; font-size: 14px; color: var(--ink-2);">
+          <p>
             We’ll discuss your vehicle, confirm the right service and final price, and agree a
             suitable date and location. Your appointment is confirmed once those details are agreed.
           </p>
@@ -108,23 +106,32 @@ import { business } from '../data/business';
             this website.
           </p>
           <div style="margin-top: 12px; display: grid; gap: 6px;">
-            <details class="v2-disclosure" style="border-top: 1px solid var(--border); padding-top: 8px;">
-              <summary><span>What happens if it rains?</span><Icon name="plus" size={14} /></summary>
-              <p style="margin-top: 6px; font-size: 13px; color: var(--ink-2);">
+            <details class="v2-disclosure">
+              <summary>
+                <span>What happens if it rains?</span>
+                <Icon name="plus" size={14} />
+              </summary>
+              <p style="margin-top: 6px; font-size: 13.5px; color: var(--ink-2);">
                 Ceramic coatings and machine polishing need suitable dry weather and curing
                 conditions. If the forecast turns unsuitable, we rearrange with you cleanly.
               </p>
             </details>
-            <details class="v2-disclosure" style="border-top: 1px solid var(--border); padding-top: 8px;">
-              <summary><span>Do I need an outside tap or power?</span><Icon name="plus" size={14} /></summary>
-              <p style="margin-top: 6px; font-size: 13px; color: var(--ink-2);">
-                No. We carry our own mineral-free purified water and onboard power, and only ask
-                for safe parking space beside the vehicle.
+            <details class="v2-disclosure">
+              <summary>
+                <span>Do I need an outside tap or power?</span>
+                <Icon name="plus" size={14} />
+              </summary>
+              <p style="margin-top: 6px; font-size: 13.5px; color: var(--ink-2);">
+                No. We carry our own mineral-free purified water and onboard power, and only ask for
+                safe parking space beside the vehicle.
               </p>
             </details>
-            <details class="v2-disclosure" style="border-top: 1px solid var(--border); padding-top: 8px;">
-              <summary><span>When does a booking deposit apply?</span><Icon name="plus" size={14} /></summary>
-              <p style="margin-top: 6px; font-size: 13px; color: var(--ink-2);">
+            <details class="v2-disclosure">
+              <summary>
+                <span>When does a booking deposit apply?</span>
+                <Icon name="plus" size={14} />
+              </summary>
+              <p style="margin-top: 6px; font-size: 13.5px; color: var(--ink-2);">
                 A 20% booking deposit applies only for 3-year Ceramic Coating, discussed and agreed
                 directly after confirming your vehicle and location.
               </p>
@@ -133,9 +140,9 @@ import { business } from '../data/business';
           <a
             class="v2-btn v2-btn--ghost"
             href="/areas-covered/"
-            style="margin-top: 10px; padding-left: 0;"
+            style="margin-top: 12px; padding-left: 0;"
           >
-            See the areas we cover →
+            See the areas we cover
           </a>
         </div>
       </div>
@@ -143,8 +150,8 @@ import { business } from '../data/business';
       <!-- Right column: Quote message builder -->
       <div>
         <div class="v2-quote-card" id="quote-builder" hidden>
-          <h2>Prepare your quote message</h2>
-          <p style="margin-top: 6px; font-size: 14px; color: var(--muted);">
+          <h2>Prepare your quote enquiry</h2>
+          <p style="margin-top: 6px; font-size: 14.5px; color: var(--muted);">
             Fill in a few details here, then open WhatsApp or email to review and send it.
           </p>
 
@@ -153,7 +160,9 @@ import { business } from '../data/business';
               <strong id="estimate-banner-title">Loaded from price builder</strong>
               <span id="estimate-banner-summary"></span>
             </div>
-            <button type="button" id="clear-estimate" class="v2-estimate-clear">Clear</button>
+            <button type="button" id="clear-estimate" class="v2-estimate-clear">
+              Clear
+            </button>
           </div>
 
           <form id="quote-form" class="v2-form-grid" novalidate>
@@ -241,10 +250,20 @@ import { business } from '../data/business';
                   </select>
                 </div>
                 <div class="v2-visit-checks">
-                  <label><input type="checkbox" name="coveredSpace" value="Yes" /> Covered garage / carport available</label>
-                  <label><input type="checkbox" name="returning" value="Yes" /> Returning customer</label>
-                  <label><input type="checkbox" name="multicar" value="Yes" /> 2nd car at same address</label>
-                  <label><input type="checkbox" name="commercial" value="Yes" /> Trade, taxi or work vehicle</label>
+                  <label>
+                    <input type="checkbox" name="coveredSpace" value="Yes" /> Covered garage /
+                    carport available
+                  </label>
+                  <label>
+                    <input type="checkbox" name="returning" value="Yes" /> Returning customer
+                  </label>
+                  <label>
+                    <input type="checkbox" name="multicar" value="Yes" /> 2nd car at same address
+                  </label>
+                  <label>
+                    <input type="checkbox" name="commercial" value="Yes" /> Trade, taxi or work
+                    vehicle
+                  </label>
                 </div>
               </div>
             </details>
@@ -269,21 +288,22 @@ import { business } from '../data/business';
 
             <div id="quote-result" class="v2-quote-result" hidden>
               <h3>Your message is ready</h3>
-              <p style="margin-top: 4px; font-size: 13px; color: var(--muted);">
+              <p style="margin-top: 4px; font-size: 13.5px; color: var(--muted);">
                 Review the details below. Your enquiry is sent only when you send it in WhatsApp or
                 your email app.
               </p>
               <pre id="message-preview" class="v2-message-pre"></pre>
               <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-                <a id="send-message" class="v2-btn v2-btn--primary" href={business.whatsappHref}>
+                <a id="send-message" class="v2-btn v2-btn--dark" href={business.whatsappHref}>
                   Open WhatsApp to send
                 </a>
                 <button type="button" id="copy-message" class="v2-btn v2-btn--outline v2-btn--sm">
                   Copy message
                 </button>
               </div>
-              <p style="margin-top: 8px; font-size: 12px; color: var(--muted);">
-                If your app doesn’t open, copy the message or call us directly on {business.phone}.
+              <p style="margin-top: 8px; font-size: 12.5px; color: var(--muted);">
+                If your app doesn’t open, copy the message or call John directly on {business.phone}
+                .
               </p>
             </div>
           </form>
@@ -292,7 +312,7 @@ import { business } from '../data/business';
         <noscript>
           <div class="v2-quote-card">
             <h2>Let’s find the right detail</h2>
-            <p style="margin-top: 8px; font-size: 14px; color: var(--ink-2);">
+            <p style="margin-top: 8px; font-size: 14.5px; color: var(--ink-2);">
               Contact us by phone ({business.phone}), WhatsApp ({business.whatsappNumber}) or email.
               Include your vehicle make and model, postcode and the work you have in mind.
             </p>
@@ -347,13 +367,13 @@ import { business } from '../data/business';
       const parts = [];
       if (urlSize) parts.push(`Vehicle size: ${urlSize}`);
       if (urlExtras) parts.push(`Extras: ${urlExtras}`);
-      detailsInput.value = parts.join(' · ');
+      detailsInput.value = parts.join(', ');
     }
     if (banner && bannerTitle && bannerSummary && (urlSize || urlExtras || urlCar)) {
       bannerTitle.textContent = 'Loaded from price builder';
       bannerSummary.textContent = [urlSize, service?.selectedOptions[0]?.textContent, urlExtras]
         .filter(Boolean)
-        .join(' · ');
+        .join(' — ');
       banner.hidden = false;
     }
 
@@ -440,7 +460,7 @@ import { business } from '../data/business';
       if (values.get('multicar')) extraNotes.push('2nd vehicle at same address');
       if (values.get('commercial')) extraNotes.push('Trade / commercial enquiry');
 
-      preparedMessage = `Hi, I’d like to enquire about a detail.\n\nName: ${String(values.get('name')).trim()}\nPostcode: ${String(values.get('postcode')).trim().toUpperCase()}\nVehicle: ${String(values.get('vehicle')).trim()}\nService: ${serviceText}${extraNotes.length ? '\n' + extraNotes.join(' · ') : ''}${detailsText ? '\n\n' + detailsText : ''}\n\nPlease let me know the suitable options and availability.`;
+      preparedMessage = `Hi, I’d like to enquire about a detail.\n\nName: ${String(values.get('name')).trim()}\nPostcode: ${String(values.get('postcode')).trim().toUpperCase()}\nVehicle: ${String(values.get('vehicle')).trim()}\nService: ${serviceText}${extraNotes.length ? '\n' + extraNotes.join(', ') : ''}${detailsText ? '\n\n' + detailsText : ''}\n\nPlease let me know the suitable options and availability.`;
 
       const isEmail = e.submitter?.value === 'email';
       const link = document.getElementById('send-message');

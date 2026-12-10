@@ -19,7 +19,7 @@ const storefrontPackages = [
     summary:
       'Careful hand washing, alloy wheel care, cabin vacuuming and full inside-and-out resets for daily drivers and family cars.',
     href: '/valeting/',
-    linkText: 'Valeting packages',
+    linkText: 'Details',
   },
   {
     id: 'interior-deep-clean',
@@ -31,7 +31,7 @@ const storefrontPackages = [
     summary:
       'Seat, carpet and mat shampooing, targeted steam cleaning and wet-vac extraction for muddy mats, spills and busy family cabins.',
     href: '/valeting/#interior-deep-clean',
-    linkText: 'Interior details',
+    linkText: 'Details',
   },
   {
     id: 'paint-enhancement',
@@ -39,11 +39,12 @@ const storefrontPackages = [
     price: '£170 – £200',
     subPrice: 'Single or multi-stage',
     image: 'polishing',
+    lowCrop: true,
     alt: 'Machine polisher restoring clarity and gloss on grey vehicle paintwork',
     summary:
       'Deep decontamination followed by Paint Enhancement (£170) or Paint Correction (£200) to reduce swirl marks and restore deep gloss.',
     href: '/paint-correction/',
-    linkText: 'Polishing options',
+    linkText: 'Details',
   },
   {
     id: 'ceramic-coating',
@@ -55,7 +56,7 @@ const storefrontPackages = [
     summary:
       'Full decontamination and single-stage machine polish included, sealed with 3-year protection across paintwork, glass and wheel faces.',
     href: '/ceramic-coating/',
-    linkText: 'Ceramic protection',
+    linkText: 'Details',
   },
 ];
 
@@ -128,19 +129,37 @@ const featuredReviews = featuredReviewIds
   <section class="pp-hero" aria-labelledby="hero-title">
     <div class="v2-container pp-hero-grid">
       <div class="pp-hero-copy">
-        <a href="/reviews/" class="pp-hero-ratings" aria-label={`Rated 5.0 out of 5 across ${totalReviews} customer reviews`}>
+        <a
+          href="/reviews/"
+          class="pp-hero-ratings"
+          aria-label={`Rated 5.0 out of 5 across ${totalReviews} customer reviews`}
+        >
           <span class="pp-rating-chip">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z" />
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z" />
-              <path fill="#FBBC05" d="M5.84 14.09A6.97 6.97 0 0 1 5.47 12c0-.72.13-1.43.37-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84Z" />
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z" />
+              <path
+                fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.84 14.09A6.97 6.97 0 0 1 5.47 12c0-.72.13-1.43.37-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84Z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z"
+              />
             </svg>
             <strong>5.0</strong> Google
           </span>
           <span class="pp-rating-sep" aria-hidden="true"></span>
           <span class="pp-rating-chip">
-            <span class="pp-stars" aria-hidden="true">★★★★★</span>
+            <span class="pp-stars" aria-hidden="true">
+              ★★★★★
+            </span>
             <strong>{totalReviews}</strong> verified reviews
           </span>
         </a>
@@ -153,20 +172,23 @@ const featuredReviews = featuredReviewIds
         </p>
 
         <form class="pp-hero-bar" id="hero-postcode-form" novalidate>
-          <label class="sr-only" for="hero-postcode-input">Enter your postcode to check coverage and see prices</label>
+          <label class="sr-only" for="hero-postcode-input">
+            Enter your postcode to check coverage and see prices
+          </label>
           <span class="pp-hero-bar-pin" aria-hidden="true">
             <Icon name="pin" size={18} />
           </span>
           <input
             id="hero-postcode-input"
             type="text"
-            placeholder="Enter your postcode (e.g. DL1 or TS15)"
+            placeholder="Enter postcode (e.g. DL1)"
             maxlength="10"
             autocomplete="postal-code"
             spellcheck="false"
           />
           <button type="submit" class="pp-cta-pill">
-            <span>Check area &amp; prices</span>
+            <span class="pp-cta-label-short">Check prices</span>
+            <span class="pp-cta-label-long">Check area &amp; prices</span>
             <span class="pp-cta-disc" aria-hidden="true">
               <Icon name="arrow" size={14} />
             </span>
@@ -176,7 +198,7 @@ const featuredReviews = featuredReviewIds
         <div id="hero-postcode-feedback" class="pp-hero-feedback" aria-live="polite" hidden></div>
 
         <div class="pp-hero-direct">
-          <span>Prefer to speak directly?</span>
+          <span class="pp-direct-label">Prefer to speak directly?</span>
           <a href={business.phoneHref}>
             <Icon name="phone" size={14} />
             Call {business.phone}
@@ -191,8 +213,8 @@ const featuredReviews = featuredReviewIds
       <div class="pp-hero-visual">
         <div class="pp-hero-frame">
           <Photo
-            name="range-detail"
-            alt="Mirror sky reflections across freshly machine-polished grey vehicle paintwork on a customer driveway"
+            name="art-porsche-front"
+            alt="Sky reflected across the freshly machine-polished blue bonnet and headlights of a customer car"
             eager
             sizes="(max-width: 900px) 100vw, 540px"
           />
@@ -200,15 +222,21 @@ const featuredReviews = featuredReviewIds
 
         <ul class="pp-floating-pills" aria-label="Key mobile service guarantees">
           <li>
-            <span class="pp-pill-icon" aria-hidden="true"><Icon name="check" size={13} /></span>
+            <span class="pp-pill-icon" aria-hidden="true">
+              <Icon name="check" size={13} />
+            </span>
             Valets from £45 — every car welcome
           </li>
           <li>
-            <span class="pp-pill-icon" aria-hidden="true"><Icon name="shield" size={13} /></span>
+            <span class="pp-pill-icon" aria-hidden="true">
+              <Icon name="shield" size={13} />
+            </span>
             Own purified water, power &amp; insured
           </li>
           <li>
-            <span class="pp-pill-icon" aria-hidden="true"><Icon name="check" size={13} /></span>
+            <span class="pp-pill-icon" aria-hidden="true">
+              <Icon name="check" size={13} />
+            </span>
             Upfront price agreed before booking
           </li>
         </ul>
@@ -221,28 +249,36 @@ const featuredReviews = featuredReviewIds
     <div class="v2-container">
       <div class="pp-trust-dock">
         <div class="pp-trust-item">
-          <span class="pp-trust-icon" aria-hidden="true"><Icon name="sparkle" size={18} /></span>
+          <span class="pp-trust-icon" aria-hidden="true">
+            <Icon name="sparkle" size={18} />
+          </span>
           <div>
             <strong>5.0 ★ customer rating</strong>
             <span>{totalReviews} reviews on Google, Clean Me &amp; Facebook</span>
           </div>
         </div>
         <div class="pp-trust-item">
-          <span class="pp-trust-icon" aria-hidden="true"><Icon name="shield" size={18} /></span>
+          <span class="pp-trust-icon" aria-hidden="true">
+            <Icon name="shield" size={18} />
+          </span>
           <div>
             <strong>Self-contained mobile van</strong>
             <span>Onboard pure water &amp; power at home or work</span>
           </div>
         </div>
         <div class="pp-trust-item">
-          <span class="pp-trust-icon" aria-hidden="true"><Icon name="check" size={18} /></span>
+          <span class="pp-trust-icon" aria-hidden="true">
+            <Icon name="check" size={18} />
+          </span>
           <div>
             <strong>Every make &amp; model</strong>
             <span>Daily commuters, family SUVs &amp; sports cars</span>
           </div>
         </div>
         <div class="pp-trust-item">
-          <span class="pp-trust-icon" aria-hidden="true"><Icon name="pin" size={18} /></span>
+          <span class="pp-trust-icon" aria-hidden="true">
+            <Icon name="pin" size={18} />
+          </span>
           <div>
             <strong>18-mile local coverage</strong>
             <span>Darlington, Yarm, Stockton &amp; Middlesbrough</span>
@@ -271,7 +307,12 @@ const featuredReviews = featuredReviewIds
       <div class="pp-package-grid">
         {storefrontPackages.map((pkg) => (
           <article class="pp-package-card">
-            <a href={pkg.href} class="pp-package-media" tabindex="-1" aria-hidden="true">
+            <a
+              href={pkg.href}
+              class:list={['pp-package-media', { 'pp-package-media--low': pkg.lowCrop }]}
+              tabindex="-1"
+              aria-hidden="true"
+            >
               <Photo
                 name={pkg.image}
                 alt={pkg.alt}
@@ -282,7 +323,9 @@ const featuredReviews = featuredReviewIds
             <div class="pp-package-body">
               <div>
                 <p class="pp-package-sub">{pkg.subPrice}</p>
-                <h3><a href={pkg.href}>{pkg.title}</a></h3>
+                <h3>
+                  <a href={pkg.href}>{pkg.title}</a>
+                </h3>
                 <p class="pp-package-desc">{pkg.summary}</p>
               </div>
               <div class="pp-package-actions">
@@ -293,7 +336,9 @@ const featuredReviews = featuredReviewIds
                 >
                   Estimate price
                 </button>
-                <a class="pp-text-link" href={pkg.href}>{pkg.linkText}</a>
+                <a class="pp-text-link" href={pkg.href}>
+                  {pkg.linkText}
+                </a>
               </div>
             </div>
           </article>
@@ -314,7 +359,9 @@ const featuredReviews = featuredReviewIds
       <div class="pp-reviews-header">
         <div class="pp-reviews-score">
           <span class="pp-excellent-label">Excellent</span>
-          <span class="pp-excellent-stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <span class="pp-excellent-stars" aria-label="5 out of 5 stars">
+            ★★★★★
+          </span>
           <span class="pp-excellent-count">
             Based on <strong>{totalReviews} reviews</strong> across Google, Clean Me &amp; Facebook
           </span>
@@ -323,7 +370,9 @@ const featuredReviews = featuredReviewIds
           {reviewSources.map((src) => (
             <a href={src.href} target="_blank" rel="noopener noreferrer" class="pp-platform-pill">
               <strong>{src.name}</strong>
-              <span>{src.rating} ({src.count})</span>
+              <span>
+                {src.rating} ({src.count})
+              </span>
             </a>
           ))}
         </div>
@@ -334,11 +383,15 @@ const featuredReviews = featuredReviewIds
           <article class="v2-review-card">
             <div>
               <div class="v2-review-head">
-                <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="v2-review-stars" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </span>
                 <span
                   class:list={[
                     'v2-review-source',
-                    review.source === 'Google' ? 'v2-review-source--google' : 'v2-review-source--cleanme',
+                    review.source === 'Google'
+                      ? 'v2-review-source--google'
+                      : 'v2-review-source--cleanme',
                   ]}
                 >
                   {review.source}
@@ -433,7 +486,9 @@ const featuredReviews = featuredReviewIds
               onclick="window.selectBuilderService?.('interior-deep-clean')"
             >
               <span>Estimate Interior Deep Clean (From £80)</span>
-              <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={12} /></span>
+              <span class="pp-cta-disc" aria-hidden="true">
+                <Icon name="arrow" size={12} />
+              </span>
             </button>
             <a class="v2-btn v2-btn--dark-outline v2-btn--sm" href={business.phoneHref}>
               <Icon name="phone" size={14} />
@@ -470,8 +525,12 @@ const featuredReviews = featuredReviewIds
           </div>
           <h3>Call, WhatsApp or estimate</h3>
           <p>
-            Ring John on <a href={business.phoneHref} class="pp-inline-link">{business.phone}</a>,
-            or send your car details and a couple of photos on WhatsApp for clear, no-pressure advice.
+            Ring John on{' '}
+            <a href={business.phoneHref} class="pp-inline-link">
+              {business.phone}
+            </a>
+            , or send your car details and a couple of photos on WhatsApp for clear, no-pressure
+            advice.
           </p>
         </div>
 
@@ -522,7 +581,9 @@ const featuredReviews = featuredReviewIds
           <div class="v2-panel-actions">
             <a class="pp-cta-pill pp-cta-pill--sm" href={business.phoneHref}>
               <span>Call John: {business.phone}</span>
-              <span class="pp-cta-disc" aria-hidden="true"><Icon name="phone" size={12} /></span>
+              <span class="pp-cta-disc" aria-hidden="true">
+                <Icon name="phone" size={12} />
+              </span>
             </a>
             <a
               class="v2-btn v2-btn--whatsapp v2-btn--sm"
@@ -574,7 +635,9 @@ const featuredReviews = featuredReviewIds
           <details class="v2-faq-item" open>
             <summary>
               <span>Do you clean everyday cars, or only luxury and sports cars?</span>
-              <span class="v2-faq-plus" aria-hidden="true">+</span>
+              <span class="v2-faq-plus" aria-hidden="true">
+                +
+              </span>
             </summary>
             <div class="v2-faq-body">
               Every car is welcome. Most of our work is everyday hatchbacks, saloons, estates and
@@ -586,18 +649,23 @@ const featuredReviews = featuredReviewIds
           <details class="v2-faq-item">
             <summary>
               <span>Do you need access to my water or electricity?</span>
-              <span class="v2-faq-plus" aria-hidden="true">+</span>
+              <span class="v2-faq-plus" aria-hidden="true">
+                +
+              </span>
             </summary>
             <div class="v2-faq-body">
               No. Our mobile van carries its own pure, mineral-free water supply and onboard power,
-              so we can work cleanly at your home or workplace as long as there is safe space to park.
+              so we can work cleanly at your home or workplace as long as there is safe space to
+              park.
             </div>
           </details>
 
           <details class="v2-faq-item">
             <summary>
               <span>Are the prices fixed?</span>
-              <span class="v2-faq-plus" aria-hidden="true">+</span>
+              <span class="v2-faq-plus" aria-hidden="true">
+                +
+              </span>
             </summary>
             <div class="v2-faq-body">
               Services marked “From” are starting prices where vehicle size and condition can affect
@@ -610,7 +678,9 @@ const featuredReviews = featuredReviewIds
           <details class="v2-faq-item">
             <summary>
               <span>What happens if the weather is unsuitable?</span>
-              <span class="v2-faq-plus" aria-hidden="true">+</span>
+              <span class="v2-faq-plus" aria-hidden="true">
+                +
+              </span>
             </summary>
             <div class="v2-faq-body">
               Some work, especially ceramic coating, requires suitable dry weather and curing
@@ -622,11 +692,11 @@ const featuredReviews = featuredReviewIds
           <details class="v2-faq-item">
             <summary>
               <span>Which areas do you cover?</span>
-              <span class="v2-faq-plus" aria-hidden="true">+</span>
+              <span class="v2-faq-plus" aria-hidden="true">
+                +
+              </span>
             </summary>
-            <div class="v2-faq-body">
-              {business.coverageSummary}
-            </div>
+            <div class="v2-faq-body">{business.coverageSummary}</div>
           </details>
         </div>
       </div>
@@ -642,7 +712,9 @@ const featuredReviews = featuredReviewIds
         <div class="v2-cta-actions">
           <a class="pp-cta-pill" href={business.phoneHref}>
             <span>Call {business.phone}</span>
-            <span class="pp-cta-disc" aria-hidden="true"><Icon name="phone" size={13} /></span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="phone" size={13} />
+            </span>
           </a>
           <a
             class="v2-btn v2-btn--whatsapp"
@@ -663,14 +735,29 @@ const featuredReviews = featuredReviewIds
 
   <dialog id="work-dialog" class="v2-job-dialog" aria-labelledby="work-dialog-title">
     <div class="v2-job-dialog-media">
-      <button type="button" class="v2-job-close" id="work-dialog-close" aria-label="Close job breakdown">
+      <button
+        type="button"
+        class="v2-job-close"
+        id="work-dialog-close"
+        aria-label="Close job breakdown"
+      >
         <Icon name="close" size={18} />
       </button>
-      <img id="work-dialog-img" alt="" width="1200" height="750" />
+      <img
+        id="work-dialog-img"
+        src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="
+        alt=""
+        width="1200"
+        height="750"
+      />
     </div>
     <div class="v2-job-dialog-body">
-      <span class="v2-work-tag" id="work-dialog-tag">Detail</span>
-      <h3 id="work-dialog-title" style="font-size: 22px; margin-top: 6px;">Vehicle detail</h3>
+      <span class="v2-work-tag" id="work-dialog-tag">
+        Detail
+      </span>
+      <h3 id="work-dialog-title" style="font-size: 22px; margin-top: 6px;">
+        Vehicle detail
+      </h3>
       <div class="v2-job-specs">
         <span class="v2-job-spec" id="work-dialog-duration"></span>
         <span class="v2-job-spec" id="work-dialog-product"></span>
@@ -680,7 +767,9 @@ const featuredReviews = featuredReviewIds
         <button type="button" class="v2-btn v2-btn--primary v2-btn--sm" id="work-dialog-estimate">
           Load in price estimator
         </button>
-        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/gallery/">Full gallery</a>
+        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/gallery/">
+          Full gallery
+        </a>
       </div>
     </div>
   </dialog>
@@ -726,9 +815,33 @@ const featuredReviews = featuredReviewIds
     };
 
     const edgeDistricts = [
-      'DL8', 'DL11', 'DL12', 'DL13', 'DL15',
-      'TS9', 'TS10', 'TS11', 'TS12', 'TS13', 'TS14', 'TS24', 'TS25', 'TS26', 'TS27', 'TS28', 'TS29',
-      'DH1', 'DH2', 'DH3', 'DH4', 'DH5', 'DH6', 'DH7', 'DH8', 'DH9', 'YO7',
+      'DL8',
+      'DL11',
+      'DL12',
+      'DL13',
+      'DL15',
+      'TS9',
+      'TS10',
+      'TS11',
+      'TS12',
+      'TS13',
+      'TS14',
+      'TS24',
+      'TS25',
+      'TS26',
+      'TS27',
+      'TS28',
+      'TS29',
+      'DH1',
+      'DH2',
+      'DH3',
+      'DH4',
+      'DH5',
+      'DH6',
+      'DH7',
+      'DH8',
+      'DH9',
+      'YO7',
     ];
 
     function extractDistrict(value) {
@@ -759,7 +872,8 @@ const featuredReviews = featuredReviewIds
         heroFeedback.className = 'pp-hero-feedback';
         if (!district) {
           heroFeedback.classList.add('pp-hero-feedback--warn');
-          heroFeedback.textContent = 'Enter a UK postcode like DL1 1AA or TS15, or scroll below to view prices.';
+          heroFeedback.textContent =
+            'Enter a UK postcode like DL1 1AA or TS15, or scroll below to view prices.';
           heroInput?.focus();
           return;
         }
@@ -826,7 +940,12 @@ const featuredReviews = featuredReviewIds
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) {
         const r = dialog.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        if (
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom
+        ) {
           dialog.close();
         }
       }

@@ -11,15 +11,24 @@ const displayName = [firstName, ...surnames.map((name) => `${name[0].toUpperCase
 ---
 
 <figure
-  class:list={['customer-review', { 'customer-review--compact': compact, 'customer-review--panel': panel }]}
+  class:list={[
+    'customer-review',
+    { 'customer-review--compact': compact, 'customer-review--panel': panel },
+  ]}
   data-review-id={review.id}
 >
   <p class="customer-review-topic">
     {review.topic}
-    {panel && <span class="customer-review-mark" aria-hidden="true">“</span>}
+    {panel && (
+      <span class="customer-review-mark" aria-hidden="true">
+        “
+      </span>
+    )}
   </p>
   <blockquote>
-    <p><q>{review.quote}</q></p>
+    <p>
+      <q>{review.quote}</q>
+    </p>
   </blockquote>
   <figcaption>
     <strong>{displayName}</strong>
@@ -109,7 +118,9 @@ const displayName = [firstName, ...surnames.map((name) => `${name[0].toUpperCase
     flex-shrink: 0;
     height: 32px;
     color: var(--accent, #315ee7);
-    font: 60px/1 Georgia, serif;
+    font:
+      60px/1 Georgia,
+      serif;
   }
   .customer-review--panel blockquote {
     flex: 1;

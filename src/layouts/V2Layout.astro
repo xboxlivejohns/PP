@@ -100,14 +100,21 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class="v2-body">
-    <a class="v2-skip" href="#main">Skip to content</a>
+    <a class="v2-skip" href="#main">
+      Skip to content
+    </a>
 
     <!-- Full-Width Top Utility Strip (WashDoctors / Clean Me style) -->
     <div class="pp-topbar">
       <div class="v2-container pp-topbar-inner">
         <p class="pp-topbar-help">
-          <span>Need help choosing the right clean or detail? Call John on</span>
+          <span class="pp-topbar-short">Call John:</span>
+          <span class="pp-topbar-long">
+            Need help choosing the right clean or detail? Call John on
+          </span>
           <a href={business.phoneHref}>{business.phone}</a>
+          <span class="pp-topbar-short pp-rating-sep" aria-hidden="true"></span>
+          <span class="pp-topbar-short">Valets from £45</span>
         </p>
         <ul class="pp-topbar-perks" aria-label="Service highlights">
           <li>Valets from £45</li>
@@ -151,7 +158,12 @@ const schema = {
           aria-controls="v2-mobile-drawer"
         >
           <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
-            <path d="M1 2h14M1 6h14M1 10h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path
+              d="M1 2h14M1 6h14M1 10h14"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
           </svg>
           <span>Menu</span>
         </button>
@@ -200,8 +212,12 @@ const schema = {
               workplaces within 18 miles of Darlington.
             </p>
             <a href="/reviews/" class="v2-footer-rating">
-              <span class="v2-footer-stars" aria-hidden="true">★★★★★</span>
-              <span><strong>5.0 / 5</strong> across {totalReviews} customer reviews</span>
+              <span class="v2-footer-stars" aria-hidden="true">
+                ★★★★★
+              </span>
+              <span>
+                <strong>5.0 / 5</strong> across {totalReviews} customer reviews
+              </span>
             </a>
           </div>
 
@@ -226,9 +242,12 @@ const schema = {
           <div>
             <h2>Speak with John</h2>
             <div class="v2-footer-contact">
-              <a class="v2-footer-phone" href={business.phoneHref}>{business.phone}</a>
+              <a class="v2-footer-phone" href={business.phoneHref}>
+                {business.phone}
+              </a>
               <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">
-                WhatsApp {business.whatsappNumber}<span class="sr-only"> (opens in a new tab)</span>
+                WhatsApp {business.whatsappNumber}
+                <span class="sr-only"> (opens in a new tab)</span>
               </a>
               <a href={`mailto:${business.email}`}>{business.email}</a>
               <a href={business.googleMaps} target="_blank" rel="noopener noreferrer">
@@ -239,7 +258,10 @@ const schema = {
         </div>
 
         <div class="v2-footer-bottom">
-          <span>© {new Date().getFullYear()} Polished &amp; Pristine Mobile. Based in Darlington, North East England.</span>
+          <span>
+            © {new Date().getFullYear()} Polished &amp; Pristine Mobile. Based in Darlington, North
+            East England.
+          </span>
           <div class="v2-footer-legal">
             <a href="/privacy/">Privacy policy</a>
             <a href="/areas-covered/">Coverage map</a>

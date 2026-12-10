@@ -78,9 +78,13 @@ const faqs = [
         <div class="v2-hero-actions">
           <a class="pp-cta-pill" href="/booking/?service=not-sure">
             <span>Ask about your car</span>
-            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="arrow" size={13} />
+            </span>
           </a>
-          <a class="v2-btn v2-btn--outline" href="#cleaning-options">Compare valeting options</a>
+          <a class="v2-btn v2-btn--outline" href="#cleaning-options">
+            Compare valeting options
+          </a>
         </div>
       </div>
 
@@ -92,7 +96,9 @@ const faqs = [
           sizes="(max-width: 900px) 100vw, 480px"
         />
         <figcaption class="v2-hero-caption">
-          <span><strong>Honda Civic:</strong> Finished interior detail</span>
+          <span>
+            <strong>Honda Civic:</strong> Finished interior detail
+          </span>
           <a href="/?service=full-valet#estimator">Price estimator</a>
         </figcaption>
       </figure>
@@ -101,9 +107,15 @@ const faqs = [
 
   <div class="v2-assurance">
     <div class="v2-container v2-assurance-row">
-      <span><Icon name="pin" size={15} /> Darlington, Teesside &amp; 18-mile area</span>
-      <span><Icon name="shield" size={15} /> Fully insured</span>
-      <span><Icon name="message" size={15} /> Deal directly with John</span>
+      <span>
+        <Icon name="pin" size={15} /> Darlington, Teesside &amp; 18-mile area
+      </span>
+      <span>
+        <Icon name="shield" size={15} /> Fully insured
+      </span>
+      <span>
+        <Icon name="message" size={15} /> Deal directly with John
+      </span>
     </div>
   </div>
 
@@ -148,11 +160,7 @@ const faqs = [
               </details>
             </div>
             <a
-              class:list={[
-                'v2-btn',
-                featured ? 'v2-btn--dark' : 'v2-btn--outline',
-                'v2-btn--full',
-              ]}
+              class:list={['v2-btn', featured ? 'v2-btn--dark' : 'v2-btn--outline', 'v2-btn--full']}
               href={`/booking/?service=${service.id}`}
             >
               Enquire about {service.name}
@@ -163,7 +171,9 @@ const faqs = [
 
       <div id="maintenance-plans" class="v2-specialist-strip" style="margin-top: 24px;">
         <div style="max-width: 62ch;">
-          <h3>{maintenance.name} ({maintenance.price.display})</h3>
+          <h3>
+            {maintenance.name} ({maintenance.price.display})
+          </h3>
           <p style="margin-top: 4px; font-size: 14px; color: var(--ink-2);">
             {maintenance.summary} Start with a Full Valet, then agree return visits based on an
             Essential Clean.
@@ -200,7 +210,10 @@ const faqs = [
             <a class="v2-btn v2-btn--dark v2-btn--sm" href="/booking/?service=interior-deep-clean">
               Ask about an interior clean
             </a>
-            <a class="v2-btn v2-btn--outline v2-btn--sm" href="/gallery/?filter=interiors#finished-work">
+            <a
+              class="v2-btn v2-btn--outline v2-btn--sm"
+              href="/gallery/?filter=interiors#finished-work"
+            >
               More interior work
             </a>
           </div>
@@ -220,15 +233,22 @@ const faqs = [
         <div>
           <h2 id="valeting-reviews-title">Reviews from valeting customers</h2>
         </div>
-        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/reviews/">Read all reviews</a>
+        <a class="v2-btn v2-btn--outline v2-btn--sm" href="/reviews/">
+          Read all reviews
+        </a>
       </div>
 
-      <div class="v2-reviews-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));">
+      <div
+        class="v2-reviews-grid"
+        style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));"
+      >
         {valetingReviews.map((review) => (
           <article class="v2-review-card" data-review-id={review.id}>
             <div>
               <div class="v2-review-head">
-                <span class="v2-review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="v2-review-stars" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </span>
                 <span class="v2-review-source v2-review-source--cleanme">{review.source}</span>
               </div>
               <p class="v2-review-topic">{review.topic}</p>
@@ -254,7 +274,9 @@ const faqs = [
           <details class="v2-faq-item">
             <summary>
               <span>{q}</span>
-              <span class="v2-faq-plus" aria-hidden="true">+</span>
+              <span class="v2-faq-plus" aria-hidden="true">
+                +
+              </span>
             </summary>
             <div class="v2-faq-body">{a}</div>
           </details>
@@ -276,7 +298,9 @@ const faqs = [
         <div class="v2-cta-actions">
           <a class="pp-cta-pill" href="/booking/?service=full-valet">
             <span>Get a quote</span>
-            <span class="pp-cta-disc" aria-hidden="true"><Icon name="arrow" size={13} /></span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="arrow" size={13} />
+            </span>
           </a>
           <a class="v2-btn v2-btn--dark-outline" href={business.phoneHref}>
             <Icon name="phone" size={15} />

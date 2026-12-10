@@ -55,7 +55,6 @@ const faqs = [
   description={`Mobile valeting, paint correction and ceramic coating within ${business.coverageRadiusMiles} miles of Darlington. Further afield? Get in touch to discuss your location and service.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(locationSchema)} />
-
   <section class="v2-inner-hero" aria-labelledby="coverage-title">
     <div class="v2-container v2-hero-grid">
       <div>
@@ -65,23 +64,22 @@ const faqs = [
           <span>Areas we cover</span>
         </nav>
 
-        <span class="v2-eyebrow">Darlington &amp; Teesside</span>
-        <h1 id="coverage-title" style="margin-top: 6px;">
-          Based in Darlington. We come to you.
-        </h1>
+        <h1 id="coverage-title">Based in Darlington. We come to you.</h1>
 
-        <p style="margin-top: 12px; font-size: 16px; color: var(--ink-2); max-width: 52ch;">
+        <p style="margin-top: 14px; font-size: 16.5px; max-width: 52ch;">
           {business.coverageSummary}
         </p>
-        <p style="margin-top: 8px; font-size: 14px; color: var(--muted); max-width: 52ch;">
-          At home or at work, we bring our own water, power and professional equipment. Send your
+        <p style="margin-top: 10px; font-size: 14.5px; max-width: 52ch;">
+          At home or at work, we bring our own purified water, power and equipment. Send your
           postcode so we can confirm the location before agreeing a visit.
         </p>
 
         <div class="v2-hero-actions">
-          <a class="v2-btn v2-btn--primary" href="/booking/#postcode">
-            Enquire with your postcode
-            <Icon name="pin" size={15} />
+          <a class="pp-cta-pill" href="/booking/#postcode">
+            <span>Enquire with your postcode</span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="pin" size={13} />
+            </span>
           </a>
           <a
             class="v2-btn v2-btn--whatsapp"
@@ -96,7 +94,7 @@ const faqs = [
       </div>
 
       <div class="v2-photo-stack v2-photo-stack--2col">
-        <figure class="v2-media-card" data-tilt>
+        <figure class="v2-media-card">
           <img
             src="/media/middlesbrough-transporter-960.webp"
             srcset="/media/middlesbrough-transporter-480.webp 480w, /media/middlesbrough-transporter-960.webp 960w"
@@ -109,7 +107,7 @@ const faqs = [
           />
           <figcaption>Middlesbrough</figcaption>
         </figure>
-        <figure class="v2-media-card" data-tilt>
+        <figure class="v2-media-card">
           <img
             src="/media/stockton-infinity-bridge-960.webp"
             srcset="/media/stockton-infinity-bridge-480.webp 480w, /media/stockton-infinity-bridge-960.webp 960w"
@@ -130,9 +128,8 @@ const faqs = [
     <div class="v2-container">
       <div class="v2-detail-split">
         <div>
-          <span class="v2-eyebrow">Local, Mobile Care</span>
-          <h2 id="nearby-title" style="margin-top: 4px;">Darlington and Teesside</h2>
-          <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
+          <h2 id="nearby-title">Darlington and Teesside</h2>
+          <p style="margin-top: 10px; font-size: 15.5px; color: var(--ink-2);">
             From Darlington east towards Teesside. Town names are a guide, not a guarantee that
             every address is within the {business.coverageRadiusMiles}-mile area.
           </p>
@@ -143,7 +140,7 @@ const faqs = [
               target="_blank"
               rel="noopener noreferrer"
             >
-              View our coverage map →
+              View Google coverage map
               <span class="sr-only"> (opens in a new tab)</span>
             </a>
             <a
@@ -167,16 +164,16 @@ const faqs = [
               </li>
             ))}
           </ul>
-          <p style="margin-top: 10px; font-size: 12px; color: var(--muted);">
+          <p style="margin-top: 12px; font-size: 12.5px; color: var(--muted);">
             We confirm travel availability for your postcode and the service you need. Being within
-            the advertised area does not confirm an appointment.
+            the advertised area does not automatically confirm an appointment.
           </p>
         </div>
       </div>
 
       <PostcodeChecker />
 
-      <div style="margin-top: 28px;">
+      <div style="margin-top: 32px;">
         <GoogleAreaMap />
       </div>
     </div>
@@ -185,9 +182,8 @@ const faqs = [
   <section class="v2-section" aria-labelledby="travel-title">
     <div class="v2-container v2-detail-split">
       <div>
-        <span class="v2-eyebrow">Further Afield</span>
-        <h2 id="travel-title" style="margin-top: 4px;">Outside the area? Get in touch.</h2>
-        <p style="margin-top: 10px; font-size: 15px; color: var(--ink-2);">
+        <h2 id="travel-title">Outside the area? Get in touch.</h2>
+        <p style="margin-top: 10px; font-size: 15.5px; color: var(--ink-2);">
           Send your postcode, vehicle details and the service you have in mind. We’ll discuss
           whether a visit is practical and agree the work and quote before booking.
         </p>
@@ -204,10 +200,10 @@ const faqs = [
       </div>
 
       <div class="v2-process-card">
-        <h3>A few details help</h3>
-        <ol style="margin: 12px 0 0; padding-left: 18px; display: grid; gap: 10px; font-size: 14px;">
+        <h3>Three details help us check quickly</h3>
+        <ol style="margin: 12px 0 0; padding-left: 18px; display: grid; gap: 10px; font-size: 14.5px; color: var(--ink-2);">
           <li>
-            <strong>Your postcode:</strong> Where the vehicle will be at the time of the visit.
+            <strong>Your postcode:</strong> Where the vehicle will be parked during the visit.
           </li>
           <li>
             <strong>Your car and the care it needs:</strong> Make, model and what you would like to
@@ -227,7 +223,6 @@ const faqs = [
   <section class="v2-section v2-section--tint" aria-labelledby="coverage-faq-title">
     <div class="v2-container">
       <div class="v2-section-head">
-        <span class="v2-eyebrow">FAQ</span>
         <h2 id="coverage-faq-title">Coverage questions</h2>
       </div>
       <div class="v2-faq-list">
@@ -235,7 +230,9 @@ const faqs = [
           <details class="v2-faq-item">
             <summary>
               <span>{q}</span>
-              <span class="v2-faq-plus" aria-hidden="true">+</span>
+              <span class="v2-faq-plus" aria-hidden="true">
+                +
+              </span>
             </summary>
             <div class="v2-faq-body">{a}</div>
           </details>
@@ -244,13 +241,13 @@ const faqs = [
 
       <div class="v2-panel-actions" style="margin-top: 24px;">
         <a class="v2-btn v2-btn--outline v2-btn--sm" href="/valeting/">
-          Valeting &amp; interior cleaning →
+          Valeting &amp; interior cleaning
         </a>
         <a class="v2-btn v2-btn--outline v2-btn--sm" href="/paint-correction/">
-          Paint enhancement &amp; correction →
+          Paint enhancement &amp; correction
         </a>
         <a class="v2-btn v2-btn--outline v2-btn--sm" href="/ceramic-coating/">
-          Ceramic coating →
+          Ceramic coating
         </a>
       </div>
     </div>
@@ -260,15 +257,20 @@ const faqs = [
     <div class="v2-container">
       <div class="v2-cta-banner">
         <div>
-          <h2>Check your postcode with us</h2>
+          <h2>Check your postcode with John</h2>
           <p>
             Send your postcode and tell us about your car. We’ll confirm whether we can visit and
             help you choose the right service.
           </p>
         </div>
         <div class="v2-cta-actions">
-          <a class="v2-btn v2-btn--primary" href="/booking/#postcode">Get a quote</a>
-          <a class="v2-btn v2-btn--outline" href={business.phoneHref} style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">
+          <a class="pp-cta-pill" href="/booking/#postcode">
+            <span>Get a quote</span>
+            <span class="pp-cta-disc" aria-hidden="true">
+              <Icon name="arrow" size={13} />
+            </span>
+          </a>
+          <a class="v2-btn v2-btn--dark-outline" href={business.phoneHref}>
             <Icon name="phone" size={15} />
             Call {business.phone}
           </a>
