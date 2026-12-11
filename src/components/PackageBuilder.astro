@@ -121,7 +121,7 @@ const addons = [
 ];
 
 const defaultService = serviceOptions[0];
-const defaultSize = vehicleSizes[1];
+const defaultSize = vehicleSizes[0];
 const formatPrice = (
   price: (typeof data.services)[number]['price'],
   sizeId: (typeof vehicleSizes)[number]['id'],
@@ -507,8 +507,8 @@ const defaultPrice = formatPrice(defaultService.price, defaultSize.id);
             </span>
           </div>
           <p class="v2-price-note" id="builder-price-note">
-            Starting price for a medium vehicle. We confirm the final price after checking its
-            condition.
+            Starting price for a {defaultSize.label.toLowerCase()} vehicle. We confirm the final
+            price after checking its condition.
           </p>
           <p class="v2-deposit-note" id="builder-deposit-note" hidden>
             20% booking deposit applies for 3-year Ceramic Coating
@@ -590,6 +590,7 @@ const defaultPrice = formatPrice(defaultService.price, defaultSize.id);
   is:inline
   define:vars={{
     vehicleSizes,
+    defaultSize,
     serviceOptions,
     addons,
     whatsappBase: business.whatsapp,
@@ -599,7 +600,7 @@ const defaultPrice = formatPrice(defaultService.price, defaultSize.id);
     let isModified = false;
 
     const state = {
-      sizeId: 'medium',
+      sizeId: defaultSize.id,
       serviceId: 'full-valet',
       serviceGroup: 'clean',
       addonIds: new Set(),
@@ -767,7 +768,7 @@ const defaultPrice = formatPrice(defaultService.price, defaultSize.id);
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>';
 
     function render(flashPrice = true) {
-      const size = vehicleSizes.find((s) => s.id === state.sizeId) || vehicleSizes[1];
+      const size = vehicleSizes.find((s) => s.id === state.sizeId) || defaultSize;
       const service = serviceOptions.find((s) => s.id === state.serviceId) || serviceOptions[0];
 
       sizeBtns.forEach((btn) => {
@@ -1034,7 +1035,7 @@ const defaultPrice = formatPrice(defaultService.price, defaultSize.id);
 
     sizeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.sizeId = btn.dataset.builderSize || 'medium';
+        state.sizeId = btn.dataset.builderSize || defaultSize.id;
         isModified = true;
         render(true);
         if (window.innerWidth >= 980) {
@@ -1135,7 +1136,7 @@ const defaultPrice = formatPrice(defaultService.price, defaultSize.id);
 
     elReset?.addEventListener('click', () => {
       isModified = false;
-      state.sizeId = 'medium';
+      state.sizeId = defaultSize.id;
       state.serviceId = 'full-valet';
       state.addonIds.clear();
       state.car = '';
