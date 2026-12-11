@@ -15,6 +15,7 @@ const vehicleSizes = [
 const serviceOptions = [
   {
     id: 'full-valet',
+    group: 'clean',
     name: byId('full-valet').name,
     shortDesc: 'Deep interior shampoo, steam clean & exterior gloss sealant',
     base: byId('full-valet').price.amount!,
@@ -28,6 +29,7 @@ const serviceOptions = [
   },
   {
     id: 'essential-clean',
+    group: 'clean',
     name: byId('essential-clean').name,
     shortDesc: 'Regular hand wash, wheels, cabin vacuum & spray sealant',
     base: byId('essential-clean').price.amount!,
@@ -41,6 +43,7 @@ const serviceOptions = [
   },
   {
     id: 'interior-deep-clean',
+    group: 'clean',
     name: byId('interior-deep-clean').name,
     shortDesc: 'Seats, carpets, plastics & boot shampoo, steam & wet-vac reset',
     base: byId('interior-deep-clean').price.amount!,
@@ -54,6 +57,7 @@ const serviceOptions = [
   },
   {
     id: 'paint-enhancement',
+    group: 'paint',
     name: byId('paint-enhancement').name,
     shortDesc: 'Single-stage machine polish for light marks & restored gloss',
     base: byId('paint-enhancement').price.amount!,
@@ -67,6 +71,7 @@ const serviceOptions = [
   },
   {
     id: 'paint-correction',
+    group: 'paint',
     name: byId('paint-correction').name,
     shortDesc: 'More intensive machine polishing for noticeable swirls & dullness',
     base: byId('paint-correction').price.amount!,
@@ -80,6 +85,7 @@ const serviceOptions = [
   },
   {
     id: 'ceramic-coating',
+    group: 'paint',
     name: byId('ceramic-coating').name,
     shortDesc: 'Autosmart Matrix Blue — includes single-stage polish, glass & wheels',
     base: byId('ceramic-coating').price.amount!,
@@ -346,10 +352,39 @@ const defaultSize = vehicleSizes[1];
         </div>
 
         <!-- Step 2: Core Service -->
-        <div class="v2-step-block" data-step="2">
+        <div
+          class="v2-step-block"
+          id="builder-step-2"
+          data-step="2"
+          data-active-service-group="clean"
+        >
           <div class="v2-step-title">
             <span class="v2-step-num">2</span>
             <h3>Choose your treatment</h3>
+          </div>
+          <div class="pp-service-tabs" role="tablist" aria-label="Treatment categories">
+            <button
+              type="button"
+              class="pp-service-tab"
+              role="tab"
+              id="builder-cat-clean"
+              data-service-tab="clean"
+              aria-selected="true"
+              data-has-selection="true"
+            >
+              <span>Valeting &amp; Interior</span>
+            </button>
+            <button
+              type="button"
+              class="pp-service-tab"
+              role="tab"
+              id="builder-cat-paint"
+              data-service-tab="paint"
+              aria-selected="false"
+              data-has-selection="false"
+            >
+              <span>Paint &amp; Ceramic</span>
+            </button>
           </div>
           <div class="v2-service-grid" role="group" aria-label="Primary detailing service">
             {serviceOptions.map((srv) => (
@@ -357,6 +392,7 @@ const defaultSize = vehicleSizes[1];
                 type="button"
                 class="v2-service-card"
                 data-builder-service={srv.id}
+                data-service-group={srv.group}
                 aria-pressed={srv.id === defaultService.id ? 'true' : 'false'}
               >
                 <div style="width: 100%;">
@@ -570,6 +606,7 @@ const defaultSize = vehicleSizes[1];
     const state = {
       sizeId: 'medium',
       serviceId: 'full-valet',
+      serviceGroup: 'clean',
       addonIds: new Set(),
       car: '',
       postcode: '',
@@ -718,6 +755,8 @@ const defaultSize = vehicleSizes[1];
     const elCar = document.getElementById('builder-car');
     const elPostcode = document.getElementById('builder-postcode');
     const elWizardWindow = document.getElementById('estimator-window');
+    const elStep2Block = document.querySelector('.v2-step-block[data-step="2"]');
+    const serviceTabBtns = Array.from(document.querySelectorAll('[data-service-tab]'));
     const elLiveSize = document.getElementById('wizard-live-size');
     const elLiveService = document.getElementById('wizard-live-service');
     const elLiveExtras = document.getElementById('wizard-live-extras');
@@ -742,6 +781,11 @@ const defaultSize = vehicleSizes[1];
 
       serviceBtns.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.builderService === state.serviceId));
+      });
+
+      const selectedGroup = service.group || 'clean';
+      serviceTabBtns.forEach((btn) => {
+        btn.dataset.hasSelection = String(btn.dataset.serviceTab === selectedGroup);
       });
 
       let addonTotal = 0;
@@ -950,6 +994,23 @@ const defaultSize = vehicleSizes[1];
       }
     }
 
+    function setServiceGroup(group) {
+      const normalized = group === 'paint' ? 'paint' : 'clean';
+      state.serviceGroup = normalized;
+      if (elStep2Block) {
+        elStep2Block.dataset.activeServiceGroup = normalized;
+      }
+      serviceTabBtns.forEach((btn) => {
+        btn.setAttribute('aria-selected', String(btn.dataset.serviceTab === normalized));
+      });
+    }
+
+    serviceTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setServiceGroup(btn.dataset.serviceTab);
+      });
+    });
+
     wizardNextBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         setWizardStep(Number(btn.dataset.wizardNext), true);
@@ -982,6 +1043,8 @@ const defaultSize = vehicleSizes[1];
     serviceBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.serviceId = btn.dataset.builderService || 'full-valet';
+        const matchedSrv = serviceOptions.find((s) => s.id === state.serviceId);
+        if (matchedSrv?.group) setServiceGroup(matchedSrv.group);
         isModified = true;
         render(true);
         if (window.innerWidth >= 980) {
@@ -1084,13 +1147,16 @@ const defaultSize = vehicleSizes[1];
       ['service', 'size', 'addons'].forEach((k) => url.searchParams.delete(k));
       history.replaceState({}, '', url);
       render(true);
+      setServiceGroup('clean');
       state.maxVisitedStep = 1;
       setWizardStep(1, false);
     });
 
     window.selectBuilderService = (serviceId) => {
-      if (serviceOptions.some((s) => s.id === serviceId)) {
+      const matchedSrv = serviceOptions.find((s) => s.id === serviceId);
+      if (matchedSrv) {
         state.serviceId = serviceId;
+        if (matchedSrv.group) setServiceGroup(matchedSrv.group);
         isModified = true;
         render(true);
       }
@@ -1109,6 +1175,8 @@ const defaultSize = vehicleSizes[1];
     const urlService = params.get('service');
     if (urlService && serviceOptions.some((s) => s.id === urlService)) {
       state.serviceId = urlService;
+      const urlSrvObj = serviceOptions.find((s) => s.id === urlService);
+      if (urlSrvObj?.group) setServiceGroup(urlSrvObj.group);
       isModified = true;
     }
     const urlAddons = params.get('addons');
@@ -1122,6 +1190,7 @@ const defaultSize = vehicleSizes[1];
     }
 
     render(false);
+    setServiceGroup(state.serviceGroup);
     setWizardStep(urlSize && !urlService ? 2 : 1, false);
   })();
 </script>
