@@ -2,15 +2,9 @@
 import Icon from './Icon.astro';
 import data from '../../content/services.json';
 import { business } from '../data/business';
+import { vehicleSizes } from '../data/vehicle-sizes';
 
 const byId = (id: string) => data.services.find((s) => s.id === id)!;
-
-const vehicleSizes = [
-  { id: 'small', label: 'Small', examples: 'Corsa, Fiesta, Mini, Polo' },
-  { id: 'medium', label: 'Medium', examples: 'Astra, Golf, Focus, 3 Series' },
-  { id: 'large', label: 'Large / SUV', examples: 'Insignia, Qashqai, X5, Range Rover' },
-  { id: 'xl', label: '7-Seater / Van', examples: 'Zafira, Discovery, Transporter, MPV' },
-];
 
 const serviceOptions = [
   {
@@ -18,9 +12,7 @@ const serviceOptions = [
     group: 'clean',
     name: byId('full-valet').name,
     shortDesc: 'Deep interior shampoo, steam clean & exterior gloss sealant',
-    base: byId('full-valet').price.amount!,
-    qualifier: byId('full-valet').price.qualifier,
-    display: byId('full-valet').price.display,
+    price: byId('full-valet').price,
     duration: 'Approx. 3–4 hours',
     badge: 'Most popular',
     depositNote: '',
@@ -32,9 +24,7 @@ const serviceOptions = [
     group: 'clean',
     name: byId('essential-clean').name,
     shortDesc: 'Regular hand wash, wheels, cabin vacuum & spray sealant',
-    base: byId('essential-clean').price.amount!,
-    qualifier: byId('essential-clean').price.qualifier,
-    display: byId('essential-clean').price.display,
+    price: byId('essential-clean').price,
     duration: byId('essential-clean').duration || 'Approx. 2 hours',
     badge: 'Regular upkeep',
     depositNote: '',
@@ -46,9 +36,7 @@ const serviceOptions = [
     group: 'clean',
     name: byId('interior-deep-clean').name,
     shortDesc: 'Seats, carpets, plastics & boot shampoo, steam & wet-vac reset',
-    base: byId('interior-deep-clean').price.amount!,
-    qualifier: byId('interior-deep-clean').price.qualifier,
-    display: byId('interior-deep-clean').price.display,
+    price: byId('interior-deep-clean').price,
     duration: byId('interior-deep-clean').duration || 'Approx. 2–3 hours',
     badge: '',
     depositNote: '',
@@ -56,13 +44,23 @@ const serviceOptions = [
     hours: [2, 3],
   },
   {
+    id: 'paint-decontamination',
+    group: 'paint',
+    name: byId('paint-decontamination').name,
+    shortDesc: 'Tar and iron fallout removal with clay-bar treatment where needed',
+    price: byId('paint-decontamination').price,
+    duration: 'Time confirmed with quote',
+    badge: '',
+    depositNote: '',
+    includes: byId('paint-decontamination').includes,
+    hours: null,
+  },
+  {
     id: 'paint-enhancement',
     group: 'paint',
     name: byId('paint-enhancement').name,
     shortDesc: 'Single-stage machine polish for light marks & restored gloss',
-    base: byId('paint-enhancement').price.amount!,
-    qualifier: byId('paint-enhancement').price.qualifier,
-    display: byId('paint-enhancement').price.display,
+    price: byId('paint-enhancement').price,
     duration: byId('paint-enhancement').duration || 'Approx. 3–4 hours',
     badge: '',
     depositNote: '',
@@ -74,9 +72,7 @@ const serviceOptions = [
     group: 'paint',
     name: byId('paint-correction').name,
     shortDesc: 'More intensive machine polishing for noticeable swirls & dullness',
-    base: byId('paint-correction').price.amount!,
-    qualifier: byId('paint-correction').price.qualifier,
-    display: byId('paint-correction').price.display,
+    price: byId('paint-correction').price,
     duration: byId('paint-correction').duration || 'Approx. 5 hours',
     badge: '',
     depositNote: '',
@@ -88,9 +84,7 @@ const serviceOptions = [
     group: 'paint',
     name: byId('ceramic-coating').name,
     shortDesc: 'Autosmart Matrix Blue — includes single-stage polish, glass & wheels',
-    base: byId('ceramic-coating').price.amount!,
-    qualifier: byId('ceramic-coating').price.qualifier,
-    display: byId('ceramic-coating').price.display,
+    price: byId('ceramic-coating').price,
     duration: byId('ceramic-coating').duration || 'Approx. one full day',
     badge: '3-year protection',
     depositNote: '20% booking deposit applies',
@@ -103,10 +97,8 @@ const addons = [
   {
     id: 'headlight-restoration',
     name: 'Headlight Restoration',
-    detail: 'Wet sand, 2-stage polish & 3-year ceramic coating',
-    price: byId('headlight-restoration').price.amount!,
-    qualifier: byId('headlight-restoration').price.qualifier,
-    display: `+£${byId('headlight-restoration').price.amount}`,
+    detail: 'Both headlights: wet sand, 2-stage polish & 3-year ceramic coating',
+    price: byId('headlight-restoration').price,
     extraHours: 1,
     includedIn: [] as string[],
   },
@@ -114,19 +106,15 @@ const addons = [
     id: 'paint-decontamination',
     name: 'Paint Decontamination',
     detail: 'Tar, iron fallout & clay-bar treatment',
-    price: byId('paint-decontamination').price.amount!,
-    qualifier: byId('paint-decontamination').price.qualifier,
-    display: `+From £${byId('paint-decontamination').price.amount}`,
+    price: byId('paint-decontamination').price,
     extraHours: 1,
-    includedIn: ['ceramic-coating', 'paint-correction', 'paint-enhancement'],
+    includedIn: ['paint-decontamination', 'ceramic-coating', 'paint-correction', 'paint-enhancement'],
   },
   {
     id: 'interior-deep-clean-addon',
     name: 'Interior Deep Clean',
     detail: 'Seat & carpet shampoo, wet-vac extraction & steam clean',
-    price: byId('interior-deep-clean').price.amount!,
-    qualifier: byId('interior-deep-clean').price.qualifier,
-    display: `+From £${byId('interior-deep-clean').price.amount}`,
+    price: byId('interior-deep-clean').price,
     extraHours: 2,
     includedIn: ['full-valet', 'interior-deep-clean'],
   },
@@ -134,6 +122,12 @@ const addons = [
 
 const defaultService = serviceOptions[0];
 const defaultSize = vehicleSizes[1];
+const formatPrice = (
+  price: (typeof data.services)[number]['price'],
+  sizeId: (typeof vehicleSizes)[number]['id'],
+) =>
+  `${price.qualifier === 'from' ? 'From ' : ''}£${price.bySize?.[sizeId] ?? price.amount}`;
+const defaultPrice = formatPrice(defaultService.price, defaultSize.id);
 ---
 
 <section class="v2-section v2-section--tint" id="estimator" aria-labelledby="estimator-title">
@@ -142,8 +136,8 @@ const defaultSize = vehicleSizes[1];
       <div>
         <h2 id="estimator-title">Build a clear price guide for your car</h2>
         <p class="v2-lead">
-          Select your vehicle size and package to see our published starting or fixed prices, then
-          send your quote summary straight to WhatsApp or call John directly.
+          Select your vehicle size and package to see your starting price, then send your quote
+          summary straight to WhatsApp or call us directly.
         </p>
       </div>
     </div>
@@ -161,7 +155,7 @@ const defaultSize = vehicleSizes[1];
             <span class="pp-wizard-live-extras" id="wizard-live-extras" hidden></span>
           </div>
           <span class="pp-wizard-live-price" id="wizard-live-price">
-            {defaultService.display}
+            {defaultPrice}
           </span>
         </div>
         <nav class="pp-wizard-stepper" aria-label="Quote builder steps">
@@ -405,7 +399,7 @@ const defaultSize = vehicleSizes[1];
                   </p>
                 </div>
                 <div class="v2-service-meta">
-                  <span>{srv.display}</span>
+                  <span data-service-price>{formatPrice(srv.price, defaultSize.id)}</span>
                   <span>{srv.duration}</span>
                 </div>
               </button>
@@ -454,7 +448,7 @@ const defaultSize = vehicleSizes[1];
                     class:list={['v2-addon-price', { 'v2-addon-price--included': isIncluded }]}
                     data-addon-badge
                   >
-                    {isIncluded ? 'Included' : addon.display}
+                    {isIncluded ? 'Included' : `+${formatPrice(addon.price, defaultSize.id)}`}
                   </span>
                 </button>
               );
@@ -506,15 +500,15 @@ const defaultSize = vehicleSizes[1];
         <div class="v2-price-box">
           <div class="v2-price-row">
             <span class="v2-price-amount" id="builder-price-range">
-              {defaultService.display}
+              {defaultPrice}
             </span>
             <span class="v2-price-duration" id="builder-duration">
               {defaultService.duration}
             </span>
           </div>
           <p class="v2-price-note" id="builder-price-note">
-            Starting price. Vehicle size and condition may affect the final quote, always agreed
-            upfront.
+            Starting price for a medium vehicle. We confirm the final price after checking its
+            condition.
           </p>
           <p class="v2-deposit-note" id="builder-deposit-note" hidden>
             20% booking deposit applies for 3-year Ceramic Coating
@@ -562,7 +556,7 @@ const defaultSize = vehicleSizes[1];
             Check availability on WhatsApp
           </a>
           <a class="pp-cta-pill v2-btn--full" href={business.phoneHref}>
-            <span>Call John: {business.phone}</span>
+            <span>Call {business.phone}</span>
             <span class="pp-cta-disc" aria-hidden="true">
               <Icon name="phone" size={13} />
             </span>
@@ -570,9 +564,9 @@ const defaultSize = vehicleSizes[1];
           <a
             id="builder-booking-link"
             class="v2-btn v2-btn--outline v2-btn--full"
-            href={`/booking/?service=${defaultService.id}`}
+            href={`/booking/?service=${defaultService.id}&size=${defaultSize.id}`}
           >
-            No WhatsApp? Message John by email
+            No WhatsApp? Send us an email
           </a>
         </div>
         <p class="pp-summary-helper">Your package details carry over automatically.</p>
@@ -782,6 +776,12 @@ const defaultSize = vehicleSizes[1];
 
       serviceBtns.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.builderService === state.serviceId));
+        const option = serviceOptions.find((item) => item.id === btn.dataset.builderService);
+        const label = btn.querySelector('[data-service-price]');
+        if (option && label) {
+          const amount = option.price.bySize?.[size.id] ?? option.price.amount;
+          label.textContent = option.price.qualifier === 'from' ? `From £${amount}` : `£${amount}`;
+        }
       });
 
       const selectedGroup = service.group || 'clean';
@@ -814,21 +814,23 @@ const defaultSize = vehicleSizes[1];
           btn.disabled = false;
           btn.dataset.included = 'false';
           const active = state.addonIds.has(id);
+          const amount = addon.price.bySize?.[size.id] ?? addon.price.amount;
+          const isFrom = addon.price.qualifier === 'from';
           btn.setAttribute('aria-pressed', String(active));
           if (badge) {
-            badge.textContent = addon.display;
+            badge.textContent = isFrom ? `+From £${amount}` : `+£${amount}`;
             badge.classList.remove('v2-addon-price--included');
           }
           if (active) {
-            addonTotal += addon.price;
-            if (addon.qualifier === 'from') hasFromAddon = true;
+            addonTotal += amount;
+            if (isFrom) hasFromAddon = true;
             selectedAddonNames.push(addon.name);
           }
         }
       });
 
-      const totalAmount = service.base + addonTotal;
-      const isFromPrice = service.qualifier === 'from' || hasFromAddon;
+      const totalAmount = (service.price.bySize?.[size.id] ?? service.price.amount) + addonTotal;
+      const isFromPrice = service.price.qualifier === 'from' || hasFromAddon;
       const priceText = isFromPrice ? `From £${totalAmount}` : `£${totalAmount}`;
 
       let extraHours = 0;
@@ -870,7 +872,7 @@ const defaultSize = vehicleSizes[1];
 
       if (elPriceNote) {
         elPriceNote.textContent = isFromPrice
-          ? `Published starting price. Vehicle size (${size.label}) and condition may affect the final quote, always agreed upfront.`
+          ? `Starting price for your selected size (${size.label}). We confirm the final price after checking the vehicle’s condition.`
           : `Published package price, confirmed upfront after checking your vehicle details.`;
       }
 
@@ -922,8 +924,8 @@ const defaultSize = vehicleSizes[1];
       if (elBookingLink) {
         const bookingParams = new URLSearchParams();
         bookingParams.set('service', service.id);
+        bookingParams.set('size', size.id);
         if (isModified) {
-          bookingParams.set('size', size.label);
           if (selectedAddonNames.length) bookingParams.set('extras', selectedAddonNames.join(', '));
           if (state.car.trim()) bookingParams.set('car', state.car.trim());
           if (state.postcode.trim())

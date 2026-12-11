@@ -153,7 +153,7 @@ const resultId = compact ? 'home-postcode-result' : 'area-postcode-result';
 
         if (coreDistricts[district]) {
           result.classList.add('v2-postcode-result--ok');
-          result.textContent = `✓ ${district} (${coreDistricts[district]}) is within our usual 18-mile Darlington service area (call ${phoneDisplay} or message to confirm your address). `;
+          result.textContent = `${district} (${coreDistricts[district]}) is usually covered. Call ${phoneDisplay} or message us to confirm your address. `;
           msgLink.textContent = 'Confirm on WhatsApp';
           result.appendChild(msgLink);
         } else if (edgeDistricts.includes(district)) {

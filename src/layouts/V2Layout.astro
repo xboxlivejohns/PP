@@ -43,7 +43,7 @@ const companyLinks = [
   { href: '/gallery/', label: 'Customer car gallery' },
   { href: '/reviews/', label: `Customer reviews (${totalReviews})` },
   { href: '/areas-covered/', label: 'Darlington & Teesside coverage' },
-  { href: '/about/', label: 'Meet John, your detailer' },
+  { href: '/about/', label: 'Meet your detailer' },
   { href: '/booking/', label: 'Request a quote' },
 ];
 
@@ -108,9 +108,9 @@ const schema = {
     <div class="pp-topbar">
       <div class="v2-container pp-topbar-inner">
         <p class="pp-topbar-help">
-          <span class="pp-topbar-short">Call John:</span>
+          <span class="pp-topbar-short">Call:</span>
           <span class="pp-topbar-long">
-            Need help choosing the right clean or detail? Call John on
+            Need help choosing the right clean or detail? Call
           </span>
           <a href={business.phoneHref}>{business.phone}</a>
           <span class="pp-topbar-short pp-rating-sep" aria-hidden="true"></span>
@@ -178,7 +178,7 @@ const schema = {
               </a>
             ))}
             <a href="/about/" aria-current={isNavCurrent('/about/') ? 'page' : undefined}>
-              About John
+              Meet your detailer
             </a>
             <div class="v2-mobile-drawer-actions">
               <a class="v2-btn v2-btn--outline v2-btn--full" href={business.phoneHref}>
@@ -240,7 +240,7 @@ const schema = {
           </div>
 
           <div>
-            <h2>Speak with John</h2>
+            <h2>Contact us</h2>
             <div class="v2-footer-contact">
               <a class="v2-footer-phone" href={business.phoneHref}>
                 {business.phone}

@@ -1,6 +1,10 @@
 ---
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
+import servicesData from '../../content/services.json';
+
+const priceDisplay = (id: string) =>
+  servicesData.services.find((service) => service.id === id)!.price.display.toLowerCase();
 
 const levels = [
   {
@@ -9,7 +13,7 @@ const levels = [
     title: 'Light wash haze & fine spider-webbing',
     summary: 'Paintwork looks slightly cloudy or dull rather than sharp in direct sun.',
     outcome:
-      'Recommended: Paint Enhancement (Single-Stage, £170) to restore depth and crisp gloss.',
+      `Paint Enhancement (${priceDisplay('paint-enhancement')}) uses a single-stage polish to restore gloss.`,
     href: '/booking/?service=paint-enhancement',
     cta: 'Enquire about Enhancement',
   },
@@ -19,7 +23,7 @@ const levels = [
     title: 'Noticeable circular swirls from washes',
     summary: 'Visible cobwebbing and dullness across darker or older paintwork panels.',
     outcome:
-      'Recommended: Paint Correction (£200) to target deeper swirls where the clear coat allows.',
+      `Paint Correction (${priceDisplay('paint-correction')}) targets deeper swirls where the clear coat allows.`,
     href: '/booking/?service=paint-correction',
     cta: 'Enquire about Correction',
   },

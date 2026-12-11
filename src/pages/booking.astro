@@ -3,6 +3,7 @@ import V2Layout from '../layouts/V2Layout.astro';
 import Icon from '../components/Icon.astro';
 import data from '../../content/services.json';
 import { business } from '../data/business';
+import { vehicleSizes } from '../data/vehicle-sizes';
 ---
 
 <V2Layout
@@ -18,8 +19,8 @@ import { business } from '../data/business';
       </nav>
       <h1 id="booking-title">Get a quote for your car</h1>
       <p class="v2-lead" style="margin-top: 12px;">
-        Whether it is a regular £45 clean on your daily driver or a machine polish and ceramic
-        coating, give John a call, message on WhatsApp, or prepare an enquiry below.
+        Whether you want a regular clean from £45 or a machine polish and ceramic coating, give
+        us a call, message on WhatsApp, or prepare an enquiry below.
       </p>
     </div>
   </section>
@@ -28,7 +29,7 @@ import { business } from '../data/business';
     <div class="v2-container v2-booking-layout">
       <!-- Left column: Direct contact routes -->
       <div class="contact-options">
-        <h2>Speak with John directly</h2>
+        <h2>Get in touch</h2>
         <p style="margin-top: 8px; font-size: 15px; color: var(--ink-2);">
           Prefer a quick chat? Give us a call. Have a few photos of your paintwork or seats?
           WhatsApp is ideal for showing your car’s condition.
@@ -42,7 +43,7 @@ import { business } from '../data/business';
               </span>
               <span>
                 <strong>Call {business.phone}</strong>
-                <small>Direct mobile line to John</small>
+                <small>Speak directly with your detailer</small>
               </span>
             </span>
             <Icon name="diagonal" size={16} />
@@ -214,7 +215,11 @@ import { business } from '../data/business';
               <select id="service" name="service">
                 <option value="not-sure">I’d like some advice</option>
                 {data.services.map((s) => (
-                  <option value={s.id}>
+                  <option
+                    value={s.id}
+                    data-service-name={s.name}
+                    data-size-prices={s.price.bySize ? JSON.stringify(s.price.bySize) : undefined}
+                  >
                     {s.name} ({s.price.display})
                   </option>
                 ))}
@@ -302,8 +307,7 @@ import { business } from '../data/business';
                 </button>
               </div>
               <p style="margin-top: 8px; font-size: 12.5px; color: var(--muted);">
-                If your app doesn’t open, copy the message or call John directly on {business.phone}
-                .
+                If your app doesn’t open, copy the message or call us on {business.phone}.
               </p>
             </div>
           </form>
@@ -323,7 +327,7 @@ import { business } from '../data/business';
   </section>
 </V2Layout>
 
-<script is:inline define:vars={{ whatsappBase: business.whatsapp, emailAddress: business.email }}>
+<script is:inline define:vars={{ whatsappBase: business.whatsapp, emailAddress: business.email, vehicleSizes }}>
   (() => {
     const form = document.getElementById('quote-form');
     const builder = document.getElementById('quote-builder');
@@ -347,7 +351,11 @@ import { business } from '../data/business';
       service.value = requested;
     }
 
-    const urlSize = params.get('size');
+    const sizeParam = params.get('size');
+    const oldSizeIds = { 'Large / SUV': 'large', '7-Seater / Van': 'xl' };
+    let selectedSize = vehicleSizes.find(
+      (size) => size.id === sizeParam || size.label === sizeParam || size.id === oldSizeIds[sizeParam],
+    );
     const urlExtras = params.get('extras');
     const urlCar = params.get('car');
     const urlPostcode = params.get('postcode');
@@ -363,17 +371,33 @@ import { business } from '../data/business';
       const multiCb = form.querySelector('input[name="multicar"]');
       if (multiCb) multiCb.checked = true;
     }
-    if (detailsInput && !detailsInput.value && (urlSize || urlExtras)) {
+    if (detailsInput && !detailsInput.value && (selectedSize || urlExtras)) {
       const parts = [];
-      if (urlSize) parts.push(`Vehicle size: ${urlSize}`);
+      if (selectedSize) parts.push(`Vehicle size: ${selectedSize.label}`);
       if (urlExtras) parts.push(`Extras: ${urlExtras}`);
       detailsInput.value = parts.join(', ');
     }
-    if (banner && bannerTitle && bannerSummary && (urlSize || urlExtras || urlCar)) {
+    function selectedServiceText() {
+      const option = service?.selectedOptions[0];
+      const prices = option?.dataset.sizePrices;
+      if (selectedSize && prices) {
+        const amount = JSON.parse(prices)[selectedSize.id];
+        return `${option.dataset.serviceName} (from £${amount} before extras)`;
+      }
+      return option?.textContent.trim();
+    }
+
+    function updateBannerSummary() {
+      if (bannerSummary) {
+        bannerSummary.textContent = [selectedSize?.label, selectedServiceText(), urlExtras]
+          .filter(Boolean)
+          .join(' — ');
+      }
+    }
+
+    if (banner && bannerTitle && (selectedSize || urlExtras || urlCar)) {
       bannerTitle.textContent = 'Loaded from price builder';
-      bannerSummary.textContent = [urlSize, service?.selectedOptions[0]?.textContent, urlExtras]
-        .filter(Boolean)
-        .join(' — ');
+      updateBannerSummary();
       banner.hidden = false;
     }
 
@@ -381,6 +405,7 @@ import { business } from '../data/business';
     const result = document.getElementById('quote-result');
 
     clearBtn?.addEventListener('click', () => {
+      selectedSize = undefined;
       if (service) service.value = 'not-sure';
       if (vehicleInput) vehicleInput.value = '';
       if (postcodeInput) postcodeInput.value = '';
@@ -435,6 +460,7 @@ import { business } from '../data/business';
     });
 
     service?.addEventListener('change', () => {
+      if (banner && !banner.hidden) updateBannerSummary();
       const url = new URL(location.href);
       url.searchParams.set('service', service.value);
       history.replaceState({}, '', url);
@@ -450,7 +476,7 @@ import { business } from '../data/business';
       }
 
       const values = new FormData(form);
-      const serviceText = service.selectedOptions[0].textContent;
+      const serviceText = selectedServiceText();
       const detailsText = String(values.get('details') || '').trim();
       const extraNotes = [];
       const windowVal = String(values.get('arrivalWindow') || '').trim();

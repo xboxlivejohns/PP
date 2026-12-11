@@ -7,13 +7,17 @@ import BeforeAfterSlider from '../components/BeforeAfterSlider.astro';
 import ComparisonMatrix from '../components/ComparisonMatrix.astro';
 import { business } from '../data/business';
 import { customerReviews, reviewSources, totalReviews } from '../data/reviews';
+import servicesData from '../../content/services.json';
+
+const priceDisplay = (id: string) =>
+  servicesData.services.find((service) => service.id === id)!.price.display;
 
 const storefrontPackages = [
   {
     id: 'full-valet',
     title: 'Regular & Full Valeting',
-    price: 'From £45',
-    subPrice: 'Full Valet from £85',
+    price: priceDisplay('essential-clean'),
+    subPrice: `Full Valet ${priceDisplay('full-valet').toLowerCase()}`,
     image: 'vauxhall-finish',
     alt: 'Clean white Vauxhall Insignia with gleaming bodywork and alloy wheels on a driveway',
     summary:
@@ -24,7 +28,7 @@ const storefrontPackages = [
   {
     id: 'interior-deep-clean',
     title: 'Interior Deep Cleaning',
-    price: 'From £80',
+    price: priceDisplay('interior-deep-clean'),
     subPrice: 'Approx. 2–3 hours',
     image: 'honda-interior',
     alt: 'Spotless Honda Civic cabin with fresh seats, floor mats and dashboard',
@@ -36,20 +40,20 @@ const storefrontPackages = [
   {
     id: 'paint-enhancement',
     title: 'Machine Polishing',
-    price: '£170 – £200',
+    price: priceDisplay('paint-enhancement'),
     subPrice: 'Single or multi-stage',
     image: 'polishing',
     lowCrop: true,
     alt: 'Machine polisher restoring clarity and gloss on grey vehicle paintwork',
     summary:
-      'Deep decontamination followed by Paint Enhancement (£170) or Paint Correction (£200) to reduce swirl marks and restore deep gloss.',
+      `Deep decontamination followed by Paint Enhancement (${priceDisplay('paint-enhancement').toLowerCase()}) or Paint Correction (${priceDisplay('paint-correction').toLowerCase()}) to reduce swirl marks and restore gloss.`,
     href: '/paint-correction/',
     linkText: 'Details',
   },
   {
     id: 'ceramic-coating',
     title: '3-Year Ceramic Coating',
-    price: 'From £250',
+    price: priceDisplay('ceramic-coating'),
     subPrice: 'Autosmart Matrix Blue',
     image: 'art-bmw-rear',
     alt: 'Glossy emerald green BMW rear quarter and black alloy wheel after ceramic coating',
@@ -164,7 +168,7 @@ const featuredReviews = featuredReviewIds
           </span>
         </a>
 
-        <h1 id="hero-title">Clean, glossy cars, right on your driveway.</h1>
+        <h1 id="hero-title">Mobile valeting and detailing</h1>
 
         <p class="pp-hero-lead">
           Mobile valeting from £45, interior deep cleans, machine polishing and 3-year ceramic
@@ -205,7 +209,7 @@ const featuredReviews = featuredReviewIds
           </a>
           <a href={business.whatsappHref} target="_blank" rel="noopener">
             <Icon name="whatsapp" size={14} />
-            WhatsApp John
+            WhatsApp us
           </a>
         </div>
       </div>
@@ -244,7 +248,7 @@ const featuredReviews = featuredReviewIds
     </div>
   </section>
 
-  <!-- Overlapping Floating 4-Pillar White Trust Dock (Clean Me Style Bridge) -->
+  <!-- Homepage highlights -->
   <div class="pp-trust-dock-wrap">
     <div class="v2-container">
       <div class="pp-trust-dock">
@@ -485,7 +489,7 @@ const featuredReviews = featuredReviewIds
               class="pp-cta-pill pp-cta-pill--sm"
               onclick="window.selectBuilderService?.('interior-deep-clean')"
             >
-              <span>Estimate Interior Deep Clean (From £80)</span>
+              <span>Estimate Interior Deep Clean ({priceDisplay('interior-deep-clean')})</span>
               <span class="pp-cta-disc" aria-hidden="true">
                 <Icon name="arrow" size={12} />
               </span>
@@ -500,7 +504,7 @@ const featuredReviews = featuredReviewIds
     </div>
   </section>
 
-  <!-- 7. How a Mobile Visit Works + Deal Directly with John -->
+  <!-- How a mobile visit works and meet your detailer -->
   <section class="v2-section" aria-labelledby="process-title">
     <div class="v2-container">
       <div class="v2-section-head v2-section-head--split">
@@ -525,7 +529,7 @@ const featuredReviews = featuredReviewIds
           </div>
           <h3>Call, WhatsApp or estimate</h3>
           <p>
-            Ring John on{' '}
+            Call us on{' '}
             <a href={business.phoneHref} class="pp-inline-link">
               {business.phone}
             </a>
@@ -563,16 +567,16 @@ const featuredReviews = featuredReviewIds
         </div>
       </div>
 
-      <div class="v2-john-card">
-        <figure class="v2-john-photo">
+      <div class="v2-detailer-card">
+        <figure class="v2-detailer-photo">
           <Photo
-            name="john-on-the-job"
+            name="detailer-on-the-job"
             alt="John, owner of Polished & Pristine, beside a customer vehicle with his mobile detailing equipment"
             sizes="(max-width: 760px) 180px, 220px"
           />
         </figure>
-        <div class="v2-john-copy">
-          <h2>Deal directly with John — every car welcome</h2>
+        <div class="v2-detailer-copy">
+          <h2>Meet John, your detailer</h2>
           <p>
             Whether you drive a Corsa, a Vauxhall Insignia, a family Qashqai or a weekend sports
             car, no job is “too ordinary”. You speak directly with the person carrying out the work
@@ -580,7 +584,7 @@ const featuredReviews = featuredReviewIds
           </p>
           <div class="v2-panel-actions">
             <a class="pp-cta-pill pp-cta-pill--sm" href={business.phoneHref}>
-              <span>Call John: {business.phone}</span>
+              <span>Call {business.phone}</span>
               <span class="pp-cta-disc" aria-hidden="true">
                 <Icon name="phone" size={12} />
               </span>
@@ -616,7 +620,7 @@ const featuredReviews = featuredReviewIds
           <div class="pp-faq-helper">
             <strong>Not sure which service fits?</strong>
             <p>
-              Send 2 or 3 quick daylight photos on WhatsApp and John will point you to the most
+              Send 2 or 3 quick daylight photos on WhatsApp and we’ll point you to the most
               sensible option for your car and budget.
             </p>
             <a
@@ -641,8 +645,9 @@ const featuredReviews = featuredReviewIds
             </summary>
             <div class="v2-faq-body">
               Every car is welcome. Most of our work is everyday hatchbacks, saloons, estates and
-              family SUVs (Vauxhalls, Fords, Golfs, Nissans and commuters), starting from £45 for an
-              Essential Clean or £85 for a Full Valet.
+              family SUVs (Vauxhalls, Fords, Golfs, Nissans and commuters). Choose an Essential
+              Clean {priceDisplay('essential-clean').toLowerCase()} or a Full Valet
+              {priceDisplay('full-valet').toLowerCase()}.
             </div>
           </details>
 
@@ -668,10 +673,9 @@ const featuredReviews = featuredReviewIds
               </span>
             </summary>
             <div class="v2-faq-body">
-              Services marked “From” are starting prices where vehicle size and condition can affect
-              the final quote. Services like Paint Enhancement (£170), Paint Correction (£200) and
-              Headlight Restoration (£60) have published fixed prices, and we always agree the exact
-              final price before confirming your appointment.
+              The estimator shows starting prices for your vehicle size. We check the vehicle’s
+              condition and agree the final price before confirming your appointment. Headlight
+              Restoration costs {priceDisplay('headlight-restoration')}.
             </div>
           </details>
 
@@ -705,7 +709,7 @@ const featuredReviews = featuredReviewIds
         <div>
           <h2>Ready to get your car sorted?</h2>
           <p>
-            Give John a quick call, drop a WhatsApp message, or use the quote form. Every car is
+            Give us a quick call, drop a WhatsApp message, or use the quote form. Every car is
             welcome and there is zero obligation.
           </p>
         </div>
@@ -886,7 +890,7 @@ const featuredReviews = featuredReviewIds
 
         if (coreDistricts[district]) {
           heroFeedback.classList.add('pp-hero-feedback--ok');
-          heroFeedback.textContent = `✓ We cover ${district} (${coreDistricts[district]}). Pick your car size below to build your quote.`;
+          heroFeedback.textContent = `${district} (${coreDistricts[district]}) is usually covered. Pick your car size for an estimate and we’ll confirm your address when you enquire.`;
           setTimeout(() => {
             document.getElementById('estimator')?.scrollIntoView({ behavior: 'smooth' });
           }, 360);
@@ -898,7 +902,7 @@ const featuredReviews = featuredReviewIds
           }, 420);
         } else {
           heroFeedback.classList.add('pp-hero-feedback--warn');
-          heroFeedback.textContent = `${district} sits outside our standard 18-mile radius, though further-afield enquiries are welcome on ${phoneDisplay}.`;
+          heroFeedback.textContent = `${district} looks outside our usual service area. Call ${phoneDisplay} to check if we can visit.`;
         }
       }
     });

@@ -2,36 +2,13 @@
 import V2Layout from '../layouts/V2Layout.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
-import CeramicLayersDiagram from '../components/CeramicLayersDiagram.astro';
+import CeramicCoverage from '../components/CeramicCoverage.astro';
 import CeramicAftercare from '../components/CeramicAftercare.astro';
 import data from '../../content/services.json';
 import { business } from '../data/business';
 
 const service = data.services.find((s) => s.id === 'ceramic-coating')!;
 const quoteHref = '/booking/?service=ceramic-coating';
-
-const steps = [
-  {
-    step: '1',
-    title: 'Deep wash & decontamination',
-    text: 'Thorough exterior wash, tar and iron fallout removal, and clay-bar treatment so the paint is clean.',
-  },
-  {
-    step: '2',
-    title: 'Single-stage machine polish',
-    text: 'Light marks and haze are refined to bring back depth and clarity before sealing the finish.',
-  },
-  {
-    step: '3',
-    title: 'Panel wipe & Matrix Blue bond',
-    text: 'Final surface prep so Autosmart Matrix Blue bonds cleanly to paintwork, exterior glass and wheel faces.',
-  },
-  {
-    step: '4',
-    title: 'Inspection & aftercare',
-    text: 'Walk around the finished vehicle together and go through simple washing habits for lasting performance.',
-  },
-];
 
 const faqs = [
   [
@@ -243,26 +220,7 @@ const faqs = [
     </div>
   </section>
 
-  <CeramicLayersDiagram />
-
-  <section class="v2-section" aria-labelledby="coating-process-title">
-    <div class="v2-container">
-      <div class="v2-section-head">
-        <h2 id="coating-process-title">How we prepare and coat your car</h2>
-      </div>
-      <div class="v2-process-4">
-        {steps.map((s) => (
-          <div class="v2-process-card">
-            <div class="v2-process-top">
-              <span class="v2-process-step">{s.step}</span>
-            </div>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <CeramicCoverage />
 
   <CeramicAftercare />
 

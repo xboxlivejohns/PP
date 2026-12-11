@@ -15,7 +15,8 @@
         "currency": "GBP",
         "amount": 45,
         "qualifier": "from",
-        "display": "From £45"
+        "display": "From £45",
+        "bySize": { "small": 45, "medium": 50, "large": 55, "xl": 60 }
       },
       "duration": "Approx. 2 hours",
       "summary": "A regular inside-and-out clean to keep your car looking fresh.",
@@ -32,9 +33,10 @@
       "category": "Cleaning & valeting",
       "price": {
         "currency": "GBP",
-        "amount": 85,
+        "amount": 90,
         "qualifier": "from",
-        "display": "From £85"
+        "display": "From £90",
+        "bySize": { "small": 90, "medium": 100, "large": 115, "xl": 130 }
       },
       "duration": "Approx. 3–4 hours; varies with vehicle size",
       "summary": "A deeper clean for the bodywork, wheels and interior.",
@@ -53,7 +55,8 @@
         "currency": "GBP",
         "amount": 80,
         "qualifier": "from",
-        "display": "From £80"
+        "display": "From £80",
+        "bySize": { "small": 80, "medium": 90, "large": 100, "xl": 115 }
       },
       "duration": "Approx. 2–3 hours",
       "summary": "A thorough clean for an interior that is dirty, stained or in need of a reset.",
@@ -83,7 +86,7 @@
       ],
       "source_url": "https://polishedpristinedetailing.co.uk/services/",
       "booking_notes": [
-        "Frequency, price and visit duration are not specified on the published website."
+        "The first Full Valet and subsequent Essential Cleans use the published starting prices for the vehicle size. Frequency and visit duration are agreed directly."
       ]
     },
     {
@@ -94,7 +97,8 @@
         "currency": "GBP",
         "amount": 60,
         "qualifier": "from",
-        "display": "From £60"
+        "display": "From £60",
+        "bySize": { "small": 60, "medium": 65, "large": 75, "xl": 85 }
       },
       "duration": null,
       "summary": "Removes stubborn contamination that an ordinary wash can leave behind.",
@@ -113,9 +117,10 @@
       "category": "Paintwork",
       "price": {
         "currency": "GBP",
-        "amount": 170,
-        "qualifier": "fixed",
-        "display": "£170"
+        "amount": 175,
+        "qualifier": "from",
+        "display": "From £175",
+        "bySize": { "small": 175, "medium": 190, "large": 210, "xl": 230 }
       },
       "duration": "Approx. 3–4 hours",
       "summary": "A single-stage machine polish to reduce light marks and bring back gloss.",
@@ -132,9 +137,10 @@
       "category": "Paintwork",
       "price": {
         "currency": "GBP",
-        "amount": 200,
-        "qualifier": "fixed",
-        "display": "£200"
+        "amount": 225,
+        "qualifier": "from",
+        "display": "From £225",
+        "bySize": { "small": 225, "medium": 250, "large": 280, "xl": 310 }
       },
       "duration": "Approx. 5 hours / most of a day",
       "summary": "More intensive machine polishing for noticeable swirls and marks, where the paint allows.",
@@ -154,9 +160,10 @@
       "category": "Ceramic protection",
       "price": {
         "currency": "GBP",
-        "amount": 250,
+        "amount": 295,
         "qualifier": "from",
-        "display": "From £250"
+        "display": "From £295",
+        "bySize": { "small": 295, "medium": 325, "large": 365, "xl": 405 }
       },
       "duration": "Approx. one full day",
       "summary": "A three-year liquid coating that adds gloss and makes regular washing easier.",
@@ -186,7 +193,7 @@
         "currency": "GBP",
         "amount": 60,
         "qualifier": "fixed",
-        "display": "£60"
+        "display": "£60 per pair"
       },
       "duration": "Approx. 1–2 hours",
       "summary": "Improves cloudy or yellowed headlight lenses so they look clearer.",

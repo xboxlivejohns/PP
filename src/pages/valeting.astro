@@ -33,7 +33,7 @@ const faqs = [
   ],
   [
     'Can I arrange regular visits?',
-    'Yes. Maintenance starts with an initial Full Valet, followed by upkeep based on an Essential Clean. Frequency, pricing and visit duration are agreed directly.',
+    'Yes. Maintenance starts with a Full Valet, followed by Essential Cleans. Both use the starting price for your vehicle size, and we agree how often to visit with you.',
   ],
   [
     'How do I arrange a visit?',
@@ -114,7 +114,7 @@ const faqs = [
         <Icon name="shield" size={15} /> Fully insured
       </span>
       <span>
-        <Icon name="message" size={15} /> Deal directly with John
+        <Icon name="message" size={15} /> Speak directly with your detailer
       </span>
     </div>
   </div>
@@ -175,8 +175,8 @@ const faqs = [
             {maintenance.name} ({maintenance.price.display})
           </h3>
           <p style="margin-top: 4px; font-size: 14px; color: var(--ink-2);">
-            {maintenance.summary} Start with a Full Valet, then agree return visits based on an
-            Essential Clean.
+            {maintenance.summary} We use the Full Valet starting price for your vehicle size on the
+            first visit and the Essential Clean rate for return visits.
           </p>
         </div>
         <a class="v2-btn v2-btn--outline v2-btn--sm" href="/booking/?service=maintenance-plans">

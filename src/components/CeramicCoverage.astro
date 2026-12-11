@@ -1,0 +1,271 @@
+---
+import Photo from './Photo.astro';
+
+const surfaces = [
+  {
+    id: 'paint',
+    name: 'Paintwork',
+    description: 'Adds gloss and makes road grime easier to wash off.',
+    position: 'left: 31%; top: 51%;',
+  },
+  {
+    id: 'glass',
+    name: 'Exterior glass',
+    description: 'Helps rain bead and roll off the glass.',
+    position: 'left: 46%; top: 30%;',
+  },
+  {
+    id: 'wheels',
+    name: 'Alloy wheel faces',
+    description: 'Makes brake dust and road film easier to clean off.',
+    position: 'left: 58%; top: 74%;',
+  },
+];
+
+const steps = [
+  { title: 'Wash & decontaminate', description: 'Remove road grime, tar and iron fallout.' },
+  { title: 'Machine polish', description: 'Refine light marks and haze to improve gloss.' },
+  { title: 'Panel wipe', description: 'Remove polishing oils so the coating can bond.' },
+  { title: 'Apply the coating', description: 'Apply Autosmart Matrix Blue and check the finish with you.' },
+];
+---
+
+<section class="v2-section v2-section--tint" aria-labelledby="coating-zones-title">
+  <div class="v2-container">
+    <div class="v2-section-head">
+      <h2 id="coating-zones-title">What’s coated</h2>
+    </div>
+
+    <div class="coverage-grid" data-ceramic-coverage>
+      <div class="car-illustration">
+        <Photo
+          name="ceramic-coating-illustration"
+          alt="Illustration of a blue hatchback showing the paintwork, exterior glass and front alloy wheel"
+          sizes="(max-width: 879px) calc(100vw - 32px), (max-width: 1280px) 50vw, 620px"
+        />
+        <div class="hotspots" role="group" aria-label="Explore coated areas" hidden>
+          {surfaces.map((surface, index) => (
+            <button
+              type="button"
+              class="hotspot"
+              style={surface.position}
+              aria-label={surface.name}
+              aria-controls={`coating-surface-${surface.id}`}
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">{index + 1}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="coverage-copy">
+        <h3>Included in your 3-year package</h3>
+        <ul class="coverage-list">
+          {surfaces.map((surface, index) => (
+            <li id={`coating-surface-${surface.id}`}>
+              <span class="surface-number" aria-hidden="true">{index + 1}</span>
+              <div>
+                <strong>{surface.name}</strong>
+                <p>{surface.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="optional-film">
+          For extra stone-chip protection on areas like the front bumper,{' '}
+          <a href="/booking/?service=ppf">ask about optional paint protection film (PPF)</a>.
+        </p>
+        <a class="v2-btn v2-btn--primary" href="/?service=ceramic-coating#estimator">
+          Estimate for your car
+        </a>
+      </div>
+    </div>
+
+    <div class="coating-process">
+      <h3>How we apply it</h3>
+      <ol class="coating-steps">
+        {steps.map((step) => (
+          <li>
+            <strong>{step.title}</strong>
+            <p>{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .coverage-grid {
+    display: grid;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .car-illustration {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+  }
+
+  .car-illustration :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hotspots,
+  .surface-number {
+    display: none;
+  }
+
+  .coverage-copy h3,
+  .coating-process h3 {
+    font-size: 1.2rem;
+  }
+
+  .coverage-list {
+    padding: 0;
+    margin: 10px 0 0;
+    list-style: none;
+  }
+
+  .coverage-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .coverage-list strong,
+  .coating-steps strong {
+    color: var(--ink);
+  }
+
+  .coverage-list p,
+  .coating-steps p,
+  .optional-film {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .optional-film {
+    margin-block: 16px;
+  }
+
+  .optional-film a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .coating-process {
+    margin-top: clamp(28px, 5vw, 56px);
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .coating-steps {
+    display: grid;
+    gap: 14px;
+    margin: 12px 0 0;
+    padding-inline-start: 24px;
+  }
+
+  .coating-steps li::marker {
+    font-weight: 800;
+    color: var(--accent-ink);
+  }
+
+  @media (min-width: 880px) {
+    .coverage-grid {
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(28px, 5vw, 64px);
+    }
+
+    .hotspots:not([hidden]) {
+      display: block;
+    }
+
+    .hotspot {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      transform: translate(-50%, -50%);
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+      background: var(--coachwork);
+      color: var(--bg);
+      box-shadow: 0 2px 8px rgb(10 30 54 / 40%);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hotspot:hover,
+    .hotspot[aria-pressed='true'] {
+      background: var(--accent);
+    }
+
+    .hotspot:focus-visible {
+      outline: 2px solid var(--bg);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px var(--coachwork);
+    }
+
+    .coverage-grid:has(.hotspots:not([hidden])) .surface-number {
+      display: grid;
+      place-items: center;
+      align-self: center;
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 0.875rem;
+      font-weight: 800;
+    }
+
+    .coverage-list li[data-active] {
+      background: var(--accent-soft);
+      border-bottom-color: var(--accent-border);
+    }
+
+    .coverage-list li[data-active] .surface-number {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .coating-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 42px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-ceramic-coverage]').forEach((coverage) => {
+    const hotspots = coverage.querySelector<HTMLElement>('.hotspots');
+    if (!hotspots) return;
+
+    const buttons = [...hotspots.querySelectorAll('button')];
+    const rows = buttons.map((button) => document.getElementById(button.getAttribute('aria-controls')!));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const activate = button.getAttribute('aria-pressed') !== 'true';
+        buttons.forEach((marker, index) => {
+          const active = activate && marker === button;
+          marker.setAttribute('aria-pressed', String(active));
+          rows[index]?.toggleAttribute('data-active', active);
+        });
+      });
+    });
+    hotspots.hidden = false;
+  });
+</script>

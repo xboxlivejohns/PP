@@ -1,5 +1,9 @@
 ---
 import Icon from './Icon.astro';
+import servicesData from '../../content/services.json';
+
+const headlightPrice = servicesData.services.find((service) => service.id === 'headlight-restoration')!
+  .price.display;
 ---
 
 <div class="v2-mot-card" data-mot-widget style="--split: 50%;">
@@ -7,14 +11,14 @@ import Icon from './Icon.astro';
     <span class="v2-work-tag">Headlight Lens Clarity</span>
     <h3 style="margin-top: 8px;">Cloudy or yellowed headlights?</h3>
     <p style="margin-top: 6px; font-size: 14px; color: var(--ink-2);">
-      Weathered plastic lenses turn hazy and scatter light over time. Our £60 restoration uses
-      careful wet sanding, two-stage machine polishing and 3-year ceramic protection to improve lens
-      clarity (a cosmetic surface restoration; lamps with internal damage or alignment issues may
-      still need separate MOT repair).
+      Weathered plastic lenses turn hazy and scatter light over time. Restoration costs
+      {headlightPrice} and uses wet sanding, two-stage machine polishing and 3-year ceramic protection
+      to improve lens clarity. Lamps with internal damage or alignment issues may still need
+      separate MOT repair.
     </p>
     <div class="v2-panel-actions" style="margin-top: 14px;">
       <a class="v2-btn v2-btn--dark v2-btn--sm" href="/booking/?service=headlight-restoration">
-        Enquire about Headlight Restoration (£60)
+        Enquire about Headlight Restoration ({headlightPrice})
       </a>
       <a
         class="v2-btn v2-btn--outline v2-btn--sm"

@@ -814,7 +814,11 @@ h3 {
 
 .pp-hero-copy h1 {
   color: #ffffff;
-  max-width: 15ch;
+  max-width: 21ch;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 .pp-hero-lead {
@@ -1064,7 +1068,7 @@ h3 {
   flex-shrink: 0;
 }
 
-/* Overlapping Floating 4-Column White Trust Dock (Clean Me Style) */
+/* Homepage highlights overlapping the hero */
 .pp-trust-dock-wrap {
   position: relative;
   z-index: 10;
@@ -1072,9 +1076,9 @@ h3 {
 }
 
 .pp-trust-dock {
-  background: #ffffff;
+  background: #dce9ff;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--accent-border);
   box-shadow:
     0 20px 48px -16px rgba(10, 30, 54, 0.14),
     0 2px 8px rgba(10, 30, 54, 0.04);
@@ -1102,7 +1106,7 @@ h3 {
 }
 
 .pp-trust-item + .pp-trust-item {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--accent-border);
 }
 
 @media (min-width: 640px) and (max-width: 1039px) {
@@ -1110,14 +1114,14 @@ h3 {
     border-top: 0;
   }
   .pp-trust-item:nth-child(even) {
-    border-left: 1px solid var(--border);
+    border-left: 1px solid var(--accent-border);
   }
 }
 
 @media (min-width: 1040px) {
   .pp-trust-item + .pp-trust-item {
     border-top: 0;
-    border-left: 1px solid var(--border);
+    border-left: 1px solid var(--accent-border);
   }
 }
 
@@ -1128,8 +1132,8 @@ h3 {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
   flex-shrink: 0;
 }
 
@@ -2967,7 +2971,7 @@ thead th.v2-matrix-featured {
 }
 
 /* ==========================================================================
-   Process Steps, John Owner Feature & 2-Column Split FAQ
+   Process steps, detailer introduction and FAQ
    ========================================================================== */
 
 .v2-process-grid {
@@ -3034,7 +3038,7 @@ thead th.v2-matrix-featured {
   margin-top: 8px;
 }
 
-.v2-john-card {
+.v2-detailer-card {
   margin-top: 32px;
   display: grid;
   gap: 24px;
@@ -3047,14 +3051,14 @@ thead th.v2-matrix-featured {
 }
 
 @media (min-width: 760px) {
-  .v2-john-card {
+  .v2-detailer-card {
     grid-template-columns: 188px 1fr;
     gap: 36px;
     padding: 32px 36px;
   }
 }
 
-.v2-john-photo {
+.v2-detailer-photo {
   margin: 0;
   width: 156px;
   aspect-ratio: 3 / 4;
@@ -3065,17 +3069,17 @@ thead th.v2-matrix-featured {
 }
 
 @media (min-width: 760px) {
-  .v2-john-photo {
+  .v2-detailer-photo {
     width: 188px;
   }
 }
 
-.v2-john-copy h2 {
+.v2-detailer-copy h2 {
   color: #ffffff;
   font-size: clamp(1.45rem, 2.4vw, 2rem);
 }
 
-.v2-john-copy p {
+.v2-detailer-copy p {
   margin-top: 10px;
   font-size: 15.5px;
   line-height: 1.62;
@@ -4769,8 +4773,7 @@ thead th.v2-matrix-featured {
   text-decoration: underline;
 }
 
-/* Ceramic Coating Diagram (/ceramic-coating/) */
-.v2-ceramic-grid,
+/* Paint Correction Inspection Torch (/paint-correction/) */
 .v2-torch-grid {
   display: grid;
   gap: 28px;
@@ -4778,120 +4781,12 @@ thead th.v2-matrix-featured {
 }
 
 @media (min-width: 880px) {
-  .v2-ceramic-grid,
   .v2-torch-grid {
     grid-template-columns: 1fr 1fr;
     gap: 36px;
   }
 }
 
-.v2-ceramic-visual {
-  padding: 24px;
-  border-radius: var(--radius-lg);
-  background: #ffffff;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-xs);
-}
-
-.v2-ceramic-svg {
-  width: 100%;
-  max-width: 300px;
-  margin-inline: auto;
-}
-
-.v2-ceramic-toggles {
-  display: grid;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-@media (min-width: 560px) {
-  .v2-ceramic-toggles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.v2-ceramic-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 11px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  text-align: left;
-}
-
-.v2-ceramic-toggle strong {
-  display: block;
-  font-size: 13.5px;
-  color: var(--ink);
-}
-
-.v2-ceramic-toggle small {
-  display: block;
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.v2-ceramic-toggle[aria-pressed='true'] {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-
-.v2-ceramic-switch {
-  width: 14px;
-  height: 14px;
-  border-radius: var(--radius-pill);
-  border: 2px solid var(--muted);
-  flex-shrink: 0;
-}
-
-.v2-ceramic-toggle[aria-pressed='true'] .v2-ceramic-switch {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.v2-anatomy-stack {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0 0;
-  display: grid;
-  gap: 10px;
-}
-
-.v2-anatomy-layer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 16px;
-  border-radius: var(--radius-sm);
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-}
-
-.v2-anatomy-num {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--accent-ink);
-  flex-shrink: 0;
-}
-
-.v2-anatomy-layer strong {
-  display: block;
-  font-size: 14px;
-  color: var(--ink);
-}
-
-.v2-anatomy-layer small {
-  display: block;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-/* Paint Correction Inspection Torch (/paint-correction/) */
 .v2-torch-card {
   margin: 0;
   border-radius: var(--radius-lg);

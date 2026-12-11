@@ -80,9 +80,8 @@ const serviceRecommendations: Record<string, string> = {
 
         <h1 id="services-page-title">Valeting &amp; detailing services from £45</h1>
         <p class="v2-hero-lead" style="margin-top: 14px;">
-          Every make and model is welcome—from a regular £45 clean on your daily driver to interior
-          extraction, machine polishing and 3-year ceramic protection across Darlington and
-          Teesside.
+          Every make and model is welcome. Choose a regular clean from £45, interior extraction,
+          machine polishing or 3-year ceramic protection across Darlington and Teesside.
         </p>
 
         <div class="v2-hero-actions">
@@ -250,7 +249,7 @@ const serviceRecommendations: Record<string, string> = {
                   )}
                   {s.id === 'maintenance-plans' && (
                     <p style="margin-top: 10px; font-size: 12.5px; color: var(--muted);">
-                      Frequency, price and visit duration are agreed directly with you.
+                      {s.booking_notes?.join(' ')}
                     </p>
                   )}
 
@@ -303,7 +302,7 @@ const serviceRecommendations: Record<string, string> = {
         <div>
           <h2>Not sure which service fits your car?</h2>
           <p>
-            Give John a quick call or send a few photos on WhatsApp. Prices marked “From” vary with
+            Give us a quick call or send a few photos on WhatsApp. Prices marked “From” vary with
             vehicle size and condition, and we always agree the final quote upfront.
           </p>
         </div>

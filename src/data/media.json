@@ -35,7 +35,7 @@
     "widths": [480, 800, 1200, 1600],
     "stage": "during"
   },
-  "john-on-the-job": {
+  "detailer-on-the-job": {
     "width": 2736,
     "height": 3648,
     "widths": [480, 800, 1200, 1600],
@@ -46,6 +46,11 @@
     "height": 4080,
     "widths": [480, 800, 1200, 1600],
     "stage": "during"
+  },
+  "ceramic-coating-illustration": {
+    "width": 1448,
+    "height": 1086,
+    "widths": [480, 800, 1200]
   },
   "honda-interior": {
     "width": 4032,

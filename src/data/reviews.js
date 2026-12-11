@@ -37,8 +37,8 @@ export const totalReviews = reviewSources.reduce((total, source) => total + sour
 
 // Clean Me quotes transcribed from owner-supplied screenshots, 14 November 2026.
 // Keep customer spelling/capitalisation. Service matches must be supported by the text.
-// Full review bodies are source text: never shorten, paraphrase or correct them.
-// Display names may abbreviate surnames; review bodies must remain untouched.
+// Brackets mark where the detailer's name was replaced for publication.
+// Otherwise keep review bodies verbatim. Display names may abbreviate surnames.
 // Ian's complete Google review was supplied directly by the owner, 16 November 2026.
 export const customerReviews = [
   {
@@ -49,7 +49,7 @@ export const customerReviews = [
     sourceLabel: 'Google',
     topic: 'Machine polishing & ceramic coating',
     quote:
-      'Once again John delivered a fantastic service carrying out a machine polish and ceramic coating.',
+      'Once again [the detailer] delivered a fantastic service carrying out a machine polish and ceramic coating.',
     serviceId: 'ceramic-coating',
   },
   {
@@ -73,7 +73,7 @@ export const customerReviews = [
     dateLabel: '23 July 2026',
     topic: 'Paintwork care',
     quote:
-      'John arrived on time and quickly got to work on my car\'s paintwork concerns ie flat and " rough " to the touch. After John\'s magic touch it is now smooth and well polished. Will be booking again in a few weeks',
+      '[The detailer] arrived on time and quickly got to work on my car\'s paintwork concerns ie flat and " rough " to the touch. After [the detailer]\'s magic touch it is now smooth and well polished. Will be booking again in a few weeks',
     groupId: 'paintwork',
   },
   {
@@ -97,7 +97,7 @@ export const customerReviews = [
     dateLabel: '9 September 2026',
     topic: 'Convertible roof cleaning',
     quote:
-      'John did a spectacular convertible roof clean, waterproofing and wash of my Audi R8 recently, communication was good and I would use him again',
+      '[The detailer] did a spectacular convertible roof clean, waterproofing and wash of my Audi R8 recently, communication was good and I would use him again',
   },
   {
     id: 'carl-roof',
@@ -108,7 +108,7 @@ export const customerReviews = [
     dateLabel: '18 August 2026',
     topic: 'Convertible roof cleaning',
     quote:
-      'what an amazing job John did. my soft top roof was a good camouflage shade of green and black from previous owners... all gone. back to black. the car looks new now. superb skills and service. Definitely will be rebooking in the future. Thankyou.',
+      'what an amazing job [the detailer] did. my soft top roof was a good camouflage shade of green and black from previous owners... all gone. back to black. the car looks new now. superb skills and service. Definitely will be rebooking in the future. Thankyou.',
   },
   {
     id: 'tomas-service',
